@@ -1,0 +1,46 @@
+{
+  "origins": {
+    "build_provenance": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-build-20261101/build-provenance.json",
+      "sha256": "0569d2783dac3c8b94f759d576bc45b0ee62b925300231e123aedb602ae01abf"
+    },
+    "validation_receipt": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-validate-20261101/post-build-validation.json",
+      "sha256": "80a1e3e6938d0f511a836cb761fc745405dbc21bb2eacaf1cb1d45ed66fc15e2"
+    },
+    "numerical_and_dispatch": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-validate-20261101/radix-arithmetic-validation.json",
+      "sha256": "fed7975bc6e9e1cc91ca6668bea44344cb8df59f065ac27b44d2caa233f92cae"
+    },
+    "performance_summary": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-performance-20261101/summary.json",
+      "sha256": "8bc8e0777ec6b8a7219ab6ebb02c33919a2999bf8fb44de93166359655bf8d3b"
+    },
+    "performance_comparison": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-performance-20261101/comparison.csv",
+      "sha256": "cbf067df6571ffea2fdea21f3cd2e3b4f5a68c0be6cfabf2418089ea26f42367"
+    },
+    "performance_provenance": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-performance-20261101/provenance.json",
+      "sha256": "2f9b8a621cb78ecb4aa3efb75d11fb21fa9f5a2a4ea0f14818f94dbde8c5b897"
+    },
+    "raw_process_index": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-performance-20261101/processes.json",
+      "sha256": "c9b8a50defd28533bf07bae6acc62d77509844f0478ea5a5fcc85bc3c58f0524"
+    },
+    "preregistration": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-performance-20261101/preregistration.json",
+      "sha256": "d9f45977c14f76e9210e67cdd3deefb10ba4fef3ca23dd5ff589327880ca7e06"
+    }
+  },
+  "review_files": {
+    "result-review.json": "657950dc2dbcdf011f222193db8cafa09ae71395f29aac171031b276b14f995e",
+    "result-summary.json": "c9d402ef7e755fb2d4b2c4e7e2166934d5100415989aa4ee11c355e6ac77100f",
+    "per-case-results.csv": "f6b6d4d6c738202cc8a542eb819f5e98e6dd22d3ba3386470ed6a133bf2847f9",
+    "result-view.html": "3d6ae3e44ca74354ac8538448ff6b20fb5e88572ca68c9d9fbe384a4eb662dfb",
+    "review.md": "bebd35594295b3276bcf142d84f670ac63840e4e07b019240d362717a52c5e73"
+  },
+  "raw_files_verified": 2358,
+  "raw_samples": 23580,
+  "note": "Raw process CSV, samples and correctness hashes all matched their process index; retained in original run directories."
+}
