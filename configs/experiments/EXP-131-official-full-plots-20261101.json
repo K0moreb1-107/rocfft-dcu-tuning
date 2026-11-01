@@ -7,7 +7,9 @@
     "partition": "hx1hdnormal01",
     "cpus": 4,
     "time_limit": "00:20:00",
-    "dependency": "afterok:1012931"
+    "dependency": "afterok:1012931",
+    "gres": "dcu:1",
+    "GPU_use": "not used by CPU plotting; minimum allocation required by partition QOS"
   },
   "measurement_run": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-performance-20261101",
   "script": "/public/home/zhangkewei/zr/experiments/EXP-131/scripts/plot_official_full.py",
@@ -23,6 +25,7 @@
     "--error=/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-plots-20261101/logs/slurm_%j.err",
     "--cpus-per-task=4",
     "--partition=hx1hdnormal01",
+    "--gres=dcu:1",
     "--time=00:20:00",
     "--exclude=a01r4n05",
     "--dependency=afterok:1012931",
