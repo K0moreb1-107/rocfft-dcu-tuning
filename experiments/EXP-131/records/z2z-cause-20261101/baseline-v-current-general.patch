@@ -1,0 +1,610 @@
+--- official/library/src/node_factory.cpp
++++ EXP131/library/src/node_factory.cpp
+@@ -133,6 +133,8 @@
+     {65536, 256}, //            CC (256cc + 256rc) // {65536, 64}
+     {131072, 256}, //           CC (256cc + 512rc)
+     {262144, 512}, //           CC (512cc + 512rc)
++    {524288, 1024}, //          CC (1024cc + 512rc)
++    {1048576, 1024}, //         CC (1024cc + 1024rc)
+ 
+     // ----------------------------------------------------------
+     // non-pow2 lengths in (4096, 8192)
+@@ -204,6 +206,170 @@
+     {106496, 208}, //           CC (208cc + 512rc)
+     {110592, 216}, //           CC (216cc + 512rc)
+     {114688, 224}, //           CC (224cc + 512rc)
++    // EXP128: missing CC decompositions; shared by fused and unfused builds.
++    {32928, 96}, // CC (96cc + 343rc)
++    {33600, 168}, // CC (168cc + 200rc)
++    {33800, 169}, // CC (169cc + 200rc)
++    {33880, 280}, // CC (280cc + 121rc)
++    {34300, 100}, // CC (100cc + 343rc)
++    {35000, 280}, // CC (280cc + 125rc)
++    {35152, 208}, // CC (208cc + 169rc)
++    {35672, 104}, // CC (104cc + 343rc)
++    {35840, 280}, // CC (280cc + 128rc)
++    {36125, 125}, // CC (125cc + 289rc)
++    {36504, 216}, // CC (216cc + 169rc)
++    {36992, 128}, // CC (128cc + 289rc)
++    {37044, 108}, // CC (108cc + 343rc)
++    {37500, 60}, // CC (60cc + 625rc)
++    {37632, 336}, // CC (336cc + 112rc)
++    {37856, 224}, // CC (224cc + 169rc)
++    {38400, 200}, // CC (200cc + 192rc)
++    {38416, 112}, // CC (112cc + 343rc)
++    {39936, 208}, // CC (208cc + 192rc)
++    {40560, 240}, // CC (240cc + 169rc)
++    {40656, 336}, // CC (336cc + 121rc)
++    {40824, 168}, // CC (168cc + 243rc)
++    {41067, 243}, // CC (243cc + 169rc)
++    {41472, 81}, // CC (81cc + 512rc)
++    {41503, 121}, // CC (121cc + 343rc)
++    {41600, 208}, // CC (208cc + 200rc)
++    {42000, 336}, // CC (336cc + 125rc)
++    {42875, 125}, // CC (125cc + 343rc)
++    {43200, 216}, // CC (216cc + 200rc)
++    {43264, 169}, // CC (169cc + 256rc)
++    {43904, 128}, // CC (128cc + 343rc)
++    {44800, 224}, // CC (224cc + 200rc)
++    {45000, 72}, // CC (72cc + 625rc)
++    {46240, 160}, // CC (160cc + 289rc)
++    {46656, 192}, // CC (192cc + 243rc)
++    {47320, 280}, // CC (280cc + 169rc)
++    {48552, 168}, // CC (168cc + 289rc)
++    {48600, 200}, // CC (200cc + 243rc)
++    {48841, 289}, // CC (289cc + 169rc)
++    {50000, 80}, // CC (80cc + 625rc)
++    {50176, 1024}, // CC (1024cc + 49rc)
++    {50544, 208}, // CC (208cc + 243rc)
++    {50625, 81}, // CC (81cc + 625rc)
++    {52488, 216}, // CC (216cc + 243rc)
++    {52500, 84}, // CC (84cc + 625rc)
++    {53760, 280}, // CC (280cc + 192rc)
++    {54432, 224}, // CC (224cc + 243rc)
++    {54880, 160}, // CC (160cc + 343rc)
++    {55296, 108}, // CC (108cc + 512rc)
++    {55488, 192}, // CC (192cc + 289rc)
++    {56000, 280}, // CC (280cc + 200rc)
++    {56784, 336}, // CC (336cc + 169rc)
++    {57624, 168}, // CC (168cc + 343rc)
++    {57800, 289}, // CC (289cc + 200rc)
++    {57967, 169}, // CC (169cc + 343rc)
++    {58320, 240}, // CC (240cc + 243rc)
++    {59049, 243}, // CC (243cc + 243rc)
++    {60000, 96}, // CC (96cc + 625rc)
++    {60112, 208}, // CC (208cc + 289rc)
++    {61440, 60}, // CC (60cc + 1024rc)
++    {61952, 121}, // CC (121cc + 512rc)
++    {62208, 243}, // CC (243cc + 256rc)
++    {62424, 216}, // CC (216cc + 289rc)
++    {62500, 100}, // CC (100cc + 625rc)
++    {64000, 125}, // CC (125cc + 512rc)
++    {64512, 336}, // CC (336cc + 192rc)
++    {64736, 224}, // CC (224cc + 289rc)
++    {65000, 104}, // CC (104cc + 625rc)
++    {65856, 343}, // CC (343cc + 192rc)
++    {66550, 50}, // CC (50cc + 1331rc)
++    {67200, 336}, // CC (336cc + 200rc)
++    {67500, 108}, // CC (108cc + 625rc)
++    {68040, 280}, // CC (280cc + 243rc)
++    {69212, 52}, // CC (52cc + 1331rc)
++    {69360, 240}, // CC (240cc + 289rc)
++    {70000, 112}, // CC (112cc + 625rc)
++    {70227, 243}, // CC (243cc + 289rc)
++    {71680, 280}, // CC (280cc + 256rc)
++    {73728, 72}, // CC (72cc + 1024rc)
++    {73984, 256}, // CC (256cc + 289rc)
++    {74088, 216}, // CC (216cc + 343rc)
++    {75625, 121}, // CC (121cc + 625rc)
++    {80000, 128}, // CC (128cc + 625rc)
++    {80920, 280}, // CC (280cc + 289rc)
++    {81648, 336}, // CC (336cc + 243rc)
++    {82320, 240}, // CC (240cc + 343rc)
++    {82944, 81}, // CC (81cc + 1024rc)
++    {83349, 343}, // CC (343cc + 243rc)
++    {85184, 64}, // CC (64cc + 1331rc)
++    {86016, 84}, // CC (84cc + 1024rc)
++    {86528, 169}, // CC (169cc + 512rc)
++    {96040, 280}, // CC (280cc + 343rc)
++    {97104, 336}, // CC (336cc + 289rc)
++    {99127, 289}, // CC (289cc + 343rc)
++    {100000, 160}, // CC (160cc + 625rc)
++    {105000, 168}, // CC (168cc + 625rc)
++    {105625, 169}, // CC (169cc + 625rc)
++    {106480, 80}, // CC (80cc + 1331rc)
++    {107811, 81}, // CC (81cc + 1331rc)
++    {111804, 84}, // CC (84cc + 1331rc)
++    {115248, 336}, // CC (336cc + 343rc)
++    {117649, 343}, // CC (343cc + 343rc)
++    {120000, 192}, // CC (192cc + 625rc)
++    {122880, 240}, // CC (240cc + 512rc)
++    {123904, 121}, // CC (121cc + 1024rc)
++    {124416, 243}, // CC (243cc + 512rc)
++    {125000, 200}, // CC (200cc + 625rc)
++    {127776, 96}, // CC (96cc + 1331rc)
++    {128000, 1024}, // CC (1024cc + 125rc)
++    {130000, 208}, // CC (208cc + 625rc)
++    {133100, 100}, // CC (100cc + 1331rc)
++    {135000, 216}, // CC (216cc + 625rc)
++    {138424, 104}, // CC (104cc + 1331rc)
++    {140000, 224}, // CC (224cc + 625rc)
++    {143360, 280}, // CC (280cc + 512rc)
++    {143748, 108}, // CC (108cc + 1331rc)
++    {147968, 289}, // CC (289cc + 512rc)
++    {149072, 112}, // CC (112cc + 1331rc)
++    {150000, 240}, // CC (240cc + 625rc)
++    {151875, 243}, // CC (243cc + 625rc)
++    {160000, 256}, // CC (256cc + 625rc)
++    {161051, 121}, // CC (121cc + 1331rc)
++    {163840, 160}, // CC (160cc + 1024rc)
++    {166375, 125}, // CC (125cc + 1331rc)
++    {170368, 128}, // CC (128cc + 1331rc)
++    {172032, 168}, // CC (168cc + 1024rc)
++    {173056, 1024}, // CC (1024cc + 169rc)
++    {175000, 280}, // CC (280cc + 625rc)
++    {175616, 343}, // CC (343cc + 512rc)
++    {180625, 289}, // CC (289cc + 625rc)
++    {196608, 192}, // CC (192cc + 1024rc)
++    {204800, 200}, // CC (200cc + 1024rc)
++    {210000, 336}, // CC (336cc + 625rc)
++    {212960, 160}, // CC (160cc + 1331rc)
++    {212992, 208}, // CC (208cc + 1024rc)
++    {214375, 343}, // CC (343cc + 625rc)
++    {221184, 216}, // CC (216cc + 1024rc)
++    {223608, 168}, // CC (168cc + 1331rc)
++    {224939, 169}, // CC (169cc + 1331rc)
++    {229376, 224}, // CC (224cc + 1024rc)
++    {245760, 240}, // CC (240cc + 1024rc)
++    {248832, 1024}, // CC (1024cc + 243rc)
++    {255552, 192}, // CC (192cc + 1331rc)
++    {266200, 200}, // CC (200cc + 1331rc)
++    {276848, 208}, // CC (208cc + 1331rc)
++    {286720, 280}, // CC (280cc + 1024rc)
++    {287496, 216}, // CC (216cc + 1331rc)
++    {295936, 1024}, // CC (1024cc + 289rc)
++    {298144, 224}, // CC (224cc + 1331rc)
++    {319440, 240}, // CC (240cc + 1331rc)
++    {320000, 512}, // CC (512cc + 625rc)
++    {323433, 243}, // CC (243cc + 1331rc)
++    {340736, 256}, // CC (256cc + 1331rc)
++    {344064, 336}, // CC (336cc + 1024rc)
++    {351232, 343}, // CC (343cc + 1024rc)
++    {372680, 280}, // CC (280cc + 1331rc)
++    {384659, 289}, // CC (289cc + 1331rc)
++    {447216, 336}, // CC (336cc + 1331rc)
++    {456533, 343}, // CC (343cc + 1331rc)
++    {640000, 1024}, // CC (1024cc + 625rc)
++    {681472, 512}, // CC (512cc + 1331rc)
++    {1362944, 1024}, // CC (1024cc + 1331rc)
++
+ };
+ 
+ NodeFactory::Map1DLength const NodeFactory::map1DLengthTRTRT = {
+@@ -649,42 +815,29 @@
+         }
+     }
+ 
+-    size_t divLength1 = 1;
+-    bool   failed     = false;
++    constexpr size_t legacy_block_compute_map_threshold = 524288;
++    size_t            divLength1                         = 1;
++    bool              failed                             = false;
+ 
+     if(IsPo2(nodeData.length[0])) // multiple kernels involving transpose
+     {
+-        // TODO: wrap the below into a function and check with LDS size
+-        size_t block_threshold = 262144;
+-        if(nodeData.length[0] <= block_threshold)
++        const auto& lengthMap = nodeData.precision == rocfft_precision_double
++                                    ? map1DLengthDouble
++                                    : map1DLengthSingle;
++        const auto it = lengthMap.find(nodeData.length[0]);
++        const bool mapped = (nodeData.precision == rocfft_precision_single
++                             || nodeData.precision == rocfft_precision_half
++                             || nodeData.precision == rocfft_precision_double)
++                            && it != lengthMap.end();
++        const size_t divisor = mapped ? it->second : 0;
++        if(divisor && nodeData.length[0] % divisor == 0
++           && pool.has_SBCC_kernel(divisor, nodeData.precision)
++           && pool.has_SBRC_kernel(nodeData.length[0] / divisor, nodeData.precision))
+         {
+-            // Enable block compute under these conditions
+-            if(nodeData.precision == rocfft_precision_single
+-               || nodeData.precision == rocfft_precision_half)
+-            {
+-                if(map1DLengthSingle.find(nodeData.length[0]) != map1DLengthSingle.end())
+-                {
+-                    divLength1 = map1DLengthSingle.at(nodeData.length[0]);
+-                }
+-                else
+-                {
+-                    failed = true;
+-                }
+-            }
+-            else
+-            {
+-                if(map1DLengthDouble.find(nodeData.length[0]) != map1DLengthDouble.end())
+-                {
+-                    divLength1 = map1DLengthDouble.at(nodeData.length[0]);
+-                }
+-                else
+-                {
+-                    failed = true;
+-                }
+-            }
++            divLength1 = divisor;
+             // for gfx906, 512 CC/RC isn't as fast, so use CRT
+             // with a nicer length
+-            if(is_device_gcn_arch(nodeData.deviceProp, "gfx906") && nodeData.length[0] == 262144)
++            if((is_device_gcn_arch(nodeData.deviceProp, "gfx906")) && nodeData.length[0] == 262144)
+             {
+                 divLength1 = 64;
+                 scheme     = CS_L1D_CRT;
+@@ -693,6 +846,14 @@
+             {
+                 scheme = CS_L1D_CC;
+             }
++        }
++        else if(!mapped && nodeData.length[0] <= legacy_block_compute_map_threshold)
++        {
++            // Preserve the legacy missing-map failure in the old block range.
++            // A mapped pair that fails the LDS-aware kernel checks still falls
++            // through to the TRTRT fallback below.
++            scheme = CS_L1D_CC;
++            failed = true;
+         }
+         else
+         {
+--- official/library/src/device/generator/stockham_gen_cc.h
++++ EXP131/library/src/device/generator/stockham_gen_cc.h
+@@ -50,6 +50,8 @@
+     //
+     Variable large_twiddles{"large_twiddles", "const scalar_type", true};
+     Variable trans_local{"trans_local", "size_t"};
++    Variable block_thread_id{"block_thread_id", "unsigned int"};
++    Variable large_twd_lds_arg{"large_twd_lds_arg", "scalar_type", true, true};
+ 
+     //
+     // locals
+@@ -65,8 +67,36 @@
+ 
+     // large twiddle support
+     Multiply ltwd_entries{Parens{ShiftLeft{1, large_twiddle_base}}, 3};
++    Multiply late_ltwd_entries{Parens{ShiftLeft{1, large_twiddle_base}},
++                               large_twiddle_steps};
+     And      ltwd_in_lds{apply_large_twiddle, Less{large_twiddle_base, 8}};
+     Variable large_twd_lds{"large_twd_lds", "scalar_type", true, true};
++
++    bool use_late_large_twiddle_lds() const
++    {
++        if(!direct_to_from_reg || !half_lds || precisions.size() != 1
++           || precisions.front() != rocfft_precision_double || workgroup_size != 256)
++            return false;
++
++        return (transforms_per_block == 8 && matches_kernel_shape(256, 32, {8, 4, 8}))
++               || (transforms_per_block == 4
++                   && matches_kernel_shape(1024, 64, {8, 8, 4, 4}));
++    }
++
++    Expression late_large_twiddle_lds_enabled() const
++    {
++        return And{And{And{apply_large_twiddle, Equal{large_twiddle_base, 8}},
++                       Or{Equal{large_twiddle_steps, 2}, Equal{large_twiddle_steps, 3}}},
++                   direct_load_to_reg};
++    }
++    Expression large_twiddle_lookup() const
++    {
++        if(use_late_large_twiddle_lds())
++            return Ternary{late_large_twiddle_lds_enabled(),
++                           Parens{large_twd_lds_arg},
++                           Parens{large_twiddles}};
++        return large_twiddles;
++    }
+ 
+     std::string tiling_name() override
+     {
+@@ -496,6 +526,11 @@
+         ArgumentList args = StockhamKernel::device_arguments();
+         args.append(large_twiddles);
+         args.append(trans_local);
++        if(use_late_large_twiddle_lds())
++        {
++            args.append(large_twd_lds_arg);
++            args.append(block_thread_id);
++        }
+         return args;
+     }
+ 
+@@ -529,11 +564,23 @@
+     std::vector<Expression> device_call_arguments(unsigned int call_iter) override
+     {
+         std::vector<Expression> args = StockhamKernel::device_call_arguments(call_iter);
+-        auto which = Ternary{Parens{And{apply_large_twiddle, large_twiddle_base < 8}},
+-                             Parens{large_twd_lds},
+-                             Parens{large_twiddles}};
+-        args.push_back(which);
+-        args.push_back(largeTwdBatchIsTransformCount ? batch : transform);
++        if(use_late_large_twiddle_lds())
++        {
++            // Keep the global LUT as the upload source.  The device function
++            // receives the reused LDS pointer separately.
++            args.push_back(large_twiddles);
++            args.push_back(largeTwdBatchIsTransformCount ? batch : transform);
++            args.push_back(large_twd_lds);
++            args.push_back(thread_id);
++        }
++        else
++        {
++            auto which = Ternary{Parens{ltwd_in_lds},
++                                 Parens{large_twd_lds},
++                                 Parens{large_twiddles}};
++            args.push_back(which);
++            args.push_back(largeTwdBatchIsTransformCount ? batch : transform);
++        }
+         return args;
+     }
+ 
+@@ -546,8 +593,20 @@
+             "large_twd_lds starts after the row FFT data in LDS (transforms_per_block * length)"};
+         if(half_lds)
+             stmts += CommentLines{"data is halved for half_lds"};
+-        stmts += Declaration{large_twd_lds,
+-                             lds_complex + transforms_per_block * length / (half_lds ? 2 : 1)};
++        auto row_data_end
++            = lds_complex + transforms_per_block * length / (half_lds ? 2 : 1);
++        if(use_late_large_twiddle_lds())
++        {
++            stmts += CommentLines{
++                "reuse row-data LDS for base-8/3-step twiddles after the final Stockham pass"};
++            stmts += Declaration{
++                large_twd_lds,
++                Ternary{late_large_twiddle_lds_enabled(), lds_complex, row_data_end}};
++        }
++        else
++        {
++            stmts += Declaration{large_twd_lds, row_data_end};
++        }
+         stmts += If{ltwd_in_lds,
+                     {Declaration{ltwd_id, thread_id},
+                      While{Less{ltwd_id, ltwd_entries},
+@@ -555,6 +614,16 @@
+                             AddAssign(ltwd_id, workgroup_size)}}}};
+ 
+         return stmts;
++    }
++
++    virtual bool use_large_twiddle_recurrence() const
++    {
++        if(precisions.size() != 1 || precisions.front() != rocfft_precision_double)
++            return false;
++        if(length != 256 && length != 512 && length != 1024)
++            return false;
++
++        return factors.back() == 4 || factors.back() == 8;
+     }
+ 
+     StatementList large_twiddles_multiply_generator(unsigned int h,
+@@ -567,6 +636,28 @@
+         if(hr == 0)
+             hr = h;
+         StatementList work;
++
++        if(use_large_twiddle_recurrence())
++        {
++            auto idx = std::string("(((int)(") + thread.render() + " + " + std::to_string(dt)
++                       + " + " + std::to_string(h * threads_per_transform) + ") % "
++                       + std::to_string(cumheight) + ") * " + trans_local.render() + ")";
++            work += Assign{
++                W,
++                CallExpr{"TW_NSteps",
++                         TemplateList{scalar_type, large_twiddle_base, large_twiddle_steps},
++                         {large_twiddle_lookup(), idx}}};
++            for(unsigned int w = 0; w < width; ++w)
++            {
++                if(w > 0)
++                    work += Assign{W,
++                                   ComplexLiteral{W.x() * t.x() - W.y() * t.y(),
++                                                  W.y() * t.x() + W.x() * t.y()}};
++                work += Assign{R[hr * width + w],
++                               TwiddleMultiply{R[hr * width + w], W}};
++            }
++            return work;
++        }
+ 
+         for(unsigned int w = 0; w < width; ++w)
+         {
+@@ -584,7 +675,7 @@
+                 W,
+                 CallExpr{"TW_NSteps",
+                          TemplateList{scalar_type, large_twiddle_base, large_twiddle_steps},
+-                         {large_twiddles, idx}}};
++                         {large_twiddle_lookup(), idx}}};
+             work += Assign{t, TwiddleMultiply{R[hr * width + w], W}};
+             work += Assign{R[hr * width + w], t};
+         }
+@@ -597,6 +688,30 @@
+         StatementList stmts;
+ 
+         stmts += CommentLines{"large twiddle multiplication"};
++        if(use_late_large_twiddle_lds())
++        {
++            Variable      ltwd_id{"ltwd_id", "unsigned int"};
++            StatementList late_load;
++            late_load += CommentLines{
++                "row-data LDS is dead: cooperatively upload the base-8/2-or-3-step large-twiddle LUT"};
++            late_load += sync_threads();
++            late_load += Declaration{ltwd_id, block_thread_id};
++            late_load += While{
++                Less{ltwd_id, late_ltwd_entries},
++                {Assign{large_twd_lds_arg[ltwd_id], large_twiddles[ltwd_id]},
++                 AddAssign(ltwd_id, workgroup_size)}};
++            late_load += sync_threads();
++            stmts += If{late_large_twiddle_lds_enabled(), late_load};
++        }
++        if(use_large_twiddle_recurrence())
++        {
++            auto step_idx = std::to_string(cumheight) + " * " + trans_local.render();
++            stmts += Assign{
++                t,
++                CallExpr{"TW_NSteps",
++                         TemplateList{scalar_type, large_twiddle_base, large_twiddle_steps},
++                         {large_twiddle_lookup(), step_idx}}};
++        }
+ 
+         auto mf = std::mem_fn(&StockhamKernelCC::large_twiddles_multiply_generator);
+         stmts += add_work(std::bind(mf, this, _1, _2, _3, _4, _5, cumheight),
+--- official/library/src/device/generator/stockham_gen_rc.h
++++ EXP131/library/src/device/generator/stockham_gen_rc.h
+@@ -74,12 +74,19 @@
+         return "SBRC";
+     }
+ 
++    bool use_static_initial_reg_load() const override
++    {
++        return static_initial_reg_load;
++    }
++
+     // TODO- support embedded Pre/Post
+     StatementList set_direct_to_from_registers() override
+     {
+-        // RC: we never do "direct-to-reg", but do "direct-from-reg" and "non-linear"
++        // RC normally does not load directly to registers.  The exact
++        // SBRC-512 DP 2D aligned specialization is an exception.
+         if(direct_to_from_reg)
+-            return {Declaration{direct_load_to_reg, Literal{"false"}},
++            return {Declaration{direct_load_to_reg,
++                                Literal{static_initial_reg_load ? "true" : "false"}},
+                     Declaration{direct_store_from_reg,
+                                 And{directReg_type == "DirectRegType::TRY_ENABLE_IF_SUPPORT",
+                                     sbrc_type != "SBRC_3D_FFT_ERC_TRANS_Z_XY"}},
+@@ -92,8 +99,14 @@
+ 
+     StatementList set_lds_is_real() override
+     {
+-        // SBRC can't support half-lds
+-        return {Declaration{lds_is_real, Literal{"false"}}};
++        // The initial SBRC transpose still needs full complex LDS.  Once that data has
++        // been loaded into registers, use scalar LDS for the internal Stockham exchanges.
++        const bool internal_scalar_lds
++            = direct_to_from_reg && length == 512 && threads_per_transform == 128
++              && factors.size() == 3 && factors[0] == 8 && factors[1] == 8
++              && factors[2] == 8 && precisions.size() == 1
++              && precisions.front() == rocfft_precision_double;
++        return {Declaration{lds_is_real, Literal{internal_scalar_lds ? "true" : "false"}}};
+     }
+ 
+     StatementList store_global_generator(unsigned int h,
+@@ -386,9 +399,56 @@
+         return stmts;
+     }
+ 
++    StatementList static_load_global_generator(unsigned int h,
++                                                    unsigned int hr,
++                                                    unsigned int width,
++                                                    unsigned int dt,
++                                                    Expression   guard) const
++    {
++        if(hr == 0)
++            hr = h;
++        (void)guard;
++        StatementList work;
++        const auto tid = Parens{thread + dt + h * threads_per_transform};
++        const auto row = static_initial_reg_load_linear
++                             ? Expression{thread_id / threads_per_transform}
++                             : Expression{thread_id % transforms_per_block};
++
++        // This is the exact inverse of load_lds_generator() for the first
++        // Stockham pass: R[hr*width+w] is the input element at tid plus the
++        // radix stride.  Only the global-to-LDS staging is removed.
++        for(unsigned int w = 0; w < width; ++w)
++        {
++            const auto idx = Parens{tid + w * length / width};
++            const auto global_idx
++                = Parens{Parens{Expression{idx}} * stride0 + row * stride_load_in};
++            work += Assign{R[hr * width + w], LoadGlobal{buf, offset_in + global_idx}};
++        }
++        return work;
++    }
++
+     StatementList load_from_global(bool load_registers) override
+     {
+         StatementList stmts;
++
++        if(load_registers && static_initial_reg_load)
++        {
++            stmts += CommentLines{"static SBRC initial global-to-register load",
++                                   "generated from the first-pass LDS/register map"};
++            stmts += Assign{thread,
++                            static_initial_reg_load_linear
++                                ? Expression{thread_id % threads_per_transform}
++                                : Expression{thread_id / transforms_per_block}};
++
++            const auto width  = factors.front();
++            const auto height = static_cast<float>(length) / width / threads_per_transform;
++            auto       load_global = std::mem_fn(&StockhamKernelRC::static_load_global_generator);
++            stmts += add_work(std::bind(load_global, this, _1, _2, _3, _4, _5),
++                              width,
++                              height,
++                              ThreadGuardMode::GUARD_BY_IF);
++            return stmts;
++        }
+ 
+         if(!load_registers)
+         {
+--- official/library/src/device/kernels/configs/config_sbcc.py
++++ EXP131/library/src/device/kernels/configs/config_sbcc.py
+@@ -80,7 +80,9 @@
+     NS(length=243, factors=[3, 3, 3, 3, 3],    use_3steps_large_twd={
+         'sp': 'true', 'dp': 'false'}, workgroup_size=243),
+     NS(length=256, factors=[8, 4, 8], use_3steps_large_twd={
+-        'sp': 'true',  'dp': 'false'}, flavour='wide'),
++        'sp': 'true',  'dp': 'false'}, flavour='wide', workgroup_size=128,
++        threads_per_transform=32, half_lds=True, half_lds_precision=['dp'],
++        runtime_compile=True),
+     NS(length=280, factors=[8, 5, 7], use_3steps_large_twd={
+         'sp': 'false',  'dp': 'false'}, runtime_compile=True),
+     NS(length=289, factors=[17, 17],    use_3steps_large_twd={
+@@ -90,5 +92,12 @@
+     NS(length=343, factors=[7, 7, 7],    use_3steps_large_twd={
+         'sp': 'true', 'dp': 'true'}),
+     NS(length=512, factors=[8, 8, 8],    use_3steps_large_twd={
+-        'sp': 'true', 'dp': 'false'}),
++        'sp': 'true', 'dp': 'false'}, workgroup_size=128,
++        threads_per_transform=64, half_lds=True, half_lds_precision=['dp'],
++        runtime_compile=True),
++    # list_large_kernels doubles WGS for half-LDS, giving DP an actual WGS of 256.
++    NS(length=1024, factors=[8, 8, 4, 4], use_3steps_large_twd={
++        'sp': 'true', 'dp': 'false'}, workgroup_size=128,
++        threads_per_transform=64, half_lds=True, half_lds_precision=['dp'],
++        runtime_compile=True),
+ ]
+--- official/library/src/device/kernels/configs/config_sbrc.py
++++ EXP131/library/src/device/kernels/configs/config_sbrc.py
+@@ -47,6 +47,7 @@
+     NS(length=289, factors=[17, 17], scheme='CS_KERNEL_STOCKHAM_BLOCK_RC', workgroup_size=128, threads_per_transform=17, runtime_compile=True),
+     NS(length=343, factors=[7, 7, 7], scheme='CS_KERNEL_STOCKHAM_BLOCK_RC', workgroup_size=256, threads_per_transform=49, runtime_compile=True),
+     NS(length=512, factors=[8, 8, 8], scheme='CS_KERNEL_STOCKHAM_BLOCK_RC', workgroup_size=512, threads_per_transform=128),
++    NS(length=1024, factors=[8, 8, 4, 4], scheme='CS_KERNEL_STOCKHAM_BLOCK_RC', workgroup_size=512, threads_per_transform=128, runtime_compile=True), # EXP-122; DP derives WGS=256, TPB=2
+     NS(length=625, factors=[5, 5, 5, 5], scheme='CS_KERNEL_STOCKHAM_BLOCK_RC', workgroup_size=128, threads_per_transform=125, runtime_compile=True),
+     NS(length=1331, factors=[11, 11, 11], scheme='CS_KERNEL_STOCKHAM_BLOCK_RC', workgroup_size=256, threads_per_transform=121, runtime_compile=True),
+ ]
+--- official/library/src/device/kernels/configs/config_sbrr.py
++++ EXP131/library/src/device/kernels/configs/config_sbrr.py
+@@ -222,7 +222,7 @@
+     NS(length= 504, workgroup_size= 64, threads_per_transform= 63, factors=(7, 9, 4, 2), half_lds=False, direct_to_from_reg=False, runtime_compile=True),
+     NS(length= 507, workgroup_size=128, threads_per_transform= 39, factors=(13, 3, 13), runtime_compile=True),
+     NS(length= 510, workgroup_size=256, threads_per_transform= 34, factors=(17, 2, 3, 5), runtime_compile=True),
+-    NS(length= 512, workgroup_size= 64, threads_per_transform= 64, factors=(8, 8, 8)),
++    NS(length= 512, workgroup_size=256, threads_per_transform= 64, factors=(16, 16, 2), runtime_compile=True),
+     NS(length= 520, workgroup_size= 64, threads_per_transform= 52, factors=(13, 10, 4), half_lds=False, direct_to_from_reg=False, runtime_compile=True),
+     NS(length= 525, workgroup_size= 128, threads_per_transform=105, factors=(7, 3, 5, 5), half_lds=False, direct_to_from_reg=False, runtime_compile=True),
+     NS(length= 528, workgroup_size= 64, threads_per_transform= 48, factors=(4, 4, 3, 11), runtime_compile=True),
+@@ -318,7 +318,7 @@
+     NS(length=1008, workgroup_size= 64, threads_per_transform= 56, factors=(2, 2, 2, 2, 3, 3, 7), runtime_compile=True),
+     NS(length=1014, workgroup_size=256, threads_per_transform= 78, factors=(13, 6, 13), half_lds=False, runtime_compile=True),
+     NS(length=1020, workgroup_size=256, threads_per_transform= 68, factors=(2, 17, 2, 3, 5), runtime_compile=True),
+-    NS(length=1024, workgroup_size=128, threads_per_transform=128, factors=(8, 8, 4, 4)),
++    NS(length=1024, workgroup_size=256, threads_per_transform= 64, factors=(16, 16, 4), runtime_compile=True),
+     NS(length=1040, workgroup_size=256, threads_per_transform=208, factors=(13, 16, 5), runtime_compile=True),
+     NS(length=1050, workgroup_size=256, threads_per_transform=210, factors=(2, 3, 5, 5, 7), half_lds=False, runtime_compile=True),
+     NS(length=1053, workgroup_size=128, threads_per_transform=117, factors=(3, 3, 13, 3, 3), runtime_compile=True),
