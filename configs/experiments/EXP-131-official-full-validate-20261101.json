@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-131",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "842b98916033e212ca9fe0e327381e6d33eb8080",
+  "starting_experiment_commit": "ed2204a1643a617665a01dc0549de1a80d16f7c3",
+  "candidate_branch": "exp-131-radix-arithmetic",
+  "reference_policy": "User selected approved original official EXP096 as baseline; reuse current EXP131 build.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-131-radix-arithmetic-20261101",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "e479952bebeb24e611f11ef423b2ef2cc91e3bb3",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-131-official-full-validate-20261101",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "00:20:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05"
+  },
+  "post_build_validation": {
+    "script": "/public/home/zhangkewei/zr/experiments/EXP-131/scripts/validate_official_full.py",
+    "sha256": "3b709e68af88ccb2caeb6019df41bfde9721b7729d513b483d31ce51b69d63d3",
+    "inputs": [
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-131/records/official-full-20261101/scope.json",
+        "sha256": "54f57afbc9420c9fe4995ffddf6887e85bc95850c77c476b21befe756ee9ad76"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-validate-20261101/radix-arithmetic-validation.json",
+        "sha256": "fed7975bc6e9e1cc91ca6668bea44344cb8df59f065ac27b44d2caa233f92cae"
+      }
+    ]
+  },
+  "validation": {
+    "profile": "exp131-official-full-complex-supplement",
+    "sample_N": [
+      100000,
+      69938,
+      70304
+    ],
+    "smoke_N": [
+      100000,
+      69938
+    ],
+    "real_validation": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-validate-20261101/radix-arithmetic-validation.json"
+  },
+  "existing_build_validation": {
+    "build_record": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-build-20261101/build-provenance.json",
+    "evidence_record": "official-full-validation.json",
+    "isolated_helpers": true
+  },
+  "acceptance": "Reuse accepted real numerical/path evidence for the same library. Supplement default z2z strict correctness and actual forward optimized butterfly calls; no release validation or forced paths."
+}

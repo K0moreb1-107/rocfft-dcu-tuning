@@ -1,0 +1,20 @@
+{
+  "CPU_source_replay_coverage": [
+    "FwdRad10B1",
+    "FwdRad11B1",
+    "FwdRad13B1",
+    "FwdRad17B1",
+    "FwdRad5B1"
+  ],
+  "modified_body_rejected": true,
+  "existing_z2z_trace_replay": {
+    "plan_executions": 43,
+    "correctness_executions": 3,
+    "warmups": 10,
+    "samples": 30,
+    "benchmark_executions": 40,
+    "kernels_per_execution": 2,
+    "checked_kernel_dispatches": 80
+  },
+  "new_GPU_validation": "pending submission"
+}
