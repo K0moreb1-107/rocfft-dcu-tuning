@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-131",
+  "run_id": "EXP-131-radix-arithmetic-queue-20261101",
+  "gpu_arch": "gfx936",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "02:00:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "dependency": "afterok:1011528"
+  },
+  "revalidated_measurement": {
+    "validation_arm": "candidate",
+    "validation_config": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-validate-20261101/submit-manifest.json",
+    "validation_job_id": "1011528",
+    "measurement_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-131-radix-arithmetic-performance-20261101.json",
+    "measurement_config_sha256": "ada0078062eb52547cc85ab0127b06108e41cfd5524a9796e6bca303ad8a329a"
+  }
+}
