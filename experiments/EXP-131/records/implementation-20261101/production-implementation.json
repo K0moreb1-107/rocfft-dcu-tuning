@@ -1,0 +1,46 @@
+{
+  "experiment": "EXP-131",
+  "branch": "exp-131-radix-arithmetic",
+  "base_commit": "ed2204a1643a617665a01dc0549de1a80d16f7c3",
+  "formatting": "Existing rocFFT four-space and aligned-assignment style; no formatting dependency added.",
+  "files": [
+    {
+      "radix": 5,
+      "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/rtc_radix_functions/radix_5.h",
+      "before_sha256": "6ca258d3be7eb99d6f52be6e1ce383ea6fbee71cc0f46962457ff5594997c158",
+      "after_sha256": "535000425d7b9a332d973730861cf56b3b3221a7c91acd607b3471e38af19fb8",
+      "prototype_tokens_identical": true
+    },
+    {
+      "radix": 10,
+      "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/rtc_radix_functions/radix_10.h",
+      "before_sha256": "0c72f0e0f2959e26a016a48638eab1262ba11858a0fe76ec6c13b3988a03dead",
+      "after_sha256": "1f1c53de6e7c8cad69e60b0c5416977be792202083e196330bf09d556d1cc97d",
+      "prototype_tokens_identical": true
+    },
+    {
+      "radix": 11,
+      "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/rtc_radix_functions/radix_11.h",
+      "before_sha256": "0e062eaa727c7f6d1cd22c18c7f2a2bd49316831a3f1633a707693d711a65dd0",
+      "after_sha256": "1ab8785fcacc76f0d17423244246d0f62f0e8f128f871f64b276b1ee88441b87",
+      "prototype_tokens_identical": true
+    },
+    {
+      "radix": 13,
+      "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/rtc_radix_functions/radix_13.h",
+      "before_sha256": "08994a50594951c535cc5453d20b53baa81e5dd06178adfa0e11302e29427fa8",
+      "after_sha256": "d2f13826e9b97dcc2181fdf457c447672e3decd2b9dbbfab927439a9817d5e12",
+      "prototype_tokens_identical": true
+    },
+    {
+      "radix": 17,
+      "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/rtc_radix_functions/radix_17.h",
+      "before_sha256": "be3f3d8453b7376795a65b7a9b50b37dd5b3435fec33478f5e31bab03ea81d7f",
+      "after_sha256": "a083a63d108fd2df0b979a2dee107fbdc7c6b182506434a58501add9b6d414bd",
+      "prototype_tokens_identical": true
+    }
+  ],
+  "new_dispatch_conditions": 0,
+  "new_compile_switches": 0,
+  "algorithm": "Shared cosine base for radix-5; fixed coprime 2x5 radix-10; paired even/odd accumulators for radix-11/13/17."
+}
