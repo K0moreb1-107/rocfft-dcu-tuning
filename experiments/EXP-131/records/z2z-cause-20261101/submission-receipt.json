@@ -1,0 +1,29 @@
+{
+  "job": "1013296",
+  "run": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-z2z-speedup-diagnose-20261101",
+  "cases": 8,
+  "metadata_processes": 24,
+  "profile_processes": 24,
+  "instrumented_samples": 1440,
+  "new_formal_samples": 0,
+  "libraries": {
+    "official": {
+      "source_commit": "dabb6df2b988f8eabed1e2fecefaaf4e818bc7ef",
+      "library_sha256": "3a8f9b03c069b3ff6c3a2ff93d4a90028ad1c248c01c6db34f99a4d84038cea5",
+      "install": "/public/home/zhangkewei/zr/experiments/EXP-096/artifacts/install/install-exp096-official"
+    },
+    "previous": {
+      "source_commit": "842b98916033e212ca9fe0e327381e6d33eb8080",
+      "library_sha256": "974f5a4f1acfd471b751849277a8a949b2c4e59466b907ea9078ee4fb65ae0b3",
+      "install": "/public/home/zhangkewei/zr/experiments/EXP-129/artifacts/install/EXP-129-stable-scale-fix-20261030"
+    },
+    "candidate": {
+      "source_commit": "9521bf68cd83134abbeb2d250ff5e3f486ed784d",
+      "library_sha256": "becb5b9d4ecac74e010cb4a1d68477a3d4ac3fab086d8a6d21d9419421350ab2",
+      "install": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/install/EXP-131-radix-arithmetic-20261101"
+    }
+  },
+  "script_commit": "35012bae0fcbf4fa00f70a57c9a73311f1506b1f",
+  "status": "submitted; runtime results not polled",
+  "production_changes": false
+}
