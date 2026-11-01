@@ -1,0 +1,87 @@
+{
+  "experiment": "EXP-131",
+  "measurement_job": "1011530",
+  "size_count": 145,
+  "directions": [
+    "z2d",
+    "d2z"
+  ],
+  "samples_per_case_version": 30,
+  "raw_points": 17400,
+  "median_points": 580,
+  "svg_raw_points_by_group": {
+    "z2d_EXP129": 4350,
+    "z2d_EXP131": 4350,
+    "d2z_EXP129": 4350,
+    "d2z_EXP131": 4350
+  },
+  "y_range": [
+    0.18,
+    1.52
+  ],
+  "normalization": "For each N and direction: reference = median of the 30 EXP129 elapsed times. Every raw point is reference / that single elapsed time. Each highlighted diamond is reference / median elapsed time of its own version. The two versions use the same reference.",
+  "sources": {
+    "summary": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-performance-20261101/summary.json",
+      "sha256": "8bc8e0777ec6b8a7219ab6ebb02c33919a2999bf8fb44de93166359655bf8d3b"
+    },
+    "geometry": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-130/records/next-directions-20261101/geometry-model.json",
+      "sha256": "f98fe50577ca93f348dcf8df9f3c1980a4656d11c4ea4d2de82d69ca686db9ae"
+    },
+    "function_pool": {
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_0.cpp": "28c5ba1d263975036c7b95f0e45258b60e95fd2d7bf2dd9976accd74ce855702",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_1.cpp": "8f2c8a95d9fd2ae025f0b2ee132da7824c3da0f9ef2104e537e2b471c911e6a5",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_2.cpp": "3421049e4576e7750c3e77005b7e16205de7075ec375795a4b33192abc0bd785",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_3.cpp": "e7f37ac84dfd043eff7805eea890570d04b4ecf941ca3a19f3ce054f3d3af6a5",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_4.cpp": "0fa874aa09f92a9b10a1f2e951e02f3a903f1d4254a00577d331fc4eda105849",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_5.cpp": "9ee4d9a479caff65acc637395fe33e168b2d8117fee61c44ca67684e6aa13cd9",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_6.cpp": "1d4fa692d3d8b64b3cf665fe40304f4f51fc3510fa023ffb4bab2e8d50a45deb",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_7.cpp": "6b6cadcfddb497d9378e6875cde9679f9ab7218781a5913ebc8e8e4dfa4c8ee7",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool.cpp": "70ca45ba26e7ab6ef330e945dece33afbff8bdbb3a53011a6cc155c3e561454b"
+    },
+    "built_source_commit": "9521bf68cd83134abbeb2d250ff5e3f486ed784d",
+    "library_sha256": {
+      "previous": "974f5a4f1acfd471b751849277a8a949b2c4e59466b907ea9078ee4fb65ae0b3",
+      "candidate": "becb5b9d4ecac74e010cb4a1d68477a3d4ac3fab086d8a6d21d9419421350ab2"
+    }
+  },
+  "files": {
+    "EXP131-radix-all-samples.png": {
+      "bytes": 683343,
+      "sha256": "d1e6f4397b96965c2862fc50ccb9135e42ea5f03329103b53e891085487c13d8"
+    },
+    "EXP131-radix-all-samples.svg": {
+      "bytes": 4363126,
+      "sha256": "7c87d55f1d58909fa36427567c11fe13927375b395724d91064692ea7e7518c1"
+    },
+    "EXP131-radix-all-samples.pdf": {
+      "bytes": 190828,
+      "sha256": "39f4dd9c4705bd6498d99e774297e93677aae9d3f493df011f960178cca85dd2"
+    },
+    "index.html": {
+      "bytes": 4365665,
+      "sha256": "705a6c7f70b54fff2e90cc95edb36a877e8bbc9942b48aba2ac710c9a76e8c3c"
+    },
+    "raw-samples.csv": {
+      "bytes": 1733637,
+      "sha256": "2ba24e1a9d8e151d93ca3d64a3c264c688296e17c30fe25b2a9322022529e600"
+    },
+    "median-and-iqr.csv": {
+      "bytes": 81994,
+      "sha256": "e3728356fd92225269494a54520109149974b68e38b2b89423447f66416c846d"
+    },
+    "combined-data.json": {
+      "bytes": 4190207,
+      "sha256": "5c195ccf54adb9174ce4f922d8ccc68d057abad52c798e9d82daf537b450e3eb"
+    },
+    "README.md": {
+      "bytes": 1531,
+      "sha256": "9aed4ebf54d5d6acd73ccfb4a50d7e9e2748ca26580a007819055409e4a0747d"
+    },
+    "render_summary.py": {
+      "bytes": 12822,
+      "sha256": "944afda9fa6fa313c37511949cde5bb3f5d8a995103475041792d8ee8756cd76"
+    }
+  }
+}
