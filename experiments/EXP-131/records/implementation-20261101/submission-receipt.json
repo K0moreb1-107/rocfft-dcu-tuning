@@ -1,0 +1,143 @@
+{
+  "experiment": "EXP-131",
+  "branch": "exp-131-radix-arithmetic",
+  "implementation_commit": "e479952bebeb24e611f11ef423b2ef2cc91e3bb3",
+  "starting_stable_main": "ed2204a1643a617665a01dc0549de1a80d16f7c3",
+  "previous_registry": "EXP-129-stable-scale-fix-20261030",
+  "radices": [
+    5,
+    10,
+    11,
+    13,
+    17
+  ],
+  "submitted": [
+    {
+      "kind": "build",
+      "job_id": "1011522",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-build-20261101",
+      "manifest_sha256": "4756604b536825491bfed2a48ae6efa845f1cdba7941e7a711736be4add10006",
+      "submission": {
+        "job": "1011522",
+        "argv": [
+          "sbatch",
+          "--parsable",
+          "--chdir=/public/home/zhangkewei/zr",
+          "--output=/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-build-20261101/logs/slurm_%j.out",
+          "--error=/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-build-20261101/logs/slurm_%j.err",
+          "--cpus-per-task=16",
+          "--partition=hx1hdnormal01",
+          "--time=02:00:00",
+          "--exclude=a01r4n05",
+          "/public/home/zhangkewei/zr/jobs/workspace_task.slurm",
+          "build",
+          "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-build-20261101/submit-manifest.json"
+        ]
+      }
+    },
+    {
+      "kind": "validate",
+      "job_id": "1011528",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-validate-20261101",
+      "manifest_sha256": "0bb5b0f1c928b0fd9cbb00f1bfd5020f46bae413fd84c9c17f346e709264663e",
+      "submission": {
+        "job": "1011528",
+        "argv": [
+          "sbatch",
+          "--parsable",
+          "--chdir=/public/home/zhangkewei/zr",
+          "--output=/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-validate-20261101/logs/slurm_%j.out",
+          "--error=/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-validate-20261101/logs/slurm_%j.err",
+          "--cpus-per-task=8",
+          "--partition=hx1hdnormal01",
+          "--time=01:00:00",
+          "--exclusive",
+          "--exclude=a01r4n05",
+          "--dependency=afterok:1011522",
+          "/public/home/zhangkewei/zr/jobs/workspace_task.slurm",
+          "validate",
+          "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-validate-20261101/submit-manifest.json"
+        ]
+      }
+    },
+    {
+      "kind": "queue",
+      "job_id": "1011530",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-queue-20261101",
+      "manifest_sha256": "823e841cdd66d66d6ad0204974cfde760723168601e87e33110cf7a18663d509",
+      "submission": {
+        "job": "1011530",
+        "argv": [
+          "sbatch",
+          "--parsable",
+          "--chdir=/public/home/zhangkewei/zr",
+          "--output=/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-queue-20261101/logs/slurm_%j.out",
+          "--error=/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-queue-20261101/logs/slurm_%j.err",
+          "--cpus-per-task=8",
+          "--partition=hx1hdnormal01",
+          "--time=02:00:00",
+          "--exclusive",
+          "--exclude=a01r4n05",
+          "--dependency=afterok:1011528",
+          "/public/home/zhangkewei/zr/jobs/workspace_task.slurm",
+          "measure",
+          "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-queue-20261101/submit-manifest.json"
+        ]
+      }
+    }
+  ],
+  "host_checks": {
+    "transforms": 81920,
+    "roundtrips": 81920,
+    "passed": true
+  },
+  "device_type_compilation": {
+    "command": [
+      "/public/software/compiler/dtk-26.04/bin/hipcc",
+      "-O1",
+      "-std=c++17",
+      "--offload-arch=gfx936",
+      "--cuda-device-only",
+      "-mcumode",
+      "-S",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/device-type-check-20261101/device-types.hip.cpp",
+      "-o",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/device-type-check-20261101/device-types.s",
+      "-I/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/shared",
+      "-I/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/kernels",
+      "-I/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/rtc_radix_functions"
+    ],
+    "returncode": 0,
+    "elapsed_seconds": 2.430961614474654,
+    "precision": [
+      "FP16",
+      "FP32",
+      "FP64"
+    ],
+    "radices": [
+      5,
+      10,
+      11,
+      13,
+      17
+    ],
+    "directions": [
+      "forward",
+      "inverse"
+    ],
+    "gpu_execution": false,
+    "source_sha256": "87f42984333ed216b912445e19d511d641483d0d9281df9f3b084a1c10658464"
+  },
+  "numerical_path_cases": 10,
+  "performance_cases": 393,
+  "performance_processes": 786,
+  "performance_samples": 23580,
+  "warmups": 10,
+  "event_iterations": 30,
+  "performance_reference": "EXP129 approved stable installation; same exclusive node and single card; adjacent alternating processes.",
+  "source_state_policy": "Actual identities are recorded by the existing workers; no workspace/source-state freeze or comparison is added.",
+  "speedup_prev": null,
+  "speedup_baseline": null,
+  "result_status": "Tasks submitted; results not polled.",
+  "record_directory": "/public/home/zhangkewei/zr/experiments/EXP-131/records/implementation-20261101"
+}
