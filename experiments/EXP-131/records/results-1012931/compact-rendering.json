@@ -1,0 +1,70 @@
+{
+  "complete": true,
+  "measurement_job": "1012931",
+  "raw_values_unchanged": true,
+  "hidden_below_0p5": 41,
+  "break_contains_no_points_or_IQR": true,
+  "outputs": [
+    {
+      "func": "z2d_1d",
+      "shown_raw_points": 11624,
+      "broken_axis": true,
+      "y_ranges": [
+        [
+          0.5,
+          2.2
+        ],
+        [
+          3.3,
+          5.2
+        ]
+      ],
+      "files": [
+        "EXP131-official-full-z2d.png",
+        "EXP131-official-full-z2d.svg",
+        "EXP131-official-full-z2d.pdf"
+      ]
+    },
+    {
+      "func": "d2z_1d",
+      "shown_raw_points": 11625,
+      "broken_axis": true,
+      "y_ranges": [
+        [
+          0.5,
+          2.2
+        ],
+        [
+          3.3,
+          5.2
+        ]
+      ],
+      "files": [
+        "EXP131-official-full-d2z.png",
+        "EXP131-official-full-d2z.svg",
+        "EXP131-official-full-d2z.pdf"
+      ]
+    },
+    {
+      "func": "z2z_1d",
+      "shown_raw_points": 11630,
+      "broken_axis": false,
+      "y_ranges": [
+        [
+          0.5,
+          2.2
+        ]
+      ],
+      "files": [
+        "EXP131-official-full-z2z.png",
+        "EXP131-official-full-z2z.svg",
+        "EXP131-official-full-z2z.pdf"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "raw-samples.csv": "95f3d8b4cdc7984d1c6fb64aa9ae827ddb5320b23b5a3908622bf0a23e49b51e",
+    "medians.csv": "ac521d860b091965f4340814387f5295530cc1df23aa2454ff7b1cb2759a27ba",
+    "plot-summary.json": "568943137bc61f8336c623dfe10f1bad288b1f7be837c9b01aad2810ee45e485"
+  }
+}

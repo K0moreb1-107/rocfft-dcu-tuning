@@ -1,0 +1,165 @@
+{
+  "question": "Explain z2z gains vs official EXP096 by separating inherited changes from EXP131 arithmetic changes.",
+  "formal_source_job": "1012931",
+  "cases": [
+    {
+      "N": 1048576,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 69938,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 524288,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 70304,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 123904,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 212960,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 681472,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 65536,
+      "func": "z2z_1d"
+    }
+  ],
+  "versions": [
+    "EXP096 official original",
+    "EXP129 stable",
+    "EXP131 current"
+  ],
+  "ordinary_complex_only": true,
+  "mode": "Existing identical v3 executable, separate metadata and hipprof processes per N/version, no source changes or rebuild.",
+  "metadata_processes": 24,
+  "profile_processes": 24,
+  "total_processes": 48,
+  "warmups": 10,
+  "samples_per_process": 30,
+  "instrumented_samples": 1440,
+  "formal_new_samples": 0,
+  "groupFacts": {
+    "CC映射未变": {
+      "N": 132,
+      "geomean": 1.0370796259336865,
+      "faster": 97,
+      "slower": 35
+    },
+    "新增CC映射": {
+      "N": 62,
+      "geomean": 1.291482476596875,
+      "faster": 62,
+      "slower": 0
+    }
+  },
+  "known_cases": [
+    {
+      "N": 65536,
+      "func": "z2z_1d",
+      "speedup": 1.0292397847936807,
+      "official_us": 28.16000021994114,
+      "current_us": 27.35999971628189,
+      "time_change_pct": -2.8409108572830855,
+      "iqr_overlap": false,
+      "official_drift": false,
+      "current_drift": false,
+      "unclear": false
+    },
+    {
+      "N": 69938,
+      "func": "z2z_1d",
+      "speedup": 1.093167658807433,
+      "official_us": 38.47950138151646,
+      "current_us": 35.19999980926514,
+      "time_change_pct": -8.522723669768295,
+      "iqr_overlap": false,
+      "official_drift": false,
+      "current_drift": true,
+      "unclear": true
+    },
+    {
+      "N": 70304,
+      "func": "z2z_1d",
+      "speedup": 1.0904976865484364,
+      "official_us": 38.55999931693077,
+      "current_us": 35.360001027584076,
+      "time_change_pct": -8.298750897388253,
+      "iqr_overlap": false,
+      "official_drift": true,
+      "current_drift": true,
+      "unclear": true
+    },
+    {
+      "N": 123904,
+      "func": "z2z_1d",
+      "speedup": 1.4786967984531876,
+      "official_us": 47.200001776218414,
+      "current_us": 31.919999979436398,
+      "time_change_pct": -32.37288394442561,
+      "iqr_overlap": false,
+      "official_drift": true,
+      "current_drift": true,
+      "unclear": true
+    },
+    {
+      "N": 212960,
+      "func": "z2z_1d",
+      "speedup": 1.5109780346360913,
+      "official_us": 60.55999919772148,
+      "current_us": 40.0799997150898,
+      "time_change_pct": -33.817701046802895,
+      "iqr_overlap": false,
+      "official_drift": true,
+      "current_drift": true,
+      "unclear": true
+    },
+    {
+      "N": 524288,
+      "func": "z2z_1d",
+      "speedup": 1.5246304989319612,
+      "official_us": 99.04000163078308,
+      "current_us": 64.96000289916992,
+      "time_change_pct": -34.410337409587235,
+      "iqr_overlap": false,
+      "official_drift": false,
+      "current_drift": true,
+      "unclear": true
+    },
+    {
+      "N": 681472,
+      "func": "z2z_1d",
+      "speedup": 1.4007969078902283,
+      "official_us": 140.6400054693222,
+      "current_us": 100.39999708533287,
+      "time_change_pct": -28.612064006757233,
+      "iqr_overlap": false,
+      "official_drift": false,
+      "current_drift": false,
+      "unclear": false
+    },
+    {
+      "N": 1048576,
+      "func": "z2z_1d",
+      "speedup": 1.540961437033907,
+      "official_us": 182.0800006389618,
+      "current_us": 118.15999820828438,
+      "time_change_pct": -35.10544936641422,
+      "iqr_overlap": false,
+      "official_drift": false,
+      "current_drift": false,
+      "unclear": false
+    }
+  ],
+  "scope_description": "First inspect 1048576 and 69938, stop on representative failures; then aggregate failures for remaining six sizes. No forced plan selection and no fixed kernel count."
+}

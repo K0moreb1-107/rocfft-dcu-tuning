@@ -1,0 +1,18 @@
+{
+  "branch": "exp-130-cc-real-boundary-cleanup",
+  "head": "23b161b43e43973744fb8e90b72560f2da492c7b",
+  "production_files": {
+    "device/generator/rtc_radix_functions/radix_11.h": "0e062eaa727c7f6d1cd22c18c7f2a2bd49316831a3f1633a707693d711a65dd0",
+    "device/generator/rtc_radix_functions/radix_13.h": "08994a50594951c535cc5453d20b53baa81e5dd06178adfa0e11302e29427fa8",
+    "device/generator/rtc_radix_functions/radix_17.h": "be3f3d8453b7376795a65b7a9b50b37dd5b3435fec33478f5e31bab03ea81d7f",
+    "device/generator/stockham_gen_base.h": "6bd5f5c78da16b86287256c307dc90507c1601939264eeca587ef40f10fb1613",
+    "device/generator/stockham_gen_cc_real_rows.h": "7752d3be8db54e63d0542bbea0335f86e50f5020d2a57c075ca525a7946d8edd",
+    "device/generator/stockham_gen_cc_real_columns.h": "d596c18d2fb4157bab2faaa06efdda02f80d969b740a7f77eaff3a2064bf26ca"
+  },
+  "working_changes": " m VkFFT\n M experiments/EXP-130/scripts/validate_boundary_cleanup.py\n",
+  "prime_coverage": {
+    "11": 40,
+    "13": 29,
+    "17": 22
+  }
+}

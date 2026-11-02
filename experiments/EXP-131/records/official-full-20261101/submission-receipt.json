@@ -1,0 +1,39 @@
+{
+  "experiment": "EXP-131",
+  "baseline": "approved official EXP096",
+  "baseline_source_commit": "dabb6df2b988f8eabed1e2fecefaaf4e818bc7ef",
+  "baseline_library_sha256": "3a8f9b03c069b3ff6c3a2ff93d4a90028ad1c248c01c6db34f99a4d84038cea5",
+  "candidate_build_source_commit": "9521bf68cd83134abbeb2d250ff5e3f486ed784d",
+  "candidate_library_sha256": "becb5b9d4ecac74e010cb4a1d68477a3d4ac3fab086d8a6d21d9419421350ab2",
+  "N": 194,
+  "types": [
+    "z2d_1d",
+    "d2z_1d",
+    "z2z_1d"
+  ],
+  "cases": 582,
+  "processes": 1164,
+  "warmups": 10,
+  "samples_per_process": 30,
+  "formal_samples": 34920,
+  "validation": {
+    "job": "1012926",
+    "run": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-validate-20261101"
+  },
+  "performance": {
+    "job": "1012931",
+    "queue_run": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-queue-20261101",
+    "run": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-performance-20261101"
+  },
+  "plots": {
+    "job": "1012932",
+    "run": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-plots-20261101",
+    "output": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-plots-20261101/plots",
+    "archive": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-plots-20261101/plots/EXP131-official-full-three-types.zip",
+    "minimum_GPU_allocation": 1,
+    "uses_GPU": false
+  },
+  "result_status": "submitted, results not polled",
+  "new_build": false,
+  "new_production_changes": false
+}

@@ -1,0 +1,153 @@
+{
+  "complete": true,
+  "gpu_execution": false,
+  "results": [
+    {
+      "radix": 5,
+      "header": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/rtc_radix_functions/radix_5.h",
+      "header_sha256": "535000425d7b9a332d973730861cf56b3b3221a7c91acd607b3471e38af19fb8",
+      "source": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/host-radix-check-20261101/radix5-cpu.cpp",
+      "source_sha256": "2e18263044c9ec6c0d6fdd5d2cb64de035315b51c4da127d4428b9b8a776f49a",
+      "numerical": [
+        {
+          "precision": "FP64",
+          "transforms": 8192,
+          "roundtrips": 8192,
+          "max_scaled_difference": 1.9997534687644978e-16,
+          "max_scaled_direct_dft_error": 1.715045539774933e-16,
+          "max_scaled_roundtrip_error": 8.720216678472372e-17,
+          "tolerance": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "precision": "FP32",
+          "transforms": 8192,
+          "roundtrips": 8192,
+          "max_scaled_difference": 1.1308917317820504e-07,
+          "max_scaled_direct_dft_error": 7.730974371003563e-08,
+          "max_scaled_roundtrip_error": 4.533463230820781e-08,
+          "tolerance": 7.62939453125e-06,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "radix": 10,
+      "header": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/rtc_radix_functions/radix_10.h",
+      "header_sha256": "1f1c53de6e7c8cad69e60b0c5416977be792202083e196330bf09d556d1cc97d",
+      "source": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/host-radix-check-20261101/radix10-cpu.cpp",
+      "source_sha256": "f7c470423f2339cd06253ca330d3c51de591e8ca4fcb0955bce7566d6d1ca17f",
+      "numerical": [
+        {
+          "precision": "FP64",
+          "transforms": 8192,
+          "roundtrips": 8192,
+          "max_scaled_difference": 2.2977960596598984e-16,
+          "max_scaled_direct_dft_error": 1.327708754823997e-16,
+          "max_scaled_roundtrip_error": 4.8042518492710245e-17,
+          "tolerance": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "precision": "FP32",
+          "transforms": 8192,
+          "roundtrips": 8192,
+          "max_scaled_difference": 1.1773251376108659e-07,
+          "max_scaled_direct_dft_error": 7.501227301225855e-08,
+          "max_scaled_roundtrip_error": 2.918900835947457e-08,
+          "tolerance": 7.62939453125e-06,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "radix": 11,
+      "header": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/rtc_radix_functions/radix_11.h",
+      "header_sha256": "1ab8785fcacc76f0d17423244246d0f62f0e8f128f871f64b276b1ee88441b87",
+      "source": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/host-radix-check-20261101/radix11-cpu.cpp",
+      "source_sha256": "a7b6f6b6218170f27b66e16f041c06670f5f00fd678c77f71d65b07b7bd90203",
+      "numerical": [
+        {
+          "precision": "FP64",
+          "transforms": 8192,
+          "roundtrips": 8192,
+          "max_scaled_difference": 1.9491328739141004e-16,
+          "max_scaled_direct_dft_error": 1.3769591117485175e-16,
+          "max_scaled_roundtrip_error": 5.24526334848259e-17,
+          "tolerance": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "precision": "FP32",
+          "transforms": 8192,
+          "roundtrips": 8192,
+          "max_scaled_difference": 9.759004207120927e-08,
+          "max_scaled_direct_dft_error": 8.270343199403677e-08,
+          "max_scaled_roundtrip_error": 2.4778788473897472e-08,
+          "tolerance": 7.62939453125e-06,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "radix": 13,
+      "header": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/rtc_radix_functions/radix_13.h",
+      "header_sha256": "d2f13826e9b97dcc2181fdf457c447672e3decd2b9dbbfab927439a9817d5e12",
+      "source": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/host-radix-check-20261101/radix13-cpu.cpp",
+      "source_sha256": "282197dec4173b753e99e60e1375c3142e0eb8c8aba1d891a3220dab48979ab9",
+      "numerical": [
+        {
+          "precision": "FP64",
+          "transforms": 8192,
+          "roundtrips": 8192,
+          "max_scaled_difference": 2.5501616988604155e-16,
+          "max_scaled_direct_dft_error": 1.351098035385555e-16,
+          "max_scaled_roundtrip_error": 4.090084131262004e-17,
+          "tolerance": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "precision": "FP32",
+          "transforms": 8192,
+          "roundtrips": 8192,
+          "max_scaled_difference": 9.817772316565482e-08,
+          "max_scaled_direct_dft_error": 8.160783029432185e-08,
+          "max_scaled_roundtrip_error": 3.6679781400240387e-08,
+          "tolerance": 7.62939453125e-06,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "radix": 17,
+      "header": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/rtc_radix_functions/radix_17.h",
+      "header_sha256": "a083a63d108fd2df0b979a2dee107fbdc7c6b182506434a58501add9b6d414bd",
+      "source": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/host-radix-check-20261101/radix17-cpu.cpp",
+      "source_sha256": "dd69835e00735f3b37c68d6523d4d0385da8c6dfc0bb13c42dd1435729489cd6",
+      "numerical": [
+        {
+          "precision": "FP64",
+          "transforms": 8192,
+          "roundtrips": 8192,
+          "max_scaled_difference": 1.9093834957186616e-16,
+          "max_scaled_direct_dft_error": 1.9617888278948638e-16,
+          "max_scaled_roundtrip_error": 5.224578939412501e-17,
+          "tolerance": 1.4210854715202004e-14,
+          "passed": true
+        },
+        {
+          "precision": "FP32",
+          "transforms": 8192,
+          "roundtrips": 8192,
+          "max_scaled_difference": 1.027865939283332e-07,
+          "max_scaled_direct_dft_error": 8.834432229584644e-08,
+          "max_scaled_roundtrip_error": 2.024663987622949e-08,
+          "tolerance": 7.62939453125e-06,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "transforms": 81920,
+  "roundtrips": 81920
+}

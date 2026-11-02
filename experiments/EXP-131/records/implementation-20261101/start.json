@@ -1,0 +1,29 @@
+{
+  "experiment": "EXP-131",
+  "branch": "exp-131-radix-arithmetic",
+  "base_commit": "ed2204a1643a617665a01dc0549de1a80d16f7c3",
+  "validated_base_source_commit": "842b98916033e212ca9fe0e327381e6d33eb8080",
+  "validated_base_registry": "EXP-129-stable-scale-fix-20261030",
+  "previous_branch": "exp-130-cc-real-boundary-cleanup",
+  "previous_head": "ebf0b9977fe93de1df6029e3881c1de5a2990031",
+  "previous_tracked_changes": " m VkFFT\n M experiments/EXP-130/scripts/validate_boundary_cleanup.py\n",
+  "exp130_validation_stash": "b27039778357e8698706a8e88847471dacfa98e9",
+  "exp130_validation_backup_sha256": "a6c5734a331bf656aa87af712faf32995bb97c6ee23feda3eb41adf20d7a6d91",
+  "radices": [
+    5,
+    10,
+    11,
+    13,
+    17
+  ],
+  "production_scope": "Five existing forward/inverse butterfly headers only.",
+  "resources": {
+    "free_bytes": 275962134528,
+    "estimated_build_peak_bytes": 21474836480
+  },
+  "protocol": "FFT-event-cufft261012-single-v3",
+  "warmups": 10,
+  "event_iterations": 30,
+  "acceptance": "Numerical correctness and actual optimized radix path before performance; same-card adjacent alternating EXP129/candidate.",
+  "status": "Implementing; no EXP131 jobs submitted."
+}

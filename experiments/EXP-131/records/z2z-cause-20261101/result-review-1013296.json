@@ -1,0 +1,537 @@
+{
+  "job": "1013296",
+  "complete": true,
+  "formal": false,
+  "elapsed": "00:03:11",
+  "start_taipei": "2026-11-01 23:34:20",
+  "end_taipei": "2026-11-01 23:37:31",
+  "numerical_checks": 48,
+  "failures": [],
+  "cases": [
+    {
+      "N": 1048576,
+      "kernel_count": {
+        "official": 5,
+        "previous": 2,
+        "candidate": 2
+      },
+      "instrumented_kernel_sum_median_us": {
+        "official": 173.27949999999998,
+        "previous": 108.24,
+        "candidate": 108.64
+      },
+      "EXP129_to_EXP131": {
+        "same_kernel_sequence": true,
+        "before_kernels": 2,
+        "after_kernels": 2,
+        "same_launch_geometry": true,
+        "window_kernel_sum_us": {
+          "before": {
+            "median": 108.24,
+            "p25": 106.91999999999999,
+            "p75": 109.79999999999998,
+            "count": 30
+          },
+          "after": {
+            "median": 108.64,
+            "p25": 107.36,
+            "p75": 109.56,
+            "count": 30
+          }
+        },
+        "window_device_span_us": {
+          "before": {
+            "median": 108.23999999999069,
+            "p25": 106.9199999999255,
+            "p75": 109.79999999993015,
+            "count": 30
+          },
+          "after": {
+            "median": 108.63999999989755,
+            "p25": 107.35999999986961,
+            "p75": 109.56000000005588,
+            "count": 30
+          }
+        },
+        "window_gap_us": {
+          "before": {
+            "median": 1.8616219676914625e-12,
+            "p25": -1.2572698437907093e-10,
+            "p75": 1.2572698437907093e-10,
+            "count": 30
+          },
+          "after": {
+            "median": -1.1175416148034856e-10,
+            "p25": -3.026805472927663e-10,
+            "p75": 6.984990363889665e-11,
+            "count": 30
+          }
+        },
+        "per_kernel_ratio": [
+          0.9942363112391931,
+          1.0030303030303032
+        ]
+      }
+    },
+    {
+      "N": 69938,
+      "kernel_count": {
+        "candidate": 3,
+        "previous": 3,
+        "official": 3
+      },
+      "instrumented_kernel_sum_median_us": {
+        "candidate": 24.479999999999997,
+        "previous": 29.12,
+        "official": 27.68
+      },
+      "EXP129_to_EXP131": {
+        "same_kernel_sequence": true,
+        "before_kernels": 3,
+        "after_kernels": 3,
+        "same_launch_geometry": true,
+        "window_kernel_sum_us": {
+          "before": {
+            "median": 29.12,
+            "p25": 29.0,
+            "p75": 29.28,
+            "count": 30
+          },
+          "after": {
+            "median": 24.479999999999997,
+            "p25": 24.32,
+            "p75": 26.4,
+            "count": 30
+          }
+        },
+        "window_device_span_us": {
+          "before": {
+            "median": 29.12000000011176,
+            "p25": 29.00000000023283,
+            "p75": 29.27999999979511,
+            "count": 30
+          },
+          "after": {
+            "median": 24.480000000214204,
+            "p25": 24.319999999948777,
+            "p75": 26.399999999906868,
+            "count": 30
+          }
+        },
+        "window_gap_us": {
+          "before": {
+            "median": 1.1175771419402736e-10,
+            "p25": -2.048921032837825e-10,
+            "p75": 1.1175771419402736e-10,
+            "count": 30
+          },
+          "after": {
+            "median": -1.8623325104272226e-11,
+            "p25": -1.490114698299294e-10,
+            "p75": 1.3317968949877468e-10,
+            "count": 30
+          }
+        },
+        "per_kernel_ratio": [
+          1.1666666666666667,
+          1.0645161290322582,
+          1.253968253968254
+        ]
+      }
+    },
+    {
+      "N": 524288,
+      "kernel_count": {
+        "official": 5,
+        "previous": 2,
+        "candidate": 2
+      },
+      "instrumented_kernel_sum_median_us": {
+        "official": 87.76,
+        "previous": 55.2,
+        "candidate": 54.96000000000001
+      },
+      "EXP129_to_EXP131": {
+        "same_kernel_sequence": true,
+        "before_kernels": 2,
+        "after_kernels": 2,
+        "same_launch_geometry": true,
+        "window_kernel_sum_us": {
+          "before": {
+            "median": 55.2,
+            "p25": 53.96,
+            "p75": 58.68,
+            "count": 30
+          },
+          "after": {
+            "median": 54.96000000000001,
+            "p25": 54.28,
+            "p75": 55.64,
+            "count": 30
+          }
+        },
+        "window_device_span_us": {
+          "before": {
+            "median": 55.200000000186265,
+            "p25": 53.959999999497086,
+            "p75": 58.67999999993481,
+            "count": 30
+          },
+          "after": {
+            "median": 54.95999999996275,
+            "p25": 54.280000000144355,
+            "p75": 55.640000000130385,
+            "count": 30
+          }
+        },
+        "window_gap_us": {
+          "before": {
+            "median": -8.381917382394022e-11,
+            "p25": -2.561133527478887e-10,
+            "p75": 1.722924025671091e-10,
+            "count": 30
+          },
+          "after": {
+            "median": -7.45075112718041e-11,
+            "p25": -1.4808421155976248e-10,
+            "p75": 9.313083637607633e-11,
+            "count": 30
+          }
+        },
+        "per_kernel_ratio": [
+          1.0,
+          1.0124610591900312
+        ]
+      }
+    },
+    {
+      "N": 70304,
+      "kernel_count": {
+        "candidate": 4,
+        "previous": 4,
+        "official": 4
+      },
+      "instrumented_kernel_sum_median_us": {
+        "candidate": 28.0,
+        "previous": 29.840000000000003,
+        "official": 29.36
+      },
+      "EXP129_to_EXP131": {
+        "same_kernel_sequence": true,
+        "before_kernels": 4,
+        "after_kernels": 4,
+        "same_launch_geometry": true,
+        "window_kernel_sum_us": {
+          "before": {
+            "median": 29.840000000000003,
+            "p25": 29.119999999999997,
+            "p75": 31.36,
+            "count": 30
+          },
+          "after": {
+            "median": 28.0,
+            "p25": 26.88,
+            "p75": 29.079250000000002,
+            "count": 30
+          }
+        },
+        "window_device_span_us": {
+          "before": {
+            "median": 29.83999999985099,
+            "p25": 29.119999999646097,
+            "p75": 31.36000000021886,
+            "count": 30
+          },
+          "after": {
+            "median": 28.399999999906868,
+            "p25": 26.87999999988824,
+            "p75": 29.11974999983795,
+            "count": 30
+          }
+        },
+        "window_gap_us": {
+          "before": {
+            "median": -5.587885709701368e-11,
+            "p25": -2.0023538382929473e-10,
+            "p75": 8.847500510000827e-11,
+            "count": 30
+          },
+          "after": {
+            "median": -1.0244249892821244e-10,
+            "p25": -1.8626522546583146e-10,
+            "p75": 1.7695445109211505e-10,
+            "count": 30
+          }
+        },
+        "per_kernel_ratio": [
+          1.0833333333333335,
+          1.0,
+          1.120689655172414,
+          1.0
+        ]
+      }
+    },
+    {
+      "N": 123904,
+      "kernel_count": {
+        "official": 5,
+        "previous": 2,
+        "candidate": 2
+      },
+      "instrumented_kernel_sum_median_us": {
+        "official": 36.480000000000004,
+        "previous": 25.6,
+        "candidate": 23.84
+      },
+      "EXP129_to_EXP131": {
+        "same_kernel_sequence": true,
+        "before_kernels": 2,
+        "after_kernels": 2,
+        "same_launch_geometry": true,
+        "window_kernel_sum_us": {
+          "before": {
+            "median": 25.6,
+            "p25": 23.72,
+            "p75": 25.759999999999998,
+            "count": 30
+          },
+          "after": {
+            "median": 23.84,
+            "p25": 22.08,
+            "p75": 24.12,
+            "count": 30
+          }
+        },
+        "window_device_span_us": {
+          "before": {
+            "median": 25.600000000093132,
+            "p25": 23.720000000088476,
+            "p75": 25.76000000012573,
+            "count": 30
+          },
+          "after": {
+            "median": 23.84000000008382,
+            "p25": 22.07999999972526,
+            "p75": 24.15999999968335,
+            "count": 30
+          }
+        },
+        "window_gap_us": {
+          "before": {
+            "median": -7.45075112718041e-11,
+            "p25": -2.2351542838805472e-10,
+            "p75": 9.313083637607633e-11,
+            "count": 30
+          },
+          "after": {
+            "median": 0.0,
+            "p25": -7.45075112718041e-11,
+            "p75": 1.490114698299294e-10,
+            "count": 30
+          }
+        },
+        "per_kernel_ratio": [
+          1.162162162162162,
+          1.0
+        ]
+      }
+    },
+    {
+      "N": 212960,
+      "kernel_count": {
+        "candidate": 2,
+        "previous": 2,
+        "official": 5
+      },
+      "instrumented_kernel_sum_median_us": {
+        "candidate": 30.72,
+        "previous": 32.32,
+        "official": 48.72
+      },
+      "EXP129_to_EXP131": {
+        "same_kernel_sequence": true,
+        "before_kernels": 2,
+        "after_kernels": 2,
+        "same_launch_geometry": true,
+        "window_kernel_sum_us": {
+          "before": {
+            "median": 32.32,
+            "p25": 32.199999999999996,
+            "p75": 35.04,
+            "count": 30
+          },
+          "after": {
+            "median": 30.72,
+            "p25": 30.56,
+            "p75": 33.28,
+            "count": 30
+          }
+        },
+        "window_device_span_us": {
+          "before": {
+            "median": 32.31999999983236,
+            "p25": 32.199999999953434,
+            "p75": 35.03999999992084,
+            "count": 30
+          },
+          "after": {
+            "median": 30.72000000020489,
+            "p25": 30.56000000005588,
+            "p75": 33.27999999979511,
+            "count": 30
+          }
+        },
+        "window_gap_us": {
+          "before": {
+            "median": -1.6763834764788044e-10,
+            "p25": -2.793996145555866e-10,
+            "p75": 1.490150225436082e-10,
+            "count": 30
+          },
+          "after": {
+            "median": -9.311662552136113e-12,
+            "p25": -1.9092283309873892e-10,
+            "p75": 1.81607617832924e-10,
+            "count": 30
+          }
+        },
+        "per_kernel_ratio": [
+          1.0104166666666667,
+          1.1041666666666667
+        ]
+      }
+    },
+    {
+      "N": 681472,
+      "kernel_count": {
+        "official": 5,
+        "previous": 2,
+        "candidate": 2
+      },
+      "instrumented_kernel_sum_median_us": {
+        "official": 135.35999999999999,
+        "previous": 94.24000000000001,
+        "candidate": 91.6795
+      },
+      "EXP129_to_EXP131": {
+        "same_kernel_sequence": true,
+        "before_kernels": 2,
+        "after_kernels": 2,
+        "same_launch_geometry": true,
+        "window_kernel_sum_us": {
+          "before": {
+            "median": 94.24000000000001,
+            "p25": 93.36,
+            "p75": 95.0,
+            "count": 30
+          },
+          "after": {
+            "median": 91.6795,
+            "p25": 89.91999999999999,
+            "p75": 93.04,
+            "count": 30
+          }
+        },
+        "window_device_span_us": {
+          "before": {
+            "median": 94.24000000022352,
+            "p25": 93.36000000010245,
+            "p75": 95.0,
+            "count": 30
+          },
+          "after": {
+            "median": 91.67949999985285,
+            "p25": 89.9199999999255,
+            "p75": 93.04000000003725,
+            "count": 30
+          }
+        },
+        "window_gap_us": {
+          "before": {
+            "median": -1.8623325104272226e-11,
+            "p25": -1.816040651192452e-10,
+            "p75": 1.6764545307523804e-10,
+            "count": 30
+          },
+          "after": {
+            "median": 4.6568970901716966e-11,
+            "p25": -1.4156498195916356e-10,
+            "p75": 2.0768453623531968e-10,
+            "count": 30
+          }
+        },
+        "per_kernel_ratio": [
+          0.9841657588661847,
+          1.0690846286701208
+        ]
+      }
+    },
+    {
+      "N": 65536,
+      "kernel_count": {
+        "candidate": 2,
+        "previous": 2,
+        "official": 2
+      },
+      "instrumented_kernel_sum_median_us": {
+        "candidate": 18.560000000000002,
+        "previous": 18.72,
+        "official": 19.36
+      },
+      "EXP129_to_EXP131": {
+        "same_kernel_sequence": true,
+        "before_kernels": 2,
+        "after_kernels": 2,
+        "same_launch_geometry": true,
+        "window_kernel_sum_us": {
+          "before": {
+            "median": 18.72,
+            "p25": 18.439999999999998,
+            "p75": 18.880000000000003,
+            "count": 30
+          },
+          "after": {
+            "median": 18.560000000000002,
+            "p25": 18.4,
+            "p75": 18.72,
+            "count": 30
+          }
+        },
+        "window_device_span_us": {
+          "before": {
+            "median": 18.72000000020489,
+            "p25": 18.439999999827705,
+            "p75": 18.87999999988824,
+            "count": 30
+          },
+          "after": {
+            "median": 18.56000000005588,
+            "p25": 18.399999999906868,
+            "p75": 18.720000000088476,
+            "count": 30
+          }
+        },
+        "window_gap_us": {
+          "before": {
+            "median": -7.264233659043384e-11,
+            "p25": -1.1176126690770616e-10,
+            "p75": 5.587708074017428e-11,
+            "count": 30
+          },
+          "after": {
+            "median": -9.313083637607633e-11,
+            "p25": -2.1885959711198666e-10,
+            "p75": 5.587708074017428e-11,
+            "count": 30
+          }
+        },
+        "per_kernel_ratio": [
+          1.0158730158730158,
+          1.0
+        ]
+      }
+    }
+  ],
+  "source_run": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-z2z-speedup-diagnose-20261101",
+  "production_changes": false
+}

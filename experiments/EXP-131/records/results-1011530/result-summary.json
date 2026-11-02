@@ -1,0 +1,247 @@
+{
+  "experiment": "EXP-131",
+  "checked_at": "2026-11-01T08:52:51.147Z",
+  "decision": "Retain EXP131 as an experiment. Gains concentrate in radix 11/13/17; isolated radix 5/10 group remains inconclusive in this run.",
+  "branch": "exp-131-radix-arithmetic",
+  "implementation_commit": "e479952bebeb24e611f11ef423b2ef2cc91e3bb3",
+  "built_source_commit": "9521bf68cd83134abbeb2d250ff5e3f486ed784d",
+  "jobs": {
+    "build": {
+      "id": "1011522",
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    "validation": {
+      "id": "1011528",
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    },
+    "performance": {
+      "id": "1011530",
+      "state": "COMPLETED",
+      "exit_code": "0:0"
+    }
+  },
+  "remote_measurement_run": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-performance-20261101",
+  "validation": {
+    "complete": true,
+    "cases": 10,
+    "path_cases": 10,
+    "functions": [
+      "FwdRad10B1",
+      "FwdRad11B1",
+      "FwdRad13B1",
+      "FwdRad17B1",
+      "FwdRad5B1",
+      "InvRad10B1",
+      "InvRad11B1",
+      "InvRad13B1",
+      "InvRad17B1",
+      "InvRad5B1"
+    ],
+    "failures": [],
+    "max_error": 2.960594732333751e-15
+  },
+  "measurement": {
+    "policy": "FFT-event-cufft261012-single-v3",
+    "combinations": 393,
+    "processes": 786,
+    "samples": 23580,
+    "warmups": 10,
+    "samples_per_process": 30,
+    "checks_passed": 786,
+    "errors": [],
+    "hash_mismatches": [],
+    "max_error_by_arm": {
+      "previous": 3.2566542055671257e-15,
+      "candidate": 3.2566542055671257e-15
+    },
+    "host": "a01r4n03",
+    "gpu": {
+      "count": 1,
+      "uuid": "30303135376537373564373232306331",
+      "arch": "gfx936:sramecc+:xnack-",
+      "runtime_version": 60326113,
+      "driver_version": 60326113
+    },
+    "library_sha256": {
+      "previous": "974f5a4f1acfd471b751849277a8a949b2c4e59466b907ea9078ee4fb65ae0b3",
+      "candidate": "becb5b9d4ecac74e010cb4a1d68477a3d4ac3fab086d8a6d21d9419421350ab2"
+    },
+    "process_order": "Same N/type adjacent; previous/candidate order alternates."
+  },
+  "groups": {
+    "all": {
+      "count": 393,
+      "check": [
+        "PASS"
+      ],
+      "median_ratio": 1.0075376580162478,
+      "geomean_ratio": 1.0251494475573557,
+      "lower_median": 263,
+      "same_median": 53,
+      "higher_median": 77,
+      "IQR_clear_faster": 108,
+      "IQR_clear_slower": 0,
+      "IQR_overlap": 285,
+      "over_1pct_slower": 24,
+      "over_3pct_slower": 12,
+      "over_5pct_slower": 6,
+      "ratio_of_sum_medians": 1.0255994059705882
+    },
+    "affected": {
+      "count": 290,
+      "check": [
+        "PASS"
+      ],
+      "median_ratio": 1.0206185338114202,
+      "geomean_ratio": 1.03483882913912,
+      "lower_median": 232,
+      "same_median": 19,
+      "higher_median": 39,
+      "IQR_clear_faster": 107,
+      "IQR_clear_slower": 0,
+      "IQR_overlap": 183,
+      "over_1pct_slower": 17,
+      "over_3pct_slower": 6,
+      "over_5pct_slower": 2,
+      "ratio_of_sum_medians": 1.0353172707765723
+    },
+    "unaffected_real": {
+      "count": 98,
+      "check": [
+        "PASS"
+      ],
+      "median_ratio": 1,
+      "geomean_ratio": 0.997787118092488,
+      "lower_median": 29,
+      "same_median": 33,
+      "higher_median": 36,
+      "IQR_clear_faster": 0,
+      "IQR_clear_slower": 0,
+      "IQR_overlap": 98,
+      "over_1pct_slower": 7,
+      "over_3pct_slower": 6,
+      "over_5pct_slower": 4,
+      "ratio_of_sum_medians": 0.9972752584816414
+    },
+    "unaffected_all": {
+      "count": 103,
+      "check": [
+        "PASS"
+      ],
+      "median_ratio": 1,
+      "geomean_ratio": 0.9983532186512464,
+      "lower_median": 31,
+      "same_median": 34,
+      "higher_median": 38,
+      "IQR_clear_faster": 1,
+      "IQR_clear_slower": 0,
+      "IQR_overlap": 102,
+      "over_1pct_slower": 7,
+      "over_3pct_slower": 6,
+      "over_5pct_slower": 4,
+      "ratio_of_sum_medians": 0.9976791920068308
+    }
+  },
+  "families": [
+    {
+      "name": "含 radix 11",
+      "count": 80,
+      "check": [
+        "PASS"
+      ],
+      "median_ratio": 1.0400539236204027,
+      "geomean_ratio": 1.0457589924631916,
+      "lower_median": 76,
+      "same_median": 0,
+      "higher_median": 4,
+      "IQR_clear_faster": 40,
+      "IQR_clear_slower": 0,
+      "IQR_overlap": 40,
+      "over_1pct_slower": 2,
+      "over_3pct_slower": 0,
+      "over_5pct_slower": 0,
+      "ratio_of_sum_medians": 1.0419714515498724
+    },
+    {
+      "name": "含 radix 13",
+      "count": 58,
+      "check": [
+        "PASS"
+      ],
+      "median_ratio": 1.0464787714759902,
+      "geomean_ratio": 1.0622721982056287,
+      "lower_median": 57,
+      "same_median": 0,
+      "higher_median": 1,
+      "IQR_clear_faster": 35,
+      "IQR_clear_slower": 0,
+      "IQR_overlap": 23,
+      "over_1pct_slower": 1,
+      "over_3pct_slower": 1,
+      "over_5pct_slower": 0,
+      "ratio_of_sum_medians": 1.065409779631795
+    },
+    {
+      "name": "含 radix 17",
+      "count": 44,
+      "check": [
+        "PASS"
+      ],
+      "median_ratio": 1.084795368912138,
+      "geomean_ratio": 1.0987485541891004,
+      "lower_median": 42,
+      "same_median": 0,
+      "higher_median": 2,
+      "IQR_clear_faster": 35,
+      "IQR_clear_slower": 0,
+      "IQR_overlap": 9,
+      "over_1pct_slower": 0,
+      "over_3pct_slower": 0,
+      "over_5pct_slower": 0,
+      "ratio_of_sum_medians": 1.1012863368926737
+    },
+    {
+      "name": "仅涉及 radix 5／10",
+      "count": 124,
+      "check": [
+        "PASS"
+      ],
+      "median_ratio": 1.005115161960639,
+      "geomean_ratio": 1.0025074629759971,
+      "lower_median": 73,
+      "same_median": 19,
+      "higher_median": 32,
+      "IQR_clear_faster": 11,
+      "IQR_clear_slower": 0,
+      "IQR_overlap": 113,
+      "over_1pct_slower": 14,
+      "over_3pct_slower": 5,
+      "over_5pct_slower": 2,
+      "ratio_of_sum_medians": 1.0021236609085185
+    }
+  ],
+  "speedup_prev_geomean": 1.0251494475573557,
+  "speedup_baseline": null,
+  "scope_source": "outputs/radix5-10优化检查证据.json coverage.expanded_cases; all 145 N agree with factor-family grouping.",
+  "uncertainty": {
+    "iqr_overlap_rows": 285,
+    "iqr_separated_faster_rows": 108,
+    "iqr_separated_slower_rows": 0,
+    "drift_rule": "A process has a drift indication when the interquartile intervals of its first 10 and last 10 formal samples are disjoint. This annotates this report; it does not change the measurement protocol or select samples.",
+    "rows_with_drift": 301,
+    "clear_improvement_rows": 35,
+    "unclear_rows": 358
+  },
+  "followup_cases": [
+    {
+      "N": 240000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 573440,
+      "func": "d2z_1d"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "complete": true,
+  "production_changes": false,
+  "new_GPU_tasks": false,
+  "criterion": "prefix_product_before_current_stage % threads_per_transform == 0",
+  "applicable_index_map": "StockhamKernel ordinary stage store/load equations, native radix widths >=2",
+  "all_pool_records": 2603,
+  "tested_distinct_boundaries": 72283,
+  "exhaustive_product_limit": 128,
+  "exhaustive_tpt_limit": 32,
+  "exhaustive_configurations": 28721,
+  "all_reference_maps_and_inplace_cycles_pass": true,
+  "summary": {
+    "double|65536|CS_KERNEL_STOCKHAM": {
+      "configs": 455,
+      "hit_configs": 65,
+      "boundaries": 73
+    },
+    "half|65536|CS_KERNEL_STOCKHAM": {
+      "configs": 460,
+      "hit_configs": 69,
+      "boundaries": 78
+    },
+    "single|65536|CS_KERNEL_STOCKHAM": {
+      "configs": 460,
+      "hit_configs": 69,
+      "boundaries": 78
+    },
+    "single|163840|CS_KERNEL_STOCKHAM": {
+      "configs": 16,
+      "hit_configs": 10,
+      "boundaries": 11
+    },
+    "double|163840|CS_KERNEL_STOCKHAM": {
+      "configs": 8,
+      "hit_configs": 6,
+      "boundaries": 7
+    },
+    "half|163840|CS_KERNEL_STOCKHAM": {
+      "configs": 16,
+      "hit_configs": 10,
+      "boundaries": 11
+    },
+    "double|65536|CS_KERNEL_STOCKHAM_BLOCK_CC": {
+      "configs": 33,
+      "hit_configs": 1,
+      "boundaries": 1
+    },
+    "half|65536|CS_KERNEL_STOCKHAM_BLOCK_CC": {
+      "configs": 33,
+      "hit_configs": 1,
+      "boundaries": 1
+    },
+    "single|65536|CS_KERNEL_STOCKHAM_BLOCK_CC": {
+      "configs": 33,
+      "hit_configs": 1,
+      "boundaries": 1
+    },
+    "double|65536|CS_KERNEL_STOCKHAM_BLOCK_CR": {
+      "configs": 4,
+      "hit_configs": 0,
+      "boundaries": 0
+    },
+    "half|65536|CS_KERNEL_STOCKHAM_BLOCK_CR": {
+      "configs": 4,
+      "hit_configs": 0,
+      "boundaries": 0
+    },
+    "double|65536|CS_KERNEL_STOCKHAM_BLOCK_RC": {
+      "configs": 21,
+      "hit_configs": 1,
+      "boundaries": 1
+    },
+    "single|65536|CS_KERNEL_STOCKHAM_BLOCK_RC": {
+      "configs": 21,
+      "hit_configs": 1,
+      "boundaries": 1
+    },
+    "single|65536|CS_KERNEL_STOCKHAM_BLOCK_CR": {
+      "configs": 4,
+      "hit_configs": 0,
+      "boundaries": 0
+    },
+    "half|65536|CS_KERNEL_STOCKHAM_BLOCK_RC": {
+      "configs": 21,
+      "hit_configs": 1,
+      "boundaries": 1
+    }
+  },
+  "two_dimensional_internal_axis_summary": {
+    "single|65536": {
+      "configs": 135,
+      "hit_configs": 0,
+      "axes": 0,
+      "boundaries": 0
+    },
+    "double|65536": {
+      "configs": 135,
+      "hit_configs": 0,
+      "axes": 0,
+      "boundaries": 0
+    },
+    "half|65536": {
+      "configs": 135,
+      "hit_configs": 0,
+      "axes": 0,
+      "boundaries": 0
+    },
+    "half|163840": {
+      "configs": 16,
+      "hit_configs": 2,
+      "axes": 2,
+      "boundaries": 2
+    },
+    "single|163840": {
+      "configs": 16,
+      "hit_configs": 2,
+      "axes": 2,
+      "boundaries": 2
+    },
+    "double|163840": {
+      "configs": 10,
+      "hit_configs": 0,
+      "axes": 0,
+      "boundaries": 0
+    }
+  },
+  "DP_64KiB": {
+    "configs": 67,
+    "boundaries": 75,
+    "full_LDS_configs": 16,
+    "half_LDS_configs": 51,
+    "full_LDS_boundaries": 16,
+    "half_LDS_boundaries": 59,
+    "existing_specialized_configs": 1,
+    "existing_specialized_boundaries": 1,
+    "newly_covered_configs": 66,
+    "newly_covered_boundaries": 74
+  },
+  "evidence_sha256": "c9b430dfdf9ffd2e43034002be58a1e65bdcb431cfef8e2159d0351f631ccb0a"
+}
