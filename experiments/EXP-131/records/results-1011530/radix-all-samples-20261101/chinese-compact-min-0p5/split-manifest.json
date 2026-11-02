@@ -1,0 +1,77 @@
+{
+  "outputs": [
+    {
+      "direction": "z2d",
+      "raw_points_shown": 8698,
+      "raw_points_hidden_below_0p5": 2,
+      "median_points": 290,
+      "files": [
+        "EXP131-radix-zh-z2d.png",
+        "EXP131-radix-zh-z2d.svg",
+        "EXP131-radix-zh-z2d.pdf"
+      ]
+    },
+    {
+      "direction": "d2z",
+      "raw_points_shown": 8697,
+      "raw_points_hidden_below_0p5": 3,
+      "median_points": 290,
+      "files": [
+        "EXP131-radix-zh-d2z.png",
+        "EXP131-radix-zh-d2z.svg",
+        "EXP131-radix-zh-d2z.pdf"
+      ]
+    }
+  ],
+  "source_data": "/public/home/zhangkewei/zr/experiments/EXP-131/records/results-1011530/radix-all-samples-20261101/combined-data.json",
+  "source_data_sha256": "5c195ccf54adb9174ce4f922d8ccc68d057abad52c798e9d82daf537b450e3eb",
+  "x_range": [
+    64500,
+    2800000
+  ],
+  "N_axis_scale": "log base 2",
+  "N_tick_labels": "original integer N",
+  "figure_inches": [
+    13.2,
+    6.2
+  ],
+  "font_family": "SimHei",
+  "legend_labels": [
+    "未优化",
+    "优化后"
+  ],
+  "title_pattern": "Radix5/10/11/13/17计算优化{direction}",
+  "y_range": [
+    0.5,
+    1.5
+  ],
+  "display_minimum_speedup": 0.5,
+  "raw_point_area_pt2": 8.0,
+  "raw_point_opacity": 0.45,
+  "files": {
+    "EXP131-radix-zh-z2d.png": {
+      "bytes": 299851,
+      "sha256": "6eb3ec77999d96d4104336068bdd8fbead7d11e2c595c94eb419da4ee212803d"
+    },
+    "EXP131-radix-zh-z2d.svg": {
+      "bytes": 2222588,
+      "sha256": "15e28b64bcd746a9af44e63472eab59b1672632668449c9f02d5ba6e16bf42ab"
+    },
+    "EXP131-radix-zh-z2d.pdf": {
+      "bytes": 87583,
+      "sha256": "402d8875eb77bcc9371b6b46bdcbee2152fe2705f9c31ac6c93e6b82fbc3d873"
+    },
+    "EXP131-radix-zh-d2z.png": {
+      "bytes": 305473,
+      "sha256": "39577087c7ead0490658cec13cfc05be1f818b5c0ed49a86522cee617c93cc2b"
+    },
+    "EXP131-radix-zh-d2z.svg": {
+      "bytes": 2221618,
+      "sha256": "a3b8a527d4a6d17e51213c3316930b297fabc48559bb14c29bc787dfd8cb9d08"
+    },
+    "EXP131-radix-zh-d2z.pdf": {
+      "bytes": 89096,
+      "sha256": "ec4c758450872e29373bb92b5ff0c6e2b84558309a0fa009f8af27f25c988628"
+    }
+  }
+}

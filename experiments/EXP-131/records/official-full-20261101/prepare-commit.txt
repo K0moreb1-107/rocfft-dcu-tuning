@@ -1,0 +1,9 @@
+[exp-131-radix-arithmetic 2d702f27] Prepare EXP131 full-size comparison against official baseline
+ 8 files changed, 5384 insertions(+)
+ create mode 100644 configs/experiments/EXP-131-official-full-performance-20261101.json
+ create mode 100644 configs/experiments/EXP-131-official-full-validate-20261101.json
+ create mode 100644 experiments/EXP-131/records/official-full-20261101/scope.json
+ create mode 100644 experiments/EXP-131/records/official-full-20261101/static-checks.json
+ create mode 100644 experiments/EXP-131/scripts/plot_official_full.py
+ create mode 100644 experiments/EXP-131/scripts/plot_official_full.slurm
+ create mode 100644 experiments/EXP-131/scripts/validate_official_full.py

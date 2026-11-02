@@ -1,0 +1,23 @@
+diff --git a/experiments/EXP-130/scripts/validate_boundary_cleanup.py b/experiments/EXP-130/scripts/validate_boundary_cleanup.py
+index b420142e..d0648359 100644
+--- a/experiments/EXP-130/scripts/validate_boundary_cleanup.py
++++ b/experiments/EXP-130/scripts/validate_boundary_cleanup.py
+@@ -93,7 +93,7 @@ def trace_case(binary, case, func, env, folder):
+     harness = profile/'harness'
+     for path in (harness, profile/'data', data):
+         path.mkdir(parents=True)
+-    selected = dict(env, FFT_TEST_OUT=str(harness), ROCFFT_LAYER='8',
++    selected = dict(env, FFT_TEST_OUT=str(harness), ROCFFT_LAYER='40',
+                     ROCFFT_LOG_PLAN_PATH=str(data/'plan.txt'),
+                     ROCFFT_LOG_RTC_PATH=str(data/'rtc.txt'))
+     run([mgr.DTK+'/bin/hipprof', '--hip-trace', '--trace-args', '--output-type', '0',
+@@ -103,7 +103,8 @@ def trace_case(binary, case, func, env, folder):
+     numerical = read_numerical_outputs(harness, n, func, int(child[1]) if child else None)
+     try:
+         plan = (data/'plan.txt').read_text()
+-        mgr.require('CS_L1D_CC' in plan, 'CC plan missing')
++        mgr.require('CS_REAL_TRANSFORM_EVEN' in plan and 'CS_KERNEL_STOCKHAM_BLOCK_CC' in plan,
++                'CC plan missing')
+         launches, checked = inspect_dispatch(plan,
+             json.loads((profile/'trace.json').read_text())['traceEvents'], func)
+         names = [e['name'] for e in launches]

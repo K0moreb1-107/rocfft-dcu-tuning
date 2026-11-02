@@ -1,0 +1,60 @@
+{
+  "outputs": [
+    {
+      "direction": "z2d",
+      "raw_points": 8700,
+      "median_points": 290,
+      "files": [
+        "EXP131-radix-all-samples-z2d.png",
+        "EXP131-radix-all-samples-z2d.svg",
+        "EXP131-radix-all-samples-z2d.pdf"
+      ]
+    },
+    {
+      "direction": "d2z",
+      "raw_points": 8700,
+      "median_points": 290,
+      "files": [
+        "EXP131-radix-all-samples-d2z.png",
+        "EXP131-radix-all-samples-d2z.svg",
+        "EXP131-radix-all-samples-d2z.pdf"
+      ]
+    }
+  ],
+  "source_data": "/public/home/zhangkewei/zr/experiments/EXP-131/records/results-1011530/radix-all-samples-20261101/combined-data.json",
+  "source_data_sha256": "5c195ccf54adb9174ce4f922d8ccc68d057abad52c798e9d82daf537b450e3eb",
+  "x_range": [
+    62000,
+    2920000
+  ],
+  "y_range": [
+    0.18,
+    1.52
+  ],
+  "files": {
+    "EXP131-radix-all-samples-z2d.png": {
+      "bytes": 408680,
+      "sha256": "1863554ca994ebe68e9da77cbaa9738527148aace1f8edc471841fff3d08317f"
+    },
+    "EXP131-radix-all-samples-z2d.svg": {
+      "bytes": 2068545,
+      "sha256": "b902de57825a4600bbab9e762ef6df999db8f0f998794d625840db4a65f5e9cb"
+    },
+    "EXP131-radix-all-samples-z2d.pdf": {
+      "bytes": 109214,
+      "sha256": "471489513aabbcdcc86b5a31fd95b8ccba3462fc175cdf279898fe1fcfda4c39"
+    },
+    "EXP131-radix-all-samples-d2z.png": {
+      "bytes": 412855,
+      "sha256": "f350c39531a413ee3465b9917a2f7dc29734ceb5cb4a8ea150e4a37597346476"
+    },
+    "EXP131-radix-all-samples-d2z.svg": {
+      "bytes": 2068793,
+      "sha256": "41e9613db1056c12afdb60fec0bd40182c47f7d469c05ba0cf3599c1ddf6841e"
+    },
+    "EXP131-radix-all-samples-d2z.pdf": {
+      "bytes": 110923,
+      "sha256": "981bcf4720c8fcc7c3a88f7c306c01dd1002df95a8a577f1a023d913df79c02e"
+    }
+  }
+}

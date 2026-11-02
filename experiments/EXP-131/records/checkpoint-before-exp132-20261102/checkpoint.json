@@ -1,0 +1,54 @@
+{
+  "experiment": "EXP-131",
+  "branch": "exp-131-radix-arithmetic",
+  "previous_head": "c6f3edf16c5d841b22e07225c52846f9a773c0a7",
+  "production_commit": "e479952bebeb24e611f11ef423b2ef2cc91e3bb3",
+  "validated_build_source": "9521bf68cd83134abbeb2d250ff5e3f486ed784d",
+  "library_sha256": "becb5b9d4ecac74e010cb4a1d68477a3d4ac3fab086d8a6d21d9419421350ab2",
+  "purpose": "Save completed EXP131 records before creating EXP132; preserve the existing radix optimization as the next experiment baseline.",
+  "newly_recorded_files": 129,
+  "retained_untracked_resources": [
+    {
+      "path": "experiments/EXP-131/records/official-full-20261101/fonts/SimHei.ttf",
+      "bytes": 9745792,
+      "sha256": "9b1959db3b3abeb7efdaec26edf7dfe871a6039de8d614af7248575207be629e"
+    },
+    {
+      "path": "experiments/EXP-131/records/results-1011530/radix-all-samples-20261101/.matplotlib-cache/fontlist-v390.json",
+      "bytes": 102191,
+      "sha256": "2d938f2e1dff41893830dbe1f5768a59e563a9784c0584eb38fc4fce5d9a52e5"
+    },
+    {
+      "path": "experiments/EXP-131/records/results-1011530/radix-all-samples-20261101/chinese-compact-min-0p5/.matplotlib-cache/fontlist-v390.json",
+      "bytes": 102191,
+      "sha256": "d0fd1a8e2ae1749420460c2b3ba90504e23ea84e6ef2c2cda94f037b74d84129"
+    },
+    {
+      "path": "experiments/EXP-131/records/results-1011530/radix-all-samples-20261101/chinese-compact-min-0p5/fonts/SimHei.ttf",
+      "bytes": 9745792,
+      "sha256": "9b1959db3b3abeb7efdaec26edf7dfe871a6039de8d614af7248575207be629e"
+    },
+    {
+      "path": "experiments/EXP-131/records/results-1011530/radix-all-samples-20261101/compact-logN-min-0p5/.matplotlib-cache/fontlist-v390.json",
+      "bytes": 102191,
+      "sha256": "42312092d802660539853553bb007285d7c46367e1bbe5d0106c7e019271e168"
+    },
+    {
+      "path": "experiments/EXP-131/records/results-1011530/radix-all-samples-20261101/separate-directions-min-0p5/.matplotlib-cache/fontlist-v390.json",
+      "bytes": 102191,
+      "sha256": "b1db144d379162516ebb2deaf8ae6913d758cba29bf4d70de3c216ef7a5a2fd4"
+    },
+    {
+      "path": "experiments/EXP-131/records/results-1011530/radix-all-samples-20261101/separate-directions/.matplotlib-cache/fontlist-v390.json",
+      "bytes": 102191,
+      "sha256": "08a5e53da76a57760395b6fb5d32f00250f21274fc7899345b36a9c41454578f"
+    },
+    {
+      "path": "experiments/EXP-131/records/results-1011530/radix-scatter-20261101/.matplotlib-cache/fontlist-v390.json",
+      "bytes": 102191,
+      "sha256": "0cde3c48316d70dca9141393a14ef7caa3dce41b5f702322f25bb1a925a13690"
+    }
+  ],
+  "stable_main_unchanged": true,
+  "new_gpu_jobs": false
+}
