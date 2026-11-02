@@ -1,0 +1,426 @@
+[
+  {
+    "N": 1048576,
+    "versions": {
+      "official": {
+        "schemes": [
+          "CS_L1D_TRTRT"
+        ],
+        "kernels": [
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_diag_aligned",
+          "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_128_tpt_128_halfLds_dp_ip_CI_unitstride_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd_diag_aligned",
+          "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_128_tpt_128_halfLds_dp_op_CI_CI_unitstride_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_diag_aligned"
+        ],
+        "per_kernel_us": [
+          31.36,
+          36.16,
+          36.4,
+          36.72,
+          32.64
+        ],
+        "instrumented_kernel_sum_median_us": 173.27949999999998
+      },
+      "previous": {
+        "schemes": [
+          "CS_L1D_CC"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+          "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_128_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned"
+        ],
+        "per_kernel_us": [
+          55.2,
+          52.96
+        ],
+        "instrumented_kernel_sum_median_us": 108.24
+      },
+      "candidate": {
+        "schemes": [
+          "CS_L1D_CC"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+          "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_128_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned"
+        ],
+        "per_kernel_us": [
+          55.52,
+          52.8
+        ],
+        "instrumented_kernel_sum_median_us": 108.64
+      }
+    }
+  },
+  {
+    "N": 69938,
+    "versions": {
+      "candidate": {
+        "schemes": [
+          "CS_L1D_TRTRT"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_242_factors_11_2_11_wgs_110_tpt_22_dim_2_dp_op_CI_CI_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+          "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_halfLds_dim_2_dp_op_CI_CI_sbrr_dirReg"
+        ],
+        "per_kernel_us": [
+          9.6,
+          4.96,
+          10.08
+        ],
+        "instrumented_kernel_sum_median_us": 24.479999999999997
+      },
+      "previous": {
+        "schemes": [
+          "CS_L1D_TRTRT"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_242_factors_11_2_11_wgs_110_tpt_22_dim_2_dp_op_CI_CI_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+          "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_halfLds_dim_2_dp_op_CI_CI_sbrr_dirReg"
+        ],
+        "per_kernel_us": [
+          11.2,
+          5.28,
+          12.64
+        ],
+        "instrumented_kernel_sum_median_us": 29.12
+      },
+      "official": {
+        "schemes": [
+          "CS_L1D_TRTRT"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_242_factors_11_2_11_wgs_110_tpt_22_dim_2_dp_op_CI_CI_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+          "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_halfLds_dim_2_dp_op_CI_CI_sbrr_dirReg"
+        ],
+        "per_kernel_us": [
+          10.4,
+          4.96,
+          12.48
+        ],
+        "instrumented_kernel_sum_median_us": 27.68
+      }
+    }
+  },
+  {
+    "N": 524288,
+    "versions": {
+      "official": {
+        "schemes": [
+          "CS_L1D_TRTRT"
+        ],
+        "kernels": [
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_diag_aligned",
+          "fft_rtc_fwd_len_512_factors_8_8_8_wgs_64_tpt_64_halfLds_dp_ip_CI_unitstride_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd_diag_aligned",
+          "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_128_tpt_128_halfLds_dp_op_CI_CI_unitstride_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_diag_aligned"
+        ],
+        "per_kernel_us": [
+          16.8,
+          16.32,
+          19.2,
+          19.119999999999997,
+          16.48
+        ],
+        "instrumented_kernel_sum_median_us": 87.76
+      },
+      "previous": {
+        "schemes": [
+          "CS_L1D_CC"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+          "fft_rtc_fwd_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned"
+        ],
+        "per_kernel_us": [
+          29.28,
+          26.0
+        ],
+        "instrumented_kernel_sum_median_us": 55.2
+      },
+      "candidate": {
+        "schemes": [
+          "CS_L1D_CC"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+          "fft_rtc_fwd_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned"
+        ],
+        "per_kernel_us": [
+          29.28,
+          25.68
+        ],
+        "instrumented_kernel_sum_median_us": 54.96000000000001
+      }
+    }
+  },
+  {
+    "N": 70304,
+    "versions": {
+      "candidate": {
+        "schemes": [
+          "CS_L1D_TRTRT"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_208_factors_13_16_wgs_64_tpt_16_halfLds_dp_op_CI_CI_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+          "fft_rtc_fwd_len_338_factors_13_2_13_wgs_52_tpt_26_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+        ],
+        "per_kernel_us": [
+          9.6,
+          4.96,
+          9.28,
+          4.0
+        ],
+        "instrumented_kernel_sum_median_us": 28.0
+      },
+      "previous": {
+        "schemes": [
+          "CS_L1D_TRTRT"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_208_factors_13_16_wgs_64_tpt_16_halfLds_dp_op_CI_CI_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+          "fft_rtc_fwd_len_338_factors_13_2_13_wgs_52_tpt_26_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+        ],
+        "per_kernel_us": [
+          10.4,
+          4.96,
+          10.4,
+          4.0
+        ],
+        "instrumented_kernel_sum_median_us": 29.840000000000003
+      },
+      "official": {
+        "schemes": [
+          "CS_L1D_TRTRT"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_208_factors_13_16_wgs_64_tpt_16_halfLds_dp_op_CI_CI_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+          "fft_rtc_fwd_len_338_factors_13_2_13_wgs_52_tpt_26_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+        ],
+        "per_kernel_us": [
+          10.08,
+          5.12,
+          10.0,
+          4.0
+        ],
+        "instrumented_kernel_sum_median_us": 29.36
+      }
+    }
+  },
+  {
+    "N": 123904,
+    "versions": {
+      "official": {
+        "schemes": [
+          "CS_L1D_TRTRT"
+        ],
+        "kernels": [
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_aligned",
+          "fft_rtc_fwd_len_352_factors_11_2_16_wgs_64_tpt_32_dim_1_dp_ip_CI_unitstride_sbrr",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd_aligned",
+          "fft_rtc_fwd_len_352_factors_11_2_16_wgs_64_tpt_32_dim_1_dp_op_CI_CI_unitstride_sbrr",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_aligned"
+        ],
+        "per_kernel_us": [
+          5.12,
+          10.08,
+          6.24,
+          11.36,
+          3.84
+        ],
+        "instrumented_kernel_sum_median_us": 36.480000000000004
+      },
+      "previous": {
+        "schemes": [
+          "CS_L1D_CC"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_121_factors_11_11_wgs_121_tpt_11_dim_2_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg",
+          "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_128_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned"
+        ],
+        "per_kernel_us": [
+          13.76,
+          11.84
+        ],
+        "instrumented_kernel_sum_median_us": 25.6
+      },
+      "candidate": {
+        "schemes": [
+          "CS_L1D_CC"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_121_factors_11_11_wgs_121_tpt_11_dim_2_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg",
+          "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_128_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned"
+        ],
+        "per_kernel_us": [
+          11.84,
+          11.84
+        ],
+        "instrumented_kernel_sum_median_us": 23.84
+      }
+    }
+  },
+  {
+    "N": 212960,
+    "versions": {
+      "candidate": {
+        "schemes": [
+          "CS_L1D_CC"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_160_factors_4_10_4_wgs_192_tpt_16_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+          "fft_rtc_fwd_len_1331_factors_11_11_11_wgs_121_tpt_121_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned"
+        ],
+        "per_kernel_us": [
+          15.36,
+          15.36
+        ],
+        "instrumented_kernel_sum_median_us": 30.72
+      },
+      "previous": {
+        "schemes": [
+          "CS_L1D_CC"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_160_factors_4_10_4_wgs_192_tpt_16_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+          "fft_rtc_fwd_len_1331_factors_11_11_11_wgs_121_tpt_121_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned"
+        ],
+        "per_kernel_us": [
+          15.52,
+          16.96
+        ],
+        "instrumented_kernel_sum_median_us": 32.32
+      },
+      "official": {
+        "schemes": [
+          "CS_L1D_TRTRT"
+        ],
+        "kernels": [
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+          "fft_rtc_fwd_len_440_factors_11_8_5_wgs_55_tpt_55_dim_1_dp_ip_CI_unitstride_sbrr",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+          "fft_rtc_fwd_len_484_factors_4_11_11_wgs_44_tpt_44_dim_1_dp_op_CI_CI_unitstride_sbrr",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+        ],
+        "per_kernel_us": [
+          7.52,
+          12.64,
+          7.68,
+          14.72,
+          6.24
+        ],
+        "instrumented_kernel_sum_median_us": 48.72
+      }
+    }
+  },
+  {
+    "N": 681472,
+    "versions": {
+      "official": {
+        "schemes": [
+          "CS_L1D_TRTRT"
+        ],
+        "kernels": [
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+          "fft_rtc_fwd_len_704_factors_2_2_2_2_11_2_2_wgs_176_tpt_88_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+          "fft_rtc_fwd_len_968_factors_2_2_2_11_11_wgs_176_tpt_88_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+          "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+        ],
+        "per_kernel_us": [
+          18.72,
+          33.519999999999996,
+          22.4,
+          40.56,
+          20.16
+        ],
+        "instrumented_kernel_sum_median_us": 135.35999999999999
+      },
+      "previous": {
+        "schemes": [
+          "CS_L1D_CC"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_512_factors_8_8_8_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+          "fft_rtc_fwd_len_1331_factors_11_11_11_wgs_121_tpt_121_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned"
+        ],
+        "per_kernel_us": [
+          44.72,
+          49.519999999999996
+        ],
+        "instrumented_kernel_sum_median_us": 94.24000000000001
+      },
+      "candidate": {
+        "schemes": [
+          "CS_L1D_CC"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_512_factors_8_8_8_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+          "fft_rtc_fwd_len_1331_factors_11_11_11_wgs_121_tpt_121_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned"
+        ],
+        "per_kernel_us": [
+          45.439499999999995,
+          46.32
+        ],
+        "instrumented_kernel_sum_median_us": 91.6795
+      }
+    }
+  },
+  {
+    "N": 65536,
+    "versions": {
+      "candidate": {
+        "schemes": [
+          "CS_L1D_CC"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_2step_dirReg",
+          "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_aligned"
+        ],
+        "per_kernel_us": [
+          10.08,
+          8.48
+        ],
+        "instrumented_kernel_sum_median_us": 18.560000000000002
+      },
+      "previous": {
+        "schemes": [
+          "CS_L1D_CC"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_2step_dirReg",
+          "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_aligned"
+        ],
+        "per_kernel_us": [
+          10.24,
+          8.48
+        ],
+        "instrumented_kernel_sum_median_us": 18.72
+      },
+      "official": {
+        "schemes": [
+          "CS_L1D_CC"
+        ],
+        "kernels": [
+          "fft_rtc_fwd_len_256_factors_8_4_8_wgs_256_tpt_32_dp_op_CI_CI_sbcc_twdbase8_2step_dirReg",
+          "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_aligned"
+        ],
+        "per_kernel_us": [
+          10.24,
+          9.12
+        ],
+        "instrumented_kernel_sum_median_us": 19.36
+      }
+    }
+  }
+]
