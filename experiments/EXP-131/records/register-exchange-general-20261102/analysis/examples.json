@@ -1,0 +1,838 @@
+[
+  {
+    "N": 150,
+    "N1": 0,
+    "precision": "double",
+    "scheme": "CS_KERNEL_STOCKHAM",
+    "transpose": "NONE",
+    "lds_key": 65536,
+    "factors": [
+      10,
+      5,
+      3
+    ],
+    "tpb": 12,
+    "wgs": 60,
+    "tpt": 5,
+    "tpt1": 0,
+    "half_lds": true,
+    "file": "function-pool/function_pool_init_2.cpp",
+    "line": 73,
+    "exchanges": [
+      {
+        "stage": 1,
+        "prefix": 10,
+        "width": 5,
+        "next_width": 3,
+        "permutation": [
+          0,
+          10,
+          20,
+          5,
+          15,
+          25,
+          1,
+          11,
+          21,
+          6,
+          16,
+          26,
+          2,
+          12,
+          22,
+          7,
+          17,
+          27,
+          3,
+          13,
+          23,
+          8,
+          18,
+          28,
+          4,
+          14,
+          24,
+          9,
+          19,
+          29
+        ],
+        "register_moves": [
+          [
+            "save",
+            1
+          ],
+          [
+            "copy",
+            1,
+            10
+          ],
+          [
+            "copy",
+            10,
+            16
+          ],
+          [
+            "copy",
+            16,
+            17
+          ],
+          [
+            "copy",
+            17,
+            27
+          ],
+          [
+            "copy",
+            27,
+            9
+          ],
+          [
+            "copy",
+            9,
+            6
+          ],
+          [
+            "restore",
+            6
+          ],
+          [
+            "save",
+            2
+          ],
+          [
+            "copy",
+            2,
+            20
+          ],
+          [
+            "copy",
+            20,
+            23
+          ],
+          [
+            "copy",
+            23,
+            28
+          ],
+          [
+            "copy",
+            28,
+            19
+          ],
+          [
+            "copy",
+            19,
+            13
+          ],
+          [
+            "copy",
+            13,
+            12
+          ],
+          [
+            "restore",
+            12
+          ],
+          [
+            "save",
+            3
+          ],
+          [
+            "copy",
+            3,
+            5
+          ],
+          [
+            "copy",
+            5,
+            25
+          ],
+          [
+            "copy",
+            25,
+            14
+          ],
+          [
+            "copy",
+            14,
+            22
+          ],
+          [
+            "copy",
+            22,
+            18
+          ],
+          [
+            "restore",
+            18
+          ],
+          [
+            "save",
+            4
+          ],
+          [
+            "copy",
+            4,
+            15
+          ],
+          [
+            "copy",
+            15,
+            7
+          ],
+          [
+            "copy",
+            7,
+            11
+          ],
+          [
+            "copy",
+            11,
+            26
+          ],
+          [
+            "copy",
+            26,
+            24
+          ],
+          [
+            "restore",
+            24
+          ],
+          [
+            "save",
+            8
+          ],
+          [
+            "copy",
+            8,
+            21
+          ],
+          [
+            "restore",
+            21
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "N": 243,
+    "N1": 0,
+    "precision": "double",
+    "scheme": "CS_KERNEL_STOCKHAM_BLOCK_RC",
+    "transpose": "TILE_ALIGNED",
+    "lds_key": 65536,
+    "factors": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "tpb": 8,
+    "wgs": 216,
+    "tpt": 27,
+    "tpt1": 0,
+    "half_lds": false,
+    "file": "function-pool/function_pool_init_4.cpp",
+    "line": 485,
+    "exchanges": [
+      {
+        "stage": 3,
+        "prefix": 27,
+        "width": 3,
+        "next_width": 3,
+        "permutation": [
+          0,
+          3,
+          6,
+          1,
+          4,
+          7,
+          2,
+          5,
+          8
+        ],
+        "register_moves": [
+          [
+            "save",
+            1
+          ],
+          [
+            "copy",
+            1,
+            3
+          ],
+          [
+            "restore",
+            3
+          ],
+          [
+            "save",
+            2
+          ],
+          [
+            "copy",
+            2,
+            6
+          ],
+          [
+            "restore",
+            6
+          ],
+          [
+            "save",
+            5
+          ],
+          [
+            "copy",
+            5,
+            7
+          ],
+          [
+            "restore",
+            7
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "N": 408,
+    "N1": 0,
+    "precision": "double",
+    "scheme": "CS_KERNEL_STOCKHAM",
+    "transpose": "NONE",
+    "lds_key": 65536,
+    "factors": [
+      17,
+      3,
+      8
+    ],
+    "tpb": 3,
+    "wgs": 51,
+    "tpt": 17,
+    "tpt1": 0,
+    "half_lds": true,
+    "file": "function-pool/function_pool_init_0.cpp",
+    "line": 135,
+    "exchanges": [
+      {
+        "stage": 1,
+        "prefix": 17,
+        "width": 3,
+        "next_width": 8,
+        "permutation": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21,
+          1,
+          4,
+          7,
+          10,
+          13,
+          16,
+          19,
+          22,
+          2,
+          5,
+          8,
+          11,
+          14,
+          17,
+          20,
+          23
+        ],
+        "register_moves": [
+          [
+            "save",
+            1
+          ],
+          [
+            "copy",
+            1,
+            3
+          ],
+          [
+            "copy",
+            3,
+            9
+          ],
+          [
+            "copy",
+            9,
+            4
+          ],
+          [
+            "copy",
+            4,
+            12
+          ],
+          [
+            "copy",
+            12,
+            13
+          ],
+          [
+            "copy",
+            13,
+            16
+          ],
+          [
+            "copy",
+            16,
+            2
+          ],
+          [
+            "copy",
+            2,
+            6
+          ],
+          [
+            "copy",
+            6,
+            18
+          ],
+          [
+            "copy",
+            18,
+            8
+          ],
+          [
+            "restore",
+            8
+          ],
+          [
+            "save",
+            5
+          ],
+          [
+            "copy",
+            5,
+            15
+          ],
+          [
+            "copy",
+            15,
+            22
+          ],
+          [
+            "copy",
+            22,
+            20
+          ],
+          [
+            "copy",
+            20,
+            14
+          ],
+          [
+            "copy",
+            14,
+            19
+          ],
+          [
+            "copy",
+            19,
+            11
+          ],
+          [
+            "copy",
+            11,
+            10
+          ],
+          [
+            "copy",
+            10,
+            7
+          ],
+          [
+            "copy",
+            7,
+            21
+          ],
+          [
+            "copy",
+            21,
+            17
+          ],
+          [
+            "restore",
+            17
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "N": 510,
+    "N1": 0,
+    "precision": "double",
+    "scheme": "CS_KERNEL_STOCKHAM",
+    "transpose": "NONE",
+    "lds_key": 65536,
+    "factors": [
+      17,
+      2,
+      3,
+      5
+    ],
+    "tpb": 7,
+    "wgs": 238,
+    "tpt": 34,
+    "tpt1": 0,
+    "half_lds": true,
+    "file": "function-pool/function_pool_init_0.cpp",
+    "line": 153,
+    "exchanges": [
+      {
+        "stage": 2,
+        "prefix": 34,
+        "width": 3,
+        "next_width": 5,
+        "permutation": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          1,
+          4,
+          7,
+          10,
+          13,
+          2,
+          5,
+          8,
+          11,
+          14
+        ],
+        "register_moves": [
+          [
+            "save",
+            1
+          ],
+          [
+            "copy",
+            1,
+            3
+          ],
+          [
+            "copy",
+            3,
+            9
+          ],
+          [
+            "copy",
+            9,
+            13
+          ],
+          [
+            "copy",
+            13,
+            11
+          ],
+          [
+            "copy",
+            11,
+            5
+          ],
+          [
+            "restore",
+            5
+          ],
+          [
+            "save",
+            2
+          ],
+          [
+            "copy",
+            2,
+            6
+          ],
+          [
+            "copy",
+            6,
+            4
+          ],
+          [
+            "copy",
+            4,
+            12
+          ],
+          [
+            "copy",
+            12,
+            8
+          ],
+          [
+            "copy",
+            8,
+            10
+          ],
+          [
+            "restore",
+            10
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "N": 1664,
+    "N1": 0,
+    "precision": "double",
+    "scheme": "CS_KERNEL_STOCKHAM",
+    "transpose": "NONE",
+    "lds_key": 65536,
+    "factors": [
+      13,
+      2,
+      2,
+      4,
+      2,
+      2,
+      2
+    ],
+    "tpb": 1,
+    "wgs": 208,
+    "tpt": 208,
+    "tpt1": 0,
+    "half_lds": true,
+    "file": "function-pool/function_pool_init_0.cpp",
+    "line": 291,
+    "exchanges": [
+      {
+        "stage": 4,
+        "prefix": 208,
+        "width": 2,
+        "next_width": 2,
+        "permutation": [
+          0,
+          4,
+          1,
+          5,
+          2,
+          6,
+          3,
+          7
+        ],
+        "register_moves": [
+          [
+            "save",
+            1
+          ],
+          [
+            "copy",
+            1,
+            4
+          ],
+          [
+            "copy",
+            4,
+            2
+          ],
+          [
+            "restore",
+            2
+          ],
+          [
+            "save",
+            3
+          ],
+          [
+            "copy",
+            3,
+            5
+          ],
+          [
+            "copy",
+            5,
+            6
+          ],
+          [
+            "restore",
+            6
+          ]
+        ]
+      },
+      {
+        "stage": 5,
+        "prefix": 416,
+        "width": 2,
+        "next_width": 2,
+        "permutation": [
+          0,
+          4,
+          2,
+          6,
+          1,
+          5,
+          3,
+          7
+        ],
+        "register_moves": [
+          [
+            "save",
+            1
+          ],
+          [
+            "copy",
+            1,
+            4
+          ],
+          [
+            "restore",
+            4
+          ],
+          [
+            "save",
+            3
+          ],
+          [
+            "copy",
+            3,
+            6
+          ],
+          [
+            "restore",
+            6
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "N": 1024,
+    "N1": 0,
+    "precision": "double",
+    "scheme": "CS_KERNEL_STOCKHAM_BLOCK_CC",
+    "transpose": "NONE",
+    "lds_key": 65536,
+    "factors": [
+      8,
+      8,
+      4,
+      4
+    ],
+    "tpb": 4,
+    "wgs": 256,
+    "tpt": 64,
+    "tpt1": 0,
+    "half_lds": true,
+    "file": "function-pool/function_pool_init_7.cpp",
+    "line": 383,
+    "exchanges": [
+      {
+        "stage": 2,
+        "prefix": 64,
+        "width": 4,
+        "next_width": 4,
+        "permutation": [
+          0,
+          4,
+          8,
+          12,
+          1,
+          5,
+          9,
+          13,
+          2,
+          6,
+          10,
+          14,
+          3,
+          7,
+          11,
+          15
+        ],
+        "register_moves": [
+          [
+            "save",
+            1
+          ],
+          [
+            "copy",
+            1,
+            4
+          ],
+          [
+            "restore",
+            4
+          ],
+          [
+            "save",
+            2
+          ],
+          [
+            "copy",
+            2,
+            8
+          ],
+          [
+            "restore",
+            8
+          ],
+          [
+            "save",
+            3
+          ],
+          [
+            "copy",
+            3,
+            12
+          ],
+          [
+            "restore",
+            12
+          ],
+          [
+            "save",
+            6
+          ],
+          [
+            "copy",
+            6,
+            9
+          ],
+          [
+            "restore",
+            9
+          ],
+          [
+            "save",
+            7
+          ],
+          [
+            "copy",
+            7,
+            13
+          ],
+          [
+            "restore",
+            13
+          ],
+          [
+            "save",
+            11
+          ],
+          [
+            "copy",
+            11,
+            14
+          ],
+          [
+            "restore",
+            14
+          ]
+        ]
+      }
+    ]
+  }
+]
