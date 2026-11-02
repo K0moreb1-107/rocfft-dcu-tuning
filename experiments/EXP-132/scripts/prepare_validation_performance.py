@@ -111,15 +111,17 @@ def prepare():
     print(json.dumps(dict(validation_cases=79, formal_cases=653, processes=1959, event_samples=58770)))
 
 
-def prepare_queue():
-    receipt = read(run_path('validate')/'submission.json')
+def prepare_queue(validation_config=None):
+    validation = read(validation_config or config_path('validate'))
+    validation_run = EXP/'runs'/validation['run_id']
+    receipt = read(validation_run/'submission.json')
     job = receipt['job'].split(';')[0]
     measurement = read(config_path('performance'))
     resources = dict(measurement['resources'], dependency='afterok:'+job)
     queue = dict(schema_version=1, experiment='EXP-132', run_id=STEM+'queue-'+DATE,
         gpu_arch='gfx936', resources=resources,
         revalidated_measurement=dict(validation_arm='candidate',
-            validation_config=str(run_path('validate')/'submit-manifest.json'),
+            validation_config=str(validation_run/'submit-manifest.json'),
             validation_job_id=job, measurement_config=str(config_path('performance')),
             measurement_config_sha256=sha(config_path('performance'))))
     write(config_path('queue'), queue)
@@ -129,5 +131,6 @@ def prepare_queue():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', choices=['prepare','queue'])
-    stage = parser.parse_args().stage
-    prepare() if stage == 'prepare' else prepare_queue()
+    parser.add_argument('--validation-config', type=Path)
+    args = parser.parse_args()
+    prepare() if args.stage == 'prepare' else prepare_queue(args.validation_config)
