@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "--offload-arch=gfx936",
+    "-std=c++17",
+    "-O1",
+    "-DROCFFT_CC_REAL_FUSION=1",
+    "-I/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator",
+    "-I/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/library/include",
+    "-I/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/include",
+    "-I/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/include",
+    "/public/home/zhangkewei/zr/experiments/EXP-132/scripts/generator_probe.cpp",
+    "-x",
+    "none",
+    "/public/home/zhangkewei/zr/experiments/EXP-132/artifacts/build/host-generator/generator.o",
+    "/public/home/zhangkewei/zr/experiments/EXP-132/artifacts/build/host-generator/fftgenerator.o",
+    "-o",
+    "/public/home/zhangkewei/zr/experiments/EXP-132/artifacts/build/host-generator/probe-after"
+  ],
+  "returncode": 0,
+  "errors": []
+}

@@ -1,0 +1,21 @@
+{
+  "changed_production_files": [
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/stockham_gen_base.h"
+  ],
+  "production_sha256": "137508f04027d9c18da506831bc6b816059800abe7b598b340849e3b2ce444ba",
+  "baseline_header_sha256": "6bd5f5c78da16b86287256c307dc90507c1601939264eeca587ef40f10fb1613",
+  "radix_order_changes": false,
+  "TPT_changes": false,
+  "function_pool_changes": false,
+  "dispatch_changes": false,
+  "SBCC1024_specialized_gate_removed": true,
+  "dedicated_fixed_4x4_exchange_removed": true,
+  "generator_gate": "cumheight % threads_per_transform == 0",
+  "devices_executed": false,
+  "storage": {
+    "free_bytes_before_build": 275605618688,
+    "prior_build_bytes_approx": 83635200,
+    "prior_install_bytes_approx": 14295040,
+    "budget_peak_new_artifacts_bytes": 1073741824
+  }
+}

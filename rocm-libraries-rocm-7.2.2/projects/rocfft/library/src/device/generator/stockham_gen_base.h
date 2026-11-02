@@ -377,32 +377,45 @@ struct StockhamKernel : public StockhamGeneratorSpecs
         return index;
     }
 
-    // The [8,8,4,4] / TPT=64 layout has one register-local boundary:
-    // pass 2's Stockham store followed by pass 3's load is a 4x4
-    // transpose within each thread.  Keep this narrowly scoped until
-    // the same ownership relation is proved for another configuration.
-    bool use_register_local_exchange(unsigned int npass) const
+    StatementList register_local_exchange(unsigned int npass, unsigned int cumheight)
     {
-        return npass == 2 && half_lds && precisions.size() == 1
-               && precisions.front() == rocfft_precision_double
-               && matches_kernel_shape(1024, 64, {8, 8, 4, 4});
-    }
+        const auto width      = factors[npass];
+        const auto next_width = factors[npass + 1];
+        const auto height     = length / width / threads_per_transform;
 
-    StatementList register_local_exchange()
-    {
-        StatementList work;
-        work += CommentLines{
-            "register-local Stockham exchange: transpose the 4x4 per-thread tile"};
-        for(unsigned int h = 0; h < 4; ++h)
+        // The LDS store/load mapping for thread zero applies to every thread.
+        std::vector<unsigned int> permutation(length / threads_per_transform);
+        for(unsigned int h = 0; h < height; ++h)
         {
-            for(unsigned int w = h + 1; w < 4; ++w)
+            const auto tid = h * threads_per_transform;
+            for(unsigned int w = 0; w < width; ++w)
             {
-                const auto lhs = h * 4 + w;
-                const auto rhs = w * 4 + h;
-                work += Assign{t, R[lhs]};
-                work += Assign{R[lhs], R[rhs]};
-                work += Assign{R[rhs], t};
+                const auto idx = (tid / cumheight) * (width * cumheight) + tid % cumheight
+                                 + w * cumheight;
+                const auto dst = (idx % (length / next_width)) / threads_per_transform * next_width
+                                 + idx / (length / next_width);
+                permutation[dst] = h * width + w;
             }
+        }
+
+        StatementList work;
+        work += CommentLines{"register-local Stockham exchange"};
+        for(unsigned int start = 0; start < permutation.size(); ++start)
+        {
+            if(permutation[start] == start)
+                continue;
+
+            work += Assign{t, R[start]};
+            auto current = start;
+            while(permutation[current] != start)
+            {
+                const auto next = permutation[current];
+                work += Assign{R[current], R[next]};
+                permutation[current] = current;
+                current              = next;
+            }
+            work += Assign{R[current], t};
+            permutation[current] = current;
         }
         return work;
     }
@@ -769,6 +782,7 @@ struct StockhamKernel : public StockhamGeneratorSpecs
             lstride, Ternary{Parens{stride_type == "SB_UNIT"}, Parens{1}, Parens{stride_lds}}};
         body += Declaration{l_offset};
 
+        bool register_local = false;
         for(unsigned int npass = 0; npass < factors.size(); ++npass)
         {
             // width is the butterfly width, Radix-n.
@@ -795,15 +809,18 @@ struct StockhamKernel : public StockhamGeneratorSpecs
             if(npass > 0)
             {
                 // internal full lds2reg (both linear/nonlinear variants)
-                StatementList lds2reg_full;
-                lds2reg_full += sync_threads();
-                lds2reg_full
-                    += add_work(std::bind(load_lds, this, _1, _2, _3, _4, _5, Component::BOTH),
-                                width,
-                                height,
-                                ThreadGuardMode::GUARD_BY_IF,
-                                true);
-                body += If{Not{lds_is_real}, lds2reg_full};
+                if(!register_local)
+                {
+                    StatementList lds2reg_full;
+                    lds2reg_full += sync_threads();
+                    lds2reg_full
+                        += add_work(std::bind(load_lds, this, _1, _2, _3, _4, _5, Component::BOTH),
+                                    width,
+                                    height,
+                                    ThreadGuardMode::GUARD_BY_IF,
+                                    true);
+                    body += If{Not{lds_is_real}, lds2reg_full};
+                }
 
                 auto apply_twiddle = std::mem_fn(&StockhamKernel::apply_twiddle_generator);
                 body += add_work(
@@ -826,15 +843,19 @@ struct StockhamKernel : public StockhamGeneratorSpecs
             if(npass == factors.size() - 1)
                 body += large_twiddles_multiply(width, height, cumheight);
 
-            // internal lds store (half-with-linear and full-with-linear/nonlinear)
-            StatementList reg2lds_full;
-            StatementList reg2lds_half;
-            if(npass < factors.size() - 1 && use_register_local_exchange(npass))
+            if(npass < factors.size() - 1)
             {
-                body += register_local_exchange();
-            }
-            else if(npass < factors.size() - 1)
-            {
+                // Every value stays in its thread exactly when TPT divides the prefix.
+                register_local = cumheight % threads_per_transform == 0;
+                if(register_local)
+                {
+                    body += register_local_exchange(npass, cumheight);
+                    continue;
+                }
+
+                // internal lds store (half-with-linear and full-with-linear/nonlinear)
+                StatementList reg2lds_full;
+                StatementList reg2lds_half;
                 // linear variant store (half) and load (half)
                 for(auto component : {Component::REAL, Component::IMAG})
                 {

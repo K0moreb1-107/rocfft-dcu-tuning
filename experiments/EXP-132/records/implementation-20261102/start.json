@@ -1,0 +1,18 @@
+{
+  "experiment": "EXP-132",
+  "branch": "exp-132-register-exchange",
+  "stable_main": "ed2204a1643a617665a01dc0549de1a80d16f7c3",
+  "inherited_EXP131_checkpoint": "83fcecbdb48cff0f4916d63a229d2364bb49153a",
+  "start_commit": "9809b3739c91b743b10b7399ff961467b9fedd02",
+  "previous_installation": "experiments/EXP-131/artifacts/install/EXP-131-radix-arithmetic-20261101",
+  "previous_sha256": "becb5b9d4ecac74e010cb4a1d68477a3d4ac3fab086d8a6d21d9419421350ab2",
+  "goal": "Use register permutations for all thread-local Stockham stage exchanges; keep radix order and TPT unchanged; remove SBCC1024 specialization.",
+  "acceptance": [
+    "Actual producer-consumer ownership agrees for every register exchange.",
+    "Both LDS store and subsequent load are eliminated for eligible full/half paths.",
+    "Square, rectangular and consecutive boundaries use the same cycle emitter.",
+    "No length, precision, architecture or radix whitelist.",
+    "Keep existing non-exchange synchronization."
+  ],
+  "gpu_jobs_submitted": []
+}
