@@ -7801,3 +7801,5 @@ EXP131后续质数幂乘积方向探索（2026-11-02）：范围2^a3^b5^c7^d11^e
 从main建立exp-132-register-exchange，继承已提交EXP131检查点83fcecb，起始提交9809b373。保持全部radix顺序、TPT、函数池和派发条件不变；将普通Stockham内部阶段满足H%TPT==0的交换统一生成为固定寄存器置换，移除SBCC1024的专用门控和固定4×4实现。正方形、长方形、连续边界及full／half LDS共用环分解生成；同时取消生产端LDS写入和消费端读取，保留其他内存依赖同步。上一有效对照为EXP131构建1011522，库SHA256 becb5b9d4ecac74e010cb4a1d68477a3d4ac3fab086d8a6d21d9419421350ab2。当前仅实施与主机生成器验证，设备验证和性能结果待填。记录：experiments/EXP-132/records/implementation-20261102/。
 
 EXP132通用实现已完成：生产仅改stockham_gen_base.h，删除原SBCC1024专用条件和固定4×4转置；所有H%TPT==0的普通内部边界共用LDS映射推导与原地环分解，同时跳过full／half生产端写入和消费端读取。radix顺序、TPT、函数池、派发均不变。实际C++生成器前后编译成功；两项冒烟及7081项生成配置通过，核对11033个不同阶段边界、1706处实际生成交换，逐线程赋值与独立LDS所有权参考一致，未命中函数和最终计算保持一致。Partial-pass CC按独立缩放下标证明必有跨线程元素，143429个见证通过，没有新增类名排除门控。主机验证完成；待单独构建后执行GPU数值／实际路径验证，暂无新性能结果。
+
+EXP132实现提交c0fe80354ddb118548ef05b393ff75906ddbd75a；独立构建已提交1019271，run-id EXP-132-register-exchange-build-20261102。上一有效对照为EXP131；本轮尚无GPU数值／实际路径或性能结果。构建与验证分开提交；提交后停止等待用户检查。回执：experiments/EXP-132/records/implementation-20261102/submission-receipt.json。

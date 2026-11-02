@@ -31,3 +31,5 @@ Partial-pass CC 有独立的缩放下标。设缩放因子为 M，当前、下�
 这些数量包含验证用的额外配置，当前生产池覆盖仍为上面的 67／75。记录在 `records/implementation-20261102/generator-validation.json`，逐项在 `generator-case-checks.csv`；生成代码归档在 `artifacts/build/generated-device-functions.zip`。
 
 已完成主机生成器编译和数据搬运等价性验证。完整库构建单独提交，GPU 数值及实际路径验证在构建完成后单独执行。
+
+实现提交：`c0fe80354ddb118548ef05b393ff75906ddbd75a`。独立构建任务：`1019271`。提交后等待检查，尚未进行GPU数值验证或性能测试。
