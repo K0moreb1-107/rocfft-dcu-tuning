@@ -170,7 +170,12 @@ if p.returncode:raise RuntimeError('host compile failed: '+p.stderr[-6000:])
 p=subprocess.run([str(OUT/'emitted_cpu')],capture_output=True,text=True)
 (OUT/'run.out').write_text(p.stdout);(OUT/'run.err').write_text(p.stderr)
 report={'started_utc':start,'finished_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'compile_command':command,'returncode':p.returncode,'gpu_api_calls':False,'generated_body_method':'Exact extern-C function read/write statements, shared declarations hoisted per block, every 32x32 thread read phase before every write phase; one barrier per generated body.','io_instrumentation':'Only terminal p[i] raw helper accesses replaced by checked IO; real callback dispatch and pair arithmetic extracted unchanged from real_transform_common.h.','phase_boundary':'Global TWIDDLE_STEP_MUL uses std::complex exp, verifying sign/exponent/address but not device segmented lookup or table allocation.','limits':['CPU block barrier schedule is not GPU concurrency or performance proof.','Skipped generated geometry 3179/289.','Full pipeline DFT reference only for 1/1,3/5,4/6; larger geometries check each emitted stage independently.','No merged RR butterfly execution; its generated HIP syntax is covered separately.']}
-if p.returncode==0:report.update(json.loads(p.stdout))
+if p.returncode==0:
+    report.update(json.loads(p.stdout))
+    report['stage_reference_comparisons'] = report.pop('isolated_stage_comparisons')
+    report['isolated_stage_runs'] = len(entries) * 9
+    report['pipeline_stage_runs'] = report['full_pipeline_comparisons'] * 3
+    report['reproduce'] = 'python3 -B experiments/EXP-133/scripts/validate_emitted.py'
 else:report.update(complete=False,error=p.stderr[-6000:])
 report['source_manifest']=str(OUT/'source-manifest.json')
 (OUT/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

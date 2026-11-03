@@ -1,0 +1,32 @@
+{
+  "complete": true,
+  "tests": 11,
+  "test_returncode": 0,
+  "probe_compile_returncode": 0,
+  "commands": [
+    [
+      "python3",
+      "-B",
+      "/public/home/zhangkewei/zr/experiments/EXP-133/scripts/test_validate_trtrt.py"
+    ]
+  ],
+  "gpu_execution": false,
+  "evidence_dir": "/public/home/zhangkewei/zr/experiments/EXP-133/artifacts/preflight/validation-script-03",
+  "script_sha256": {
+    "test_validate_trtrt.py": "c46ea72120eaf71c349d81d0ba938fcc1ca3616345fdb2751d99be270661df81",
+    "trtrt_plan_probe.cpp": "e166dfa69c068cefbfe9b6a88f618fc806a903069751d943d16ac0e414a70b47",
+    "validate_trtrt.py": "98bd7471897a7182f5635af5efbcf71c442b1378a7cfeb28cdf8a7cca54d6638"
+  },
+  "historical_replay": [
+    "EXP127 1995840 d2z actual TRTRT with collapsed row batch",
+    "EXP132 77760 d2z actual plan and hipprof event correlation"
+  ],
+  "finished_utc": "2026-11-03T15:06:21.403986+00:00",
+  "probe_compile_reused_from": "experiments/EXP-133/records/implementation-20261103/validation-script-cpu-before-dependency-manifest.json",
+  "probe_compile_source_unchanged": true,
+  "dependency_manifest_checks": [
+    "accept exact manifest and helper checksums",
+    "reject changed manifest hash",
+    "reject changed dependency hash"
+  ]
+}
