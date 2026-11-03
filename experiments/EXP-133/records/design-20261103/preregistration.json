@@ -6,7 +6,7 @@
   "parent_saved_source_commit": "08c8144f006447dc9776752c78a0fd4425f2bd32",
   "base_choice": "Explicit user approval to inherit EXP132 instead of starting from stable main",
   "goal": "Compact TRTRT real pre/post fusion with unchanged native complex decomposition",
-  "state": "implementation design in progress; production implementation not started",
+  "state": "detailed design completed; awaiting final grilling confirmation before production implementation",
   "scope": {
     "dimension": 1,
     "precision": "double",
@@ -30,5 +30,11 @@
     "job": 1019356,
     "scope": "EXP132 only, not validation of new TRTRT fusion"
   },
-  "new_device_jobs": []
+  "new_device_jobs": [],
+  "implementation_plan": "experiments/EXP-133/records/design-20261103/implementation-plan.md",
+  "proposed_default_N_count": 25,
+  "proposed_direction_combinations": 50,
+  "proposed_timing_processes": 100,
+  "proposed_timed_samples": 3000,
+  "candidate_classification_evidence": "Current EXP132 generated function pool and default source predicates; actual plan and execution not yet validated"
 }
