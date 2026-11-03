@@ -6,7 +6,7 @@
   "parent_saved_source_commit": "08c8144f006447dc9776752c78a0fd4425f2bd32",
   "base_choice": "Explicit user approval to inherit EXP132 instead of starting from stable main",
   "goal": "Compact TRTRT real pre/post fusion with unchanged native complex decomposition",
-  "state": "implementation and host/offline checks complete; device acceptance pending",
+  "state": "implementation submitted; numerical/path validation and two-arm performance submitted with successful dependencies; results not inspected",
   "scope": {
     "dimension": 1,
     "precision": "double",
@@ -30,7 +30,11 @@
     "job": 1019356,
     "scope": "EXP132 only, not validation of new TRTRT fusion"
   },
-  "new_device_jobs": [],
+  "new_device_jobs": [
+    "1027884",
+    "1027958",
+    "1027963"
+  ],
   "implementation_plan": "experiments/EXP-133/records/design-20261103/implementation-plan.md",
   "proposed_default_N_count": 25,
   "proposed_direction_combinations": 50,
@@ -41,5 +45,6 @@
     "Inherit EXP132 optimizations; implement both compact TRTRT directions and all five structural classes.",
     "Latest user instruction: also submit numerical/actual-path validation and performance now, with explicit successful dependencies."
   ],
-  "submission_boundary": "independent build, separate numerical/path validation, then two-arm performance; stop after submission"
+  "submission_boundary": "independent build, separate numerical/path validation, then two-arm performance; stop after submission",
+  "submission_record": "experiments/EXP-133/records/tasks-20261103/submission.json"
 }

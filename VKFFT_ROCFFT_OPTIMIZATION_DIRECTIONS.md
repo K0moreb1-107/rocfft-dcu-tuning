@@ -7818,3 +7818,5 @@ User explicitly chose current EXP132 as the new experiment base, retaining EXP13
 ### EXP133 implementation 2026-11-03
 
 紧凑 TRTRT 双向实数融合：保留 EXP132 优化、默认分解、TR／RT 与首段递归。主机接口编译、144 份内核离线编译、生成转置主体 CPU 比较通过；设备数值／实际路径／性能待验证。用户追加授权本轮提交独立构建、验证与性能，显式成功依赖连接。25 个 N、双向、EXP132 对照，共 100 个计时进程。记录：`experiments/EXP-133/records/implementation-20261103/`。
+
+EXP133 submitted jobs: 1027884（构建）→1027958（数值／实际路径验证）→1027963（性能）；均为独立任务，以 afterok 相连。生产提交 `cf3482fa`；EXP132 对照复用；25N 双向、100 进程、3000 正式样本。提交后停止，未检查设备验证和性能结果。回执：`experiments/EXP-133/records/tasks-20261103/submission.json`。
