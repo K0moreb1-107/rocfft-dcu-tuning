@@ -51,9 +51,17 @@ RTCKernel::RTCGenerator RTCKernelTranspose::generate_from_node(const LeafNode&  
     unsigned int gridZ = std::accumulate(
         length.begin() + highdim, length.end(), node.batch, std::multiplies<unsigned int>());
 
-    // check if it is possible to directly use a 3-D grid of GPUs
+    if(node.real_io.IsTRTRT())
+    {
+        const auto domain = node.real_io.TransposeDomain(node.direction);
+        gridX = DivRoundingUp<size_t>(domain.first, tileX);
+        gridY = DivRoundingUp<size_t>(domain.second, tileX);
+        gridZ = 1;
+    }
+
+    // Compact real stages use a flat grid over their pair-owner domain.
     bool grid3D = false;
-    if(gridY < (1U << 16) && gridZ < (1U << 16))
+    if(!node.real_io.IsTRTRT() && gridY < (1U << 16) && gridZ < (1U << 16))
     {
         // grid sizes are within limits to use a 3-D grid of GPUs
         generator.gridDim = {gridX, gridY, gridZ};
@@ -89,6 +97,12 @@ RTCKernel::RTCGenerator RTCKernelTranspose::generate_from_node(const LeafNode&  
                     && node.scheme == CS_KERNEL_TRANSPOSE;
 
     bool tileAligned = node.length[0] % tileX == 0 && node.length[1] % tileX == 0;
+    if(node.real_io.IsTRTRT())
+    {
+        const auto domain = node.real_io.TransposeDomain(node.direction);
+        tileAligned = domain.first % tileX == 0 && domain.second % tileX == 0;
+        diagonal = false;
+    }
 
     TransposeSpecs specs{tileX,
                          tileY,
@@ -103,7 +117,8 @@ RTCKernel::RTCGenerator RTCKernelTranspose::generate_from_node(const LeafNode&  
                          node.GetCallbackType(enable_callbacks),
                          node.loadOps,
                          node.storeOps,
-                         grid3D};
+                         grid3D,
+                         node.real_io};
 
     generator.generate_name = [=]() { return transpose_rtc_kernel_name(specs); };
 
@@ -123,6 +138,24 @@ RTCKernel::RTCGenerator RTCKernelTranspose::generate_from_node(const LeafNode&  
 RTCKernelArgs RTCKernelTranspose::get_launch_args(DeviceCallIn& data)
 {
     RTCKernelArgs kargs;
+    if(data.node->real_io.IsTRTRT())
+    {
+        kargs.append_ptr(data.bufIn[0]);
+        kargs.append_ptr(data.bufOut[0]);
+        kargs.append_ptr(data.node->twiddles_large);
+        kargs.append_ptr(data.node->local_real_twiddles);
+        kargs.append_size_t(data.node->inStride[0]);
+        kargs.append_size_t(data.node->inStride[1]);
+        kargs.append_size_t(data.node->outStride[0]);
+        kargs.append_size_t(data.node->outStride[1]);
+        kargs.append_ptr(data.callbacks.load_cb_fn);
+        kargs.append_ptr(data.callbacks.load_cb_data);
+        kargs.append_unsigned_int(data.callbacks.load_cb_lds_bytes);
+        kargs.append_ptr(data.callbacks.store_cb_fn);
+        kargs.append_ptr(data.callbacks.store_cb_data);
+        append_load_store_args(kargs, *data.node);
+        return kargs;
+    }
     kargs.append_ptr(data.bufIn[0]);
     if(array_type_is_planar(data.node->inArrayType))
         kargs.append_ptr(data.bufIn[1]);

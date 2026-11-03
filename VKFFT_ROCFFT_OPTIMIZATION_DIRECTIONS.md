@@ -7814,3 +7814,7 @@ EXP132结果检查（2026-11-03）：验证1019356与性能1019360均COMPLETED�
 ### EXP133: compact TRTRT real pre/post fusion (2026-11-03)
 
 User explicitly chose current EXP132 as the new experiment base, retaining EXP131 radix arithmetic and EXP132 register exchange. Preserved source: 08c8144f006447dc9776752c78a0fd4425f2bd32; checkpoint: 04719c7a174579d1b6d3e0f541d529a204c175bc; branch: exp-133-trtrt-real-fusion. N=2LR; keep default first-L/last-R complex decomposition and native TR/RT/recursion. Add local real pairing in the middle transpose and a packed endpoint carrier, with N/2 complex intermediates. Scope: 1D, double, batch=1, out-of-place, contiguous zero-offset, even 65536<=N<=2^24, gfx936, actual default TRTRT. Design details are being completed before implementation. Primary comparison uses EXP132 with the same native decomposition and new TRTRT fusion disabled. No production TRTRT changes, device tasks, stable promotion or main changes in this registration. Record: experiments/EXP-133/records/design-20261103/preregistration.json.
+
+### EXP133 implementation 2026-11-03
+
+紧凑 TRTRT 双向实数融合：保留 EXP132 优化、默认分解、TR／RT 与首段递归。主机接口编译、144 份内核离线编译、生成转置主体 CPU 比较通过；设备数值／实际路径／性能待验证。用户追加授权本轮提交独立构建、验证与性能，显式成功依赖连接。25 个 N、双向、EXP132 对照，共 100 个计时进程。记录：`experiments/EXP-133/records/implementation-20261103/`。

@@ -333,7 +333,7 @@ RTCKernelArgs RTCKernelStockham::get_launch_args(DeviceCallIn& data)
             kargs.append_ptr(data.bufOut[1]);
     }
 
-    if(data.node->real_io.SmallPhaseLength())
+    if(data.node->real_io.SmallPhaseLength(data.node->direction))
         kargs.append_ptr(data.node->local_real_twiddles);
     if(data.node->real_io.HasBoundaryLargePhase())
         kargs.append_ptr(data.node->cc_boundary_twiddles);

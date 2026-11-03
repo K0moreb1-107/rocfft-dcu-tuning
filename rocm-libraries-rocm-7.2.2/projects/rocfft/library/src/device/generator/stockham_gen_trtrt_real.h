@@ -1,0 +1,214 @@
+#pragma once
+#include "real_transform_common.h"
+#include "stockham_gen_rr.h"
+
+// The ordinary RR core and its first/last pass maps are unchanged.
+struct StockhamKernelTRTRTReal : StockhamKernelRR
+{
+    int direction;
+    Variable phases{"trtrt_local_twiddles", "const scalar_type", true, true};
+
+    StockhamKernelTRTRTReal(const StockhamGeneratorSpecs& specs, int direction)
+        : StockhamKernelRR(specs)
+        , direction(direction)
+    {
+        // A single radix owns the complete row in one thread and needs no LDS.
+        if(factors.size() == 1)
+            direct_to_from_reg = true;
+    }
+
+    ArgumentList global_arguments() override
+    {
+        auto args = StockhamKernelRR::global_arguments();
+        if(real_io.SmallPhaseLength(direction))
+            args.append(phases);
+        return args;
+    }
+
+    StatementList set_direct_to_from_registers() override
+    {
+        if(factors.size() == 1)
+            return {Declaration{direct_load_to_reg, Literal{"true"}},
+                    Declaration{direct_store_from_reg, Literal{"true"}},
+                    Declaration{lds_linear, Literal{"true"}}};
+        return StockhamKernelRR::set_direct_to_from_registers();
+    }
+
+    StatementList input_value(Expression j, const Variable& target, unsigned int reg) const
+    {
+        const unsigned int n = real_io.n, r = real_io.rows;
+        if(direction == -1)
+        {
+            Expression index = 2 * r * j + transform;
+            return {Assign{target,
+                           ComplexLiteral{LoadGlobal{real_pointer(buf), index},
+                                          LoadGlobal{real_pointer(buf), index + r}}}};
+        }
+        Variable k{"trtrt_k_" + std::to_string(reg), "const size_t"},
+            value{"trtrt_value_" + std::to_string(reg), "scalar_type"};
+        return {Declaration{k, 2 * r * j + transform},
+                Declaration{value, LoadGlobal{buf, Ternary{k <= n / 2, k, n - k}}},
+                Assign{target, CallExpr{"real_folded_value", {value, k, Literal{n}}}}};
+    }
+
+    template <typename Emit>
+    StatementList inverse_pair(Expression j, Emit emit, const std::string& suffix = "") const
+    {
+        const unsigned int n = real_io.n, r = real_io.rows;
+        Variable p{"trtrt_pre_p" + suffix, "scalar_type"},
+            q{"trtrt_pre_q" + suffix, "scalar_type"},
+            own{"trtrt_pre_own" + suffix, "scalar_type"},
+            other{"trtrt_pre_other" + suffix, "scalar_type"};
+        StatementList s{Declaration{p, LoadGlobal{buf, r * j}},
+                        Declaration{q}, Declaration{own}, Declaration{other}};
+        StatementList zero{Assign{q, LoadGlobal{buf, Literal{n / 2}}},
+                           Assign{own, ComplexLiteral{p.x() + q.x(), p.x() - q.x()}}};
+        zero += emit(Literal{0}, own);
+        s += If{j == 0, zero};
+        if(length % 2 == 0)
+        {
+            StatementList self{Assign{own, CallExpr{"real_inverse_middle", {p}}}};
+            self += emit(j, own);
+            s += ElseIf{j == length / 2, self};
+        }
+        StatementList pair{Assign{q, LoadGlobal{buf, r * (length - j)}},
+                           Call{"real_pre_pair", {scalar_type}, {p, q, phases[j], own, other}}};
+        pair += emit(j, own);
+        pair += emit(length - j, other);
+        s += Else{pair};
+        return s;
+    }
+
+    StatementList load_from_global(bool registers) override
+    {
+        if(real_io.role != RealBlockRole::TransposeInput)
+            return StockhamKernelRR::load_from_global(registers);
+
+        StatementList s{Assign{thread, thread_id % threads_per_transform}};
+        auto load = [&](Expression j, unsigned int reg) {
+            Variable target = registers ? R[reg] : lds_complex[offset_lds + j];
+            return input_value(j, target, reg);
+        };
+        if(direction == -1)
+        {
+            s += If{inbound, pass_io(true, thread, load)};
+            return s;
+        }
+
+        if(factors.size() == 1)
+        {
+            StatementList endpoint;
+            for(unsigned int j = 0; j <= length / 2; ++j)
+                endpoint += inverse_pair(Literal{j}, [&](Expression k, const Variable& v) {
+                    return StatementList{Assign{R[k], v}};
+                }, "_" + std::to_string(j));
+            StatementList active{If{transform == 0, endpoint}, Else{pass_io(true, thread, load)}};
+            s += If{inbound, active};
+            return s;
+        }
+
+        Variable j{"trtrt_pre_j", "unsigned int"};
+        auto pair = inverse_pair(j, [&](Expression k, const Variable& v) {
+            return StatementList{Assign{lds_complex[k], v}};
+        });
+        s += If{block_id == 0, {For{j, thread_id, j <= length / 2, workgroup_size, pair}}};
+        if(registers)
+            s += If{block_id == 0, sync_threads()};
+
+        StatementList rows;
+        if(registers)
+        {
+            auto endpoint = pass_io(true, thread, [&](Expression k, unsigned int reg) {
+                return StatementList{Assign{R[reg], lds_complex[k]}};
+            });
+            rows += If{transform == 0, endpoint};
+            rows += Else{pass_io(true, thread, load)};
+        }
+        else
+            rows += If{transform != 0, pass_io(true, thread, load)};
+        s += If{inbound, rows};
+        if(registers)
+            s += If{block_id == 0, sync_threads()};
+        return s;
+    }
+
+    StatementList output_value(Expression j, const Variable& value, unsigned int reg) const
+    {
+        const unsigned int n = real_io.n, l = real_io.columns;
+        if(direction == 1)
+        {
+            Expression index = 2 * l * j + transform;
+            return {StoreGlobal{real_pointer(buf), index, value.x()},
+                    StoreGlobal{real_pointer(buf), index + l, value.y()}};
+        }
+        Variable k{"trtrt_k_" + std::to_string(reg), "const size_t"};
+        return {Declaration{k, 2 * l * j + transform},
+                StoreGlobal{buf,
+                            Ternary{k <= n / 2, k, n - k},
+                            CallExpr{"real_folded_value", {value, k, Literal{n}}}}};
+    }
+
+    template <typename Read>
+    StatementList forward_pair(Expression j, Read read, const std::string& suffix = "") const
+    {
+        const unsigned int n = real_io.n, l = real_io.columns;
+        Variable p{"trtrt_post_p" + suffix, "scalar_type"},
+            q{"trtrt_post_q" + suffix, "scalar_type"},
+            own{"trtrt_post_own" + suffix, "scalar_type"},
+            other{"trtrt_post_other" + suffix, "scalar_type"};
+        StatementList s{Declaration{p, read(j)}, Declaration{q}, Declaration{own}, Declaration{other}};
+        s += If{j == 0,
+                {StoreGlobal{buf, Literal{0}, ComplexLiteral{p.x() + p.y(), Literal{0}}},
+                 StoreGlobal{buf, Literal{n / 2}, ComplexLiteral{p.x() - p.y(), Literal{0}}}}};
+        if(length % 2 == 0)
+            s += ElseIf{j == length / 2,
+                        {StoreGlobal{buf, l * j, CallExpr{"real_conjugate", {p}}}}};
+        s += Else{{Assign{q, read(length - j)},
+                   Call{"real_post_pair", {scalar_type}, {p, q, phases[j], own, other}},
+                   StoreGlobal{buf, l * j, own},
+                   StoreGlobal{buf, l * (length - j), other}}};
+        return s;
+    }
+
+    StatementList store_to_global(bool registers) override
+    {
+        if(real_io.role != RealBlockRole::TransposeOutput)
+            return StockhamKernelRR::store_to_global(registers);
+
+        Expression lane = thread_id % threads_per_transform;
+        auto ordinary = pass_io(false, lane, [&](Expression j, unsigned int reg) {
+            return output_value(j, registers ? R[reg] : lds_complex[offset_lds + j], reg);
+        });
+        if(direction == 1)
+            return {If{inbound, ordinary}};
+
+        StatementList s;
+        if(factors.size() == 1)
+        {
+            StatementList endpoint;
+            for(unsigned int j = 0; j <= length / 2; ++j)
+                endpoint += forward_pair(Literal{j}, [&](Expression k) -> Expression { return R[k]; },
+                                         "_" + std::to_string(j));
+            s += If{And{inbound, transform == 0}, endpoint};
+            s += Else{{If{inbound, ordinary}}};
+            return s;
+        }
+
+        if(registers)
+        {
+            auto cache = pass_io(false, lane, [&](Expression j, unsigned int reg) {
+                return StatementList{Assign{lds_complex[j], R[reg]}};
+            });
+            StatementList save = sync_threads();
+            save += If{And{inbound, transform == 0}, cache};
+            save += sync_threads();
+            s += If{block_id == 0, save};
+        }
+        Variable j{"trtrt_post_j", "unsigned int"};
+        auto endpoint = forward_pair(j, [&](Expression k) -> Expression { return lds_complex[k]; });
+        s += If{block_id == 0,
+                {For{j, thread_id, j <= length / 2, workgroup_size, endpoint}}};
+        s += If{And{inbound, transform != 0}, ordinary};
+        return s;
+    }
+};

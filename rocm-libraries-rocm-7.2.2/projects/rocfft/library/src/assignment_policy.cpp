@@ -25,6 +25,7 @@
 #include "enum_printer.h"
 #include "logging.h"
 #include "node_factory.h"
+#include "tree_node_real.h"
 #include <numeric>
 #include <optional>
 #include <set>
@@ -601,9 +602,13 @@ void AssignmentPolicy::AssignBuffers_internal(ExecPlan& execPlan)
     // Start from a minimal requirement; // out buffer
     availableBuffers.insert(execPlan.rootPlan->obOut);
 
-    // real-inverse transforms are allowed to modify input
+    // The compact real pipeline uses only output and temporary workspaces.
+    const auto real_even = execPlan.rootPlan->scheme == CS_REAL_TRANSFORM_EVEN
+                               ? static_cast<const RealTransEvenNode*>(execPlan.rootPlan.get())
+                               : nullptr;
     if(execPlan.rootPlan->direction == 1
-       && execPlan.rootPlan->outArrayType == rocfft_array_type_real)
+       && execPlan.rootPlan->outArrayType == rocfft_array_type_real
+       && !(real_even && real_even->trtrt_real_pipeline))
     {
         availableBuffers.insert(execPlan.rootPlan->obIn);
     }

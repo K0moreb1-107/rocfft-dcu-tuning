@@ -146,6 +146,8 @@ std::unique_ptr<TreeNode> TRFuseShim::FuseKernels()
 
     auto fused = NodeFactory::CreateNodeFromScheme(stockham->scheme, stockham->parent);
     fused->CopyNodeData(*stockham);
+    if(transpose->real_io.IsTRTRT())
+        fused->real_io = transpose->real_io;
     // actually no need to check kernel exists, we already have the kernel with the same length/scheme
     std::vector<FMKey> kernelkey = {stockham->GetKernelKey()};
     if(!fused->KernelCheck(kernelkey))
@@ -229,6 +231,8 @@ std::unique_ptr<TreeNode> RTFuseShim::FuseKernels()
     // should be stockham
     auto fused = NodeFactory::CreateNodeFromScheme(stockham->scheme, stockham->parent);
     fused->CopyNodeData(*stockham);
+    if(transpose->real_io.IsTRTRT())
+        fused->real_io = transpose->real_io;
     // actually no need to check kernel exists, we already have the kernel with the same length/scheme
     std::vector<FMKey> kernelkey = {stockham->GetKernelKey()};
     if(!fused->KernelCheck(kernelkey))

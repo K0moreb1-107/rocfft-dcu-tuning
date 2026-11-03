@@ -292,7 +292,7 @@ bool LeafNode::CreateDeviceResources()
                                                                 kernelFactors);
     }
 
-    const auto phase_length = real_io.SmallPhaseLength();
+    const auto phase_length = real_io.SmallPhaseLength(direction);
     if(phase_length)
     {
         std::tie(local_real_twiddles, local_real_twiddles_size)

@@ -193,7 +193,8 @@ reg = h*width + w
 | `library/src/rtc_transpose_kernel.cpp` | 统一拥有者网格、对齐、资源指针及启动参数。 |
 | `library/src/device/generator/real_transform_common.h`（新增） | 从现有 CC 公共头抽取纯数值配对和类型化边界读写，保持 CC 行为。 |
 | `library/src/device/generator/stockham_gen_trtrt_real.h`（新增） | RR 首末适配，寄存器端点及多基数缓存生命周期。 |
-| `library/src/device/generator/stockham_gen_cc_real_common.h` | 引用抽取后的公共逻辑，保留 CC 专属调度。 |
+| `library/src/device/generator/real_transform_transpose.h`（新增） | 三个紧凑转置角色的生成主体；首末各一块共享区，中间两块。 |
+| `library/src/device/generator/stockham_gen_cc_real_common.h`（删除） | 数值公式和类型化读写移入公共头；CC 行、列头直接引用公共头。 |
 | `library/src/rtc_stockham_gen.cpp`、`rtc_stockham_kernel.cpp` | 新 RR 适配器、名字及实际资源选择。 |
 | `library/src/CMakeLists.txt` 及对应选项入口 | TRTRT 独立开关、生成逻辑依赖。 |
 
@@ -240,7 +241,7 @@ reg = h*width + w
 
 代表双向用例先冒烟；通过后跑完整登记清单并汇总全部独立错误。正式测量沿用统一入口、默认路径、单卡独占、对照候选紧邻交替、10 次预热／30 次正式计时。只用中位数，保留原始样本、四分位区间、散点与顺序图。
 
-当前只建立实验和完善方案，没有提交新构建或设备任务。实施后的首轮提交边界由 grilling 确认；稳定分支和标签不在本轮发布范围。
+用户确认完整实施方案后，代码与主机检查完成。用户最新指示要求本轮一并排队构建、数值／实际融合验证、性能。三项分开提交，显式 afterok 依赖依次连接。稳定分支和标签不在本轮发布范围。
 
 ## 11. 已有证据与本次核对
 
@@ -248,6 +249,16 @@ reg = h*width + w
 - 基于用户原稿的新 z2d 证明：508 组公式与地址检查通过，包含 8 种大尺寸；输出相对 `N*x` 的最大误差 `9.784425036990987e-16`。
 - 当前源码核对：main 到 EXP132 的库生产差异仅五个蝶形头与 `stockham_gen_base.h`，计划／转置／CC 接口未变。
 - 单基数零共享存储结论来自实际配置与 `pass_io` 映射，不再依赖不完整的容量推断。
-- 新 TRTRT 内核尚未生成、编译或设备计时；以上不是新设备性能证据。
+- 新主机生成器、计划与启动接口编译通过。144 份新内核源码生成并通过 gfx936 离线编译，含三个转置角色、RR 边界、单／多基数、完整／半容量共享与回调开关。
+- 60 份实际生成转置主体通过 CPU 执行：864 次阶段比较、108 次小几何完整流水与独立 N 点离散傅里叶变换比较；最大缩放误差 5.851113543289738e-15，地址和未定义行为检查通过。
+- CPU 模型未执行设备分段相位查表、GPU 并发或合并 RR 蝶形。新设备数值、实际路径和性能未验证，由本轮后续依赖任务检查。
+- EXP132 的六份优化源码逐字节保持；CC 公共数值公式仅重命名，算术表达式保持。
+- 离线编译的普通版本私有内存为零；全部变体的最大向量寄存器溢出计数为二，不据此宣称所有变体零溢出。
 
 关键源码位置：`tree_node_real.cpp:369`、`tree_node_1D.cpp:53`、`real_block_io.h:32`、`assignment_policy.cpp:604`、`assignment_policy.cpp:1249`、`fuse_shim.cpp:148`、`fuse_shim.cpp:231`、`rtc_transpose_kernel.cpp:41`、`rtc_transpose_kernel.cpp:91`、`rtc_transpose_gen.cpp:331`、`stockham_gen_base.h:1075`。行号对应保存的 EXP132 源码。
+
+## 12. 实施记录
+
+生产代码共 20 份文件。权威记录为 `experiments/EXP-133/records/implementation-20261103/implementation-summary.json`，逐文件清单为同目录 `changed-files.json`。主机生成、离线编译与生成代码执行的脚本保存在 `experiments/EXP-133/scripts/`，原始失败记录保留。
+
+当前实现将首 z2d 和末 d2z 的唯一端点行／列直接配对写出，其余元素沿用一块共享区转置。这样首末保持 16896 字节共享容量；中间配对转置为 33792 字节。

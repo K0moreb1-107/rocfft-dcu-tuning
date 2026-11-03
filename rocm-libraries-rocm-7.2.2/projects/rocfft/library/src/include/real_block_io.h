@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <vector>
+#include <utility>
 
 enum class RealBlockRole
 {
@@ -11,6 +12,9 @@ enum class RealBlockRole
     PackedInverseRows   = 5,
     LocalPostColumns    = 6,
     FoldedSpectrumRows  = 7,
+    TransposeInput      = 8,
+    TransposeMiddle     = 9,
+    TransposeOutput     = 10,
 };
 
 enum class RealBlockLoad
@@ -31,29 +35,53 @@ struct RealBlockIO
 
     bool IsCCLocal() const
     {
-        return role != RealBlockRole::None;
+        return role == RealBlockRole::FoldedPackedColumns
+               || role == RealBlockRole::PackedInverseRows
+               || role == RealBlockRole::LocalPostColumns
+               || role == RealBlockRole::FoldedSpectrumRows;
+    }
+    bool IsTRTRT() const
+    {
+        return role == RealBlockRole::TransposeInput
+               || role == RealBlockRole::TransposeMiddle
+               || role == RealBlockRole::TransposeOutput;
     }
     bool IsInputBoundary() const
     {
         return role == RealBlockRole::FoldedPackedColumns
-               || role == RealBlockRole::LocalPostColumns;
+               || role == RealBlockRole::LocalPostColumns
+               || role == RealBlockRole::TransposeInput;
     }
     bool IsOutputBoundary() const
     {
         return role == RealBlockRole::PackedInverseRows
-               || role == RealBlockRole::FoldedSpectrumRows;
+               || role == RealBlockRole::FoldedSpectrumRows
+               || role == RealBlockRole::TransposeOutput;
     }
     bool HasBoundaryLargePhase() const
     {
         return role == RealBlockRole::FoldedSpectrumRows;
     }
-    size_t SmallPhaseLength() const
+    size_t SmallPhaseLength(int direction) const
     {
+        if(role == RealBlockRole::TransposeInput)
+            return direction == 1 ? columns : 0;
+        if(role == RealBlockRole::TransposeMiddle)
+            return direction == -1 ? columns : rows;
+        if(role == RealBlockRole::TransposeOutput)
+            return direction == -1 ? rows : 0;
         if(role == RealBlockRole::LocalPostColumns)
             return columns;
         if(role == RealBlockRole::PackedInverseRows || role == RealBlockRole::FoldedSpectrumRows)
             return rows;
         return 0;
+    }
+    std::pair<size_t, size_t> TransposeDomain(int direction) const
+    {
+        if(role == RealBlockRole::TransposeMiddle)
+            return direction == -1 ? std::make_pair(columns / 2 + 1, rows)
+                                   : std::make_pair(columns, rows / 2 + 1);
+        return {rows, columns};
     }
     // The native first-pass map covers lane+h*threads+w*(length/first_factor).
     // pass_io guards its final partial group; no power-of-two condition is needed.

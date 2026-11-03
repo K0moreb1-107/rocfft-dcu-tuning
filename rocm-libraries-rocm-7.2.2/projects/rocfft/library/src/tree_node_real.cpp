@@ -213,8 +213,11 @@ void RealTransCmplxNode::AssignParams_internal()
 #ifndef ROCFFT_CC_REAL_FUSION
 #define ROCFFT_CC_REAL_FUSION 1
 #endif
+#ifndef ROCFFT_TRTRT_REAL_FUSION
+#define ROCFFT_TRTRT_REAL_FUSION 1
+#endif
 
-bool RealTransEvenNode::CanFuseCCReal() const
+bool RealTransEvenNode::CanFuseLocalReal() const
 {
     if(dimension != 1 || length.size() != 1 || batch != 1
        || precision != rocfft_precision_double || placement != rocfft_placement_notinplace)
@@ -305,6 +308,39 @@ bool RealTransEvenNode::TryBuildCCLocalTree(const TreeNode& cfft, size_t n)
     return true;
 }
 
+bool RealTransEvenNode::TryBuildTRTRTRealTree(std::unique_ptr<TreeNode>& cfft, size_t n)
+{
+    if(n < 65536 || n > (size_t(1) << 24) || cfft->scheme != CS_L1D_TRTRT
+       || cfft->fuseBlue != BFT_NONE || cfft->childNodes.size() != 5
+       || !is_device_gcn_arch(deviceProp, "gfx936") || deviceProp.warpSize != 64
+       || deviceProp.sharedMemPerBlock < 2 * 32 * 33 * 2 * sizeof(double))
+        return false;
+
+    const size_t l = cfft->childNodes[1]->length[0];
+    const size_t r = cfft->childNodes[3]->length[0];
+    RealBlockIO io{RealBlockRole::TransposeInput, RealBlockLoad::Registers, n, l, r};
+    cfft->childNodes[0]->real_io = io;
+    io.role = RealBlockRole::TransposeMiddle;
+    cfft->childNodes[2]->real_io = io;
+    cfft->childNodes[2]->large1D = n;
+    io.role = RealBlockRole::TransposeOutput;
+    cfft->childNodes[4]->real_io = io;
+    cfft->comments.push_back("compact TRTRT real transform");
+    childNodes.emplace_back(std::move(cfft));
+    trtrt_real_pipeline = true;
+    return true;
+}
+
+void RealTransEvenNode::AssignTRTRTRealParams()
+{
+    auto& fft = childNodes.front();
+    fft->inStride = {1};
+    fft->outStride = {1};
+    fft->iDist = direction == -1 ? iDist / 2 : iDist;
+    fft->oDist = direction == 1 ? oDist / 2 : oDist;
+    fft->AssignParams();
+}
+
 void RealTransEvenNode::AssignCCLocalParams()
 {
     auto& first = childNodes.front();
@@ -374,9 +410,13 @@ void RealTransEvenNode::BuildTree_internal(SchemeTreeVec& child_scheme_trees)
     // NB: the buffer is real, but we treat it as complex
     cfftPlan->RecursiveBuildTree((noSolution) ? nullptr : child_scheme_trees[fft_node_id].get());
 
-    if(noSolution && ROCFFT_CC_REAL_FUSION && CanFuseCCReal()
-       && TryBuildCCLocalTree(*cfftPlan, realLength->at(0)))
-        return;
+    if(noSolution && CanFuseLocalReal())
+    {
+        if(ROCFFT_CC_REAL_FUSION && TryBuildCCLocalTree(*cfftPlan, realLength->at(0)))
+            return;
+        if(ROCFFT_TRTRT_REAL_FUSION && TryBuildTRTRTRealTree(cfftPlan, realLength->at(0)))
+            return;
+    }
 
     if(noSolution)
     {
@@ -463,6 +503,11 @@ void RealTransEvenNode::BuildTree_internal(SchemeTreeVec& child_scheme_trees)
 
 void RealTransEvenNode::AssignParams_internal()
 {
+    if(trtrt_real_pipeline)
+    {
+        AssignTRTRTRealParams();
+        return;
+    }
     if(cc_local_pipeline)
     {
         AssignCCLocalParams();

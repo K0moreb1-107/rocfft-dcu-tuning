@@ -1,7 +1,7 @@
 // EXP128: boundary adapters around the unchanged C-point Stockham core.
 #pragma once
 #include "stockham_gen_cc.h"
-#include "stockham_gen_cc_real_common.h"
+#include "real_transform_common.h"
 
 struct StockhamKernelFoldedPackedColumns : StockhamKernelCC
 {
@@ -93,7 +93,7 @@ struct StockhamKernelFoldedPackedColumns : StockhamKernelCC
                     value = Ternary { Expression { Or {
                                           col == 0, col == static_cast<unsigned int>(io.rows) } },
                         Expression { cache[a] }, Expression { value } };
-                Expression folded = CallExpr{"cc_folded_value",
+                Expression folded = CallExpr{"real_folded_value",
                                              {scalar_type},
                                              {value, k, Literal{static_cast<unsigned int>(io.n)}}};
                 return StatementList { Assign { R[reg], folded } };
@@ -117,7 +117,7 @@ struct StockhamKernelFoldedPackedColumns : StockhamKernelCC
             return pass_io(false, lane,
                 [&](Expression a, unsigned int reg)
                 {
-                    return StatementList { StoreGlobal { cc_real_pointer(buf),
+                    return StatementList { StoreGlobal { real_pointer(buf),
                         2 * a * static_cast<unsigned int>(io.rows) + component, R[reg].x() } };
                 });
         };
@@ -171,8 +171,8 @@ struct StockhamKernelLocalPostColumns : StockhamKernelCC
             [&](Expression a, unsigned int reg)
             {
                 Expression p = a * static_cast<unsigned int>(2 * io.rows) + col;
-                Expression packed = ComplexLiteral { LoadGlobal { cc_real_pointer(buf), p },
-                    LoadGlobal { cc_real_pointer(buf), p + static_cast<unsigned int>(io.rows) } };
+                Expression packed = ComplexLiteral { LoadGlobal { real_pointer(buf), p },
+                    LoadGlobal { real_pointer(buf), p + static_cast<unsigned int>(io.rows) } };
                 StatementList load { Assign { R[reg], packed } };
                 return StatementList { If { col < static_cast<unsigned int>(io.rows), load } };
             });
@@ -238,11 +238,11 @@ struct StockhamKernelLocalPostColumns : StockhamKernelCC
                 active += If { j == 0, { StoreGlobal { buf, b, p } } };
                 if (length % 2 == 0)
                     active += ElseIf { j == length / 2,
-                        { Assign { own, CallExpr { "cc_conjugate", { p } } },
+                        { Assign { own, CallExpr { "real_conjugate", { p } } },
                             StoreGlobal {
                                 buf, j * static_cast<unsigned int>(io.rows) + b, own } } };
                 active += Else {
-                    { Call { "cc_post_pair", { scalar_type }, { p, q, phases[j], own, other } },
+                    { Call { "real_post_pair", { scalar_type }, { p, q, phases[j], own, other } },
                         StoreGlobal { buf, j * static_cast<unsigned int>(io.rows) + b, own },
                         StoreGlobal { buf, peer * static_cast<unsigned int>(io.rows) + b, other } }
                 };

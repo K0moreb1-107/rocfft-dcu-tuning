@@ -1,0 +1,102 @@
+[
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/CMakeLists.txt",
+    "change": "modify",
+    "sha256": "8d0d30c3a92c13ce0452e7696c9e3fc8d7184af0a4ce873869437528115f3b69"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/assignment_policy.cpp",
+    "change": "modify",
+    "sha256": "216a085b81ffe1c31f526c5a93c0ebbc12f2350bc2aeb2fedf60947f6152740d"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/generator.h",
+    "change": "modify",
+    "sha256": "7b4d33c47a88253bec266330ef98e83ac07fbbd95f8cb047443f7bfde123678c"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/real_transform_common.h",
+    "change": "add",
+    "sha256": "73c27c5dacac7def4ee4db88da46fb5ac3d546d041fdd6076ed4ca65e888c476"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/real_transform_transpose.h",
+    "change": "add",
+    "sha256": "bd3ad89baf029f4de5c02219d7a3939e4d1183c2df5a976ee37ba2055d8481fc"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/stockham_gen_cc_real_columns.h",
+    "change": "modify",
+    "sha256": "46625252402f320702471a44d10eaac04d62559d1c3c14de54b138c53c1ba89c"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/stockham_gen_cc_real_common.h",
+    "change": "delete",
+    "sha256": null
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/stockham_gen_cc_real_rows.h",
+    "change": "modify",
+    "sha256": "7490dc189b2e1ed8da4ee63ef3b96628b2f1bc08a5092adaa188eb89046cfd36"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/stockham_gen_trtrt_real.h",
+    "change": "add",
+    "sha256": "d758b7df5f3a59a46726d325c7c69b23f33349dc5a9f8b0c670e62c9561cf22c"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/fuse_shim.cpp",
+    "change": "modify",
+    "sha256": "1a2a1ef101f3091aed357c5c619bc6ff3adfc65f591a942b26db7148e1e71c23"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/include/real_block_io.h",
+    "change": "modify",
+    "sha256": "50406cadf4d2628861a11d490a594f9756fe56319458cda672070b12a6df0b6b"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/include/rtc_transpose_gen.h",
+    "change": "modify",
+    "sha256": "5d2e01f2efb40e3818bfe38af88dc0504f0c52822174214a72800b5de83b0be4"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/include/tree_node.h",
+    "change": "modify",
+    "sha256": "e4e7116e4325d76bb8e60284ad781a00e2b3beac065bfe116e3c05288828754c"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/include/tree_node_real.h",
+    "change": "modify",
+    "sha256": "bb52f23df7c0387e6471378afc57e184f66346db1f12df7b941e6ab7839d9d32"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/rtc_stockham_gen.cpp",
+    "change": "modify",
+    "sha256": "5cc2d62f03bb38da3d2295f5385cf1d1a21ecbaa69ca3c6a131854e489d3a8fb"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/rtc_stockham_kernel.cpp",
+    "change": "modify",
+    "sha256": "5ff82eeab454c281e702d6dfd0cfc70372e9bcf8147c824538ad5140ef13ee64"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/rtc_transpose_gen.cpp",
+    "change": "modify",
+    "sha256": "a06c805e7d17b54bf15ae39bf57469a4ef1e852e22a60008bde24caa1eafc9bc"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/rtc_transpose_kernel.cpp",
+    "change": "modify",
+    "sha256": "ce09e329e6af92a4ff99124a5d4b4b31c33bbed65f12d565d947677291a0d004"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/tree_node.cpp",
+    "change": "modify",
+    "sha256": "3d835d62b86af1c3aa49e6f5ff53723e0747b37569ca070b9d2282750f1b75c1"
+  },
+  {
+    "path": "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/tree_node_real.cpp",
+    "change": "modify",
+    "sha256": "ac7c86e6dd191d1215e953f0c8522bdbf92f98231e5dd8ef1a2864f60e283925"
+  }
+]
