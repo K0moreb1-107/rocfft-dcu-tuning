@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-11-03T09:31:56.087449+00:00",
+  "experiment": "EXP-133",
+  "branch": "exp-133-trtrt-real-fusion",
+  "start_checkpoint_commit": "04719c7a174579d1b6d3e0f541d529a204c175bc",
+  "parent_saved_source_commit": "08c8144f006447dc9776752c78a0fd4425f2bd32",
+  "base_choice": "Explicit user approval to inherit EXP132 instead of starting from stable main",
+  "goal": "Compact TRTRT real pre/post fusion with unchanged native complex decomposition",
+  "state": "implementation design in progress; production implementation not started",
+  "scope": {
+    "dimension": 1,
+    "precision": "double",
+    "batch": 1,
+    "placement": "out-of-place",
+    "real_N_min": 65536,
+    "real_N_max": 16777216,
+    "directions": [
+      "z2d",
+      "d2z"
+    ],
+    "layout": "contiguous, zero user offsets",
+    "architecture": "gfx936",
+    "plan": "actual default TRTRT, retain native TR/RT and first-stage recursion"
+  },
+  "method": "N=2LR, compact endpoint carrier and local real pairing in the middle transpose",
+  "primary_control": "same EXP132 complex decomposition with TRTRT real fusion disabled",
+  "stable_promotion": false,
+  "source_or_worktree_freeze": false,
+  "inherited_validation": {
+    "job": 1019356,
+    "scope": "EXP132 only, not validation of new TRTRT fusion"
+  },
+  "new_device_jobs": []
+}
