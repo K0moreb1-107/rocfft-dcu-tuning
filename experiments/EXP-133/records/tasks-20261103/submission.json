@@ -40,7 +40,7 @@
       "actual fused dispatch",
       "same native complex geometry and tuning versus EXP132"
     ],
-    "device_result": "not inspected after submission"
+    "device_result": "PASS: 53 numerical/path cases, including 50 compact TRTRT fused combinations with unchanged native geometry/tuning"
   },
   "performance": {
     "N_count": 25,
@@ -52,7 +52,7 @@
     "formal_samples": 3000,
     "statistic": "median",
     "protocol": "FFT-event-cufft261012-single-v3",
-    "result": "not inspected after submission"
+    "result": "PASS data audit: 100 processes, 3000 samples; performance regressions retained"
   },
   "host_evidence": {
     "generated_and_offline_compiled_kernels": 144,
@@ -60,5 +60,6 @@
     "small_full_DFT_comparisons": 108,
     "validation_script_tests": 11
   },
-  "submission_policy": "Stop after this receipt; user will request result checks. No timer, stable promotion or push."
+  "submission_policy": "Stop after this receipt; user will request result checks. No timer, stable promotion or push.",
+  "result_review": "experiments/EXP-133/records/results-1027963/result-review.json"
 }

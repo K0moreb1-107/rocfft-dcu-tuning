@@ -1,0 +1,45 @@
+{
+  "complete": true,
+  "reviewed_utc": "2026-11-03T18:28:29.284836+00:00",
+  "scheduler_snapshot": {
+    "1027884": {
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:05:56",
+      "node": "a01r3n12"
+    },
+    "1027958": {
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:06:26",
+      "node": "a01r4n08"
+    },
+    "1027963": {
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:05:01",
+      "node": "a01r4n08"
+    }
+  },
+  "validation_cases": 53,
+  "fused_cases": 50,
+  "formal_samples": 3000,
+  "processes": 100,
+  "native_geometry_and_tuning_unchanged": true,
+  "median_speedup_z2d": 1.0572792277891097,
+  "median_speedup_d2z": 1.0858085894805978,
+  "median_regressions": 7,
+  "minimum_speedup": {
+    "N": 135252,
+    "func": "d2z",
+    "speedup": 0.8620071636730127,
+    "drift_flag": true
+  },
+  "clear_faster": 20,
+  "unclear": 30,
+  "analysis": "experiments/EXP-133/records/results-1027963/审计与分析.json",
+  "html": "experiments/EXP-133/records/results-1027963/交互性能报告.html",
+  "html_sha256": "57bea50cfc784ea8bb8c8816683e5b94e7d2fd2e7dcdc0d2e70021c80de536e8",
+  "browser_visual_qa": "blocked by file protocol policy; no workaround attempted",
+  "decision": "Complete ordinary numerical/path validation and performance analysis. Retain regressions. Do not promote stable or auto-optimize. End automation after local deliverables are ready."
+}
