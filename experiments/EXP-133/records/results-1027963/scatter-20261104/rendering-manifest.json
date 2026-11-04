@@ -1,0 +1,110 @@
+{
+  "complete": true,
+  "measurement_job": "1027963",
+  "source_report": "/public/home/zhangkewei/zr/experiments/EXP-133/records/results-1027963/审计与分析.json",
+  "source_report_sha256": "d713444691b229000e10013d46a44c2d1a6bab32f3c4fc93887e5bdc42cac500",
+  "previous_version": "EXP132",
+  "candidate_version": "EXP133",
+  "previous_library_sha256": "74f988849848568abf2f335d1e48217e1e7371edb037b9f01d30fa9ff23de8d2",
+  "candidate_library_sha256": "f9873ad7b0299cfe4df28f01ecbb56dd64329ca26de4e55e0847345741826723",
+  "style_reference": "EXP131 CC/radix Chinese compact scatter",
+  "source_points": 3000,
+  "displayed_points": 2998,
+  "statistically_removed_samples": 0,
+  "x_scale": "log2 N, ticks show original integer N",
+  "figure_inches": [
+    13.2,
+    6.2
+  ],
+  "raw_point_area_pt2": 8,
+  "raw_point_alpha": 0.45,
+  "median_marker": "diamond",
+  "median_time_ratio": true,
+  "difference_status": "unchanged EXP133 audited status",
+  "outputs": [
+    {
+      "direction": "z2d",
+      "sizes": 25,
+      "raw_samples": 1500,
+      "shown": 1499,
+      "hidden_below_0p5": 1,
+      "median_points": 50,
+      "y_range": [
+        0.5,
+        1.4
+      ],
+      "files": [
+        "EXP133-TRTRT-fusion-z2d.png",
+        "EXP133-TRTRT-fusion-z2d.svg",
+        "EXP133-TRTRT-fusion-z2d.pdf"
+      ]
+    },
+    {
+      "direction": "d2z",
+      "sizes": 25,
+      "raw_samples": 1500,
+      "shown": 1499,
+      "hidden_below_0p5": 1,
+      "median_points": 50,
+      "y_range": [
+        0.5,
+        1.4
+      ],
+      "files": [
+        "EXP133-TRTRT-fusion-d2z.png",
+        "EXP133-TRTRT-fusion-d2z.svg",
+        "EXP133-TRTRT-fusion-d2z.pdf"
+      ]
+    }
+  ],
+  "files": {
+    "EXP133-TRTRT-fusion-z2d.png": {
+      "bytes": 141456,
+      "sha256": "aa861497ede9b2152890050ee87afb50dc6ea7bff5159157de9efd1112d8d8b9"
+    },
+    "EXP133-TRTRT-fusion-z2d.svg": {
+      "bytes": 392747,
+      "sha256": "9cf50aff7ff901f7e7155a73e9dce7f717fe720f9ec954c2986fe3ca8b9f8ad2"
+    },
+    "EXP133-TRTRT-fusion-z2d.pdf": {
+      "bytes": 24727,
+      "sha256": "d13f17584effe89bdfc57a2634c49043cfcb72b0b9be55bbb631920d80239b81"
+    },
+    "EXP133-TRTRT-fusion-d2z.png": {
+      "bytes": 145426,
+      "sha256": "4ce862be88b5a216b43eeec4a2c3be9ef81de8c52a1e0ee2741f3df36fb2d03e"
+    },
+    "EXP133-TRTRT-fusion-d2z.svg": {
+      "bytes": 392712,
+      "sha256": "4fb6228284cf91065372a17fa0d573bbbd07de4dff346d2125ab7ee357bae6ad"
+    },
+    "EXP133-TRTRT-fusion-d2z.pdf": {
+      "bytes": 25015,
+      "sha256": "5bb35a24a560fbb5d60d60f4e3d892f7f8831d3587010cf2adae86d12f9e66cf"
+    },
+    "raw-samples.csv": {
+      "bytes": 304093,
+      "sha256": "2433754e1c5bcee068233cb8a23752f074781c1e2f8543c1f83b3cebf4908947"
+    },
+    "medians.csv": {
+      "bytes": 19942,
+      "sha256": "5a032bba9db3f5987d26396c26835b39033243c741ed299e97ac0d8b6d1088fa"
+    },
+    "raw-verification.json": {
+      "bytes": 41667,
+      "sha256": "e5bf6d08376c0563b2d6d93ece21090c41143d4d8c197f741be3602a6cb2f6f0"
+    },
+    "README.md": {
+      "bytes": 1596,
+      "sha256": "fa811d1f551badfc389130a47b0d0b09e17e318fd19398c42927b3c85d3fa65e"
+    },
+    "source-audit.json": {
+      "bytes": 275857,
+      "sha256": "d713444691b229000e10013d46a44c2d1a6bab32f3c4fc93887e5bdc42cac500"
+    },
+    "plot_trtrt_fusion.py": {
+      "bytes": 14846,
+      "sha256": "27b2727f21970d85237bbaa28cd33b0a7b38ae958b2ff803ea7f58652f95a4bd"
+    }
+  }
+}
