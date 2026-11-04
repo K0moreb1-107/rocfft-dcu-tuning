@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-04",
+  "user_answer": "新增 100 个，总共 125 个，全部重测",
+  "previous_version": "EXP132",
+  "candidate_version": "EXP133",
+  "N_count": 125,
+  "new_N_count": 100,
+  "directions": [
+    "z2d",
+    "d2z"
+  ],
+  "versions": 2,
+  "warmups": 10,
+  "samples_per_process": 30,
+  "processes": 500,
+  "formal_samples": 15000,
+  "plot_style": "沿用前图：中文、logN横轴原N刻度、两色全部样本、中位数突出且不连线，暂不显示0.5x以下点。"
+}
