@@ -40,6 +40,8 @@ RTCKernel::RTCGenerator RTCKernelTranspose::generate_from_node(const LeafNode&  
 
     unsigned int tileX = node.precision == rocfft_precision_single ? 64 : 32;
     unsigned int tileY = node.precision == rocfft_precision_single ? 16 : 32;
+    if(node.real_io.role == RealBlockRole::TransposeMiddle)
+        tileY = 8;
 
     // grid Y counts rows on dims Y+Z, sliced into tiles of tileX.
     // grid Z counts any dims beyond Y+Z, plus batch

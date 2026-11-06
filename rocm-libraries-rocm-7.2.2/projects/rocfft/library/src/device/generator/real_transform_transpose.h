@@ -42,8 +42,12 @@ inline Function real_transform_transpose(const std::string& name, const Transpos
     f.body += CallbackStoreDeclaration{"scalar_type", "cbtype"};
     f.body += Declaration{bx, Literal{"blockIdx.x"} % grid_x};
     f.body += Declaration{by, Literal{"blockIdx.x"} / grid_x};
-    f.body += Declaration{x, bx * specs.tileX + tx};
-    f.body += Declaration{y, by * specs.tileX + ty};
+    Variable i{"tr_i", "unsigned int"};
+    Expression tile_row = ty + i * specs.tileY;
+    For read_loop{i, 0, i < specs.tileX / specs.tileY, 1};
+    read_loop.pragma_unroll = true;
+    read_loop.body += Declaration{x, bx * specs.tileX + tx};
+    read_loop.body += Declaration{y, by * specs.tileX + tile_row};
 
     auto phase = [&](const Variable& value, Expression index) -> StatementList {
         return {Call{inverse ? "TWIDDLE_STEP_MUL_INV" : "TWIDDLE_STEP_MUL_FWD",
@@ -128,8 +132,8 @@ inline Function real_transform_transpose(const std::string& name, const Transpos
         else
             nonzero += pair;
         read += Else{nonzero};
-        read += Assign{first.at(ty, tx), own};
-        read += If{pair_owner(x, y), {Assign{second.at(ty, tx), peer}}};
+        read += Assign{first.at(tile_row, tx), own};
+        read += If{pair_owner(x, y), {Assign{second.at(tile_row, tx), peer}}};
     }
     else
     {
@@ -149,7 +153,7 @@ inline Function real_transform_transpose(const std::string& name, const Transpos
         }
         else
             normal += Assign{p, LoadGlobal{in, x * is0 + y * is1}};
-        normal += Assign{first.at(ty, tx), p};
+        normal += Assign{first.at(tile_row, tx), p};
         read += If{ordinary(x, y), normal};
 
         if(input && inverse)
@@ -187,16 +191,19 @@ inline Function real_transform_transpose(const std::string& name, const Transpos
         }
     }
 
-    f.body += If{And{x < width, y < height}, read};
+    read_loop.body += If{And{x < width, y < height}, read};
+    f.body += read_loop;
     f.body += SyncThreads{};
-    f.body += Declaration{ox, bx * specs.tileX + ty};
-    f.body += Declaration{oy, by * specs.tileX + tx};
-    StatementList write{Declaration{own, first.at(tx, ty)}};
+    For write_loop{i, 0, i < specs.tileX / specs.tileY, 1};
+    write_loop.pragma_unroll = true;
+    write_loop.body += Declaration{ox, bx * specs.tileX + tile_row};
+    write_loop.body += Declaration{oy, by * specs.tileX + tx};
+    StatementList write{Declaration{own, first.at(tx, tile_row)}};
     if(middle)
     {
         write += StoreGlobal{out, ox * os0 + oy * os1, own};
         write += If{pair_owner(ox, oy),
-                     {Declaration{peer, second.at(tx, ty)},
+                     {Declaration{peer, second.at(tx, tile_row)},
                       StoreGlobal{out,
                                   inverse ? Expression{ox * os0 + (r - oy) * os1}
                                           : Expression{(l - ox) * os0 + oy * os1},
@@ -217,6 +224,7 @@ inline Function real_transform_transpose(const std::string& name, const Transpos
         write += StoreGlobal{out, Ternary{k <= n / 2, k, n - k},
                              CallExpr{"real_folded_value", {own, k, Literal{n}}}};
     }
-    f.body += If{And{And{ox < width, oy < height}, ordinary(ox, oy)}, write};
+    write_loop.body += If{And{And{ox < width, oy < height}, ordinary(ox, oy)}, write};
+    f.body += write_loop;
     return f;
 }
