@@ -1,0 +1,21 @@
+{
+  "experiment": "EXP-134",
+  "branch": "exp-134-trtrt-io-phase",
+  "start_commit": "c4f78b24eaf8b13dbbc413e018e8b9efc438780e",
+  "authorization": "用户明确批准基于当前 EXP133 继续，三项分别提交。",
+  "reference_build_source": "32259fdd684a66fb570e7a6826ed214f3e02a98f",
+  "reference_validation_job": 1031609,
+  "reference_performance_job": 1031614,
+  "scope": [
+    "中间转置 32x32 数据块、32x8 线程块",
+    "仅已有 LDS 路径协作访问首尾边界",
+    "配对大旋转因子通过短表复用"
+  ],
+  "unchanged": [
+    "FFT 分解",
+    "radix 顺序",
+    "TPT",
+    "直接寄存器边界路径"
+  ],
+  "validation": "待构建和 GPU 数值、路径验证；性能收益待测，未晋升稳定版。"
+}
