@@ -34,21 +34,51 @@ struct StockhamKernelTRTRTReal : StockhamKernelRR
         return StockhamKernelRR::set_direct_to_from_registers();
     }
 
-    StatementList input_value(Expression j, const Variable& target, unsigned int reg) const
+    StatementList input_value(Expression j, Expression row,
+                              const Variable& target, unsigned int reg) const
     {
         const unsigned int n = real_io.n, r = real_io.rows;
         if(direction == -1)
         {
-            Expression index = 2 * r * j + transform;
+            Expression index = 2 * r * j + row;
             return {Assign{target,
                            ComplexLiteral{LoadGlobal{real_pointer(buf), index},
                                           LoadGlobal{real_pointer(buf), index + r}}}};
         }
         Variable k{"trtrt_k_" + std::to_string(reg), "const size_t"},
             value{"trtrt_value_" + std::to_string(reg), "scalar_type"};
-        return {Declaration{k, 2 * r * j + transform},
+        return {Declaration{k, 2 * r * j + row},
                 Declaration{value, LoadGlobal{buf, Ternary{k <= n / 2, k, n - k}}},
                 Assign{target, CallExpr{"real_folded_value", {value, k, Literal{n}}}}};
+    }
+
+    // Consecutive lanes move consecutive transforms; the FFT keeps its row-major LDS map.
+    StatementList cooperative_io(bool input) const
+    {
+        const unsigned int count = input ? real_io.rows : real_io.columns;
+        const bool endpoint = input ? direction == 1 : direction == -1;
+        StatementList s;
+        for(unsigned int i = 0; i * workgroup_size < length * transforms_per_block; ++i)
+        {
+            const auto suffix = "_" + std::to_string(i);
+            Variable slot{"trtrt_slot" + suffix, "const unsigned int"},
+                row{"trtrt_row" + suffix, "const size_t"},
+                j{"trtrt_j" + suffix, "const unsigned int"};
+            Expression task = thread_id + i * workgroup_size;
+            StatementList item{Declaration{slot, task % transforms_per_block},
+                               Declaration{j, task / transforms_per_block},
+                               Declaration{row, block_id * transforms_per_block + slot}};
+            Variable value = lds_complex[slot * stride_lds + j];
+            Expression active = row < count;
+            if(endpoint)
+                active = And{active, row != 0};
+            if((i + 1) * workgroup_size > length * transforms_per_block)
+                active = And{active, j < length};
+            item += If{active, input ? input_value(j, row, value, i)
+                                     : output_value(j, row, value, i)};
+            s += item;
+        }
+        return s;
     }
 
     template <typename Emit>
@@ -87,11 +117,14 @@ struct StockhamKernelTRTRTReal : StockhamKernelRR
         StatementList s{Assign{thread, thread_id % threads_per_transform}};
         auto load = [&](Expression j, unsigned int reg) {
             Variable target = registers ? R[reg] : lds_complex[offset_lds + j];
-            return input_value(j, target, reg);
+            return input_value(j, transform, target, reg);
         };
         if(direction == -1)
         {
-            s += If{inbound, pass_io(true, thread, load)};
+            if(registers)
+                s += If{inbound, pass_io(true, thread, load)};
+            else
+                s += cooperative_io(true);
             return s;
         }
 
@@ -124,25 +157,27 @@ struct StockhamKernelTRTRTReal : StockhamKernelRR
             rows += If{transform == 0, endpoint};
             rows += Else{pass_io(true, thread, load)};
         }
+        if(registers)
+            s += If{inbound, rows};
         else
-            rows += If{transform != 0, pass_io(true, thread, load)};
-        s += If{inbound, rows};
+            s += cooperative_io(true);
         if(registers)
             s += If{block_id == 0, sync_threads()};
         return s;
     }
 
-    StatementList output_value(Expression j, const Variable& value, unsigned int reg) const
+    StatementList output_value(Expression j, Expression row,
+                               const Variable& value, unsigned int reg) const
     {
         const unsigned int n = real_io.n, l = real_io.columns;
         if(direction == 1)
         {
-            Expression index = 2 * l * j + transform;
+            Expression index = 2 * l * j + row;
             return {StoreGlobal{real_pointer(buf), index, value.x()},
                     StoreGlobal{real_pointer(buf), index + l, value.y()}};
         }
         Variable k{"trtrt_k_" + std::to_string(reg), "const size_t"};
-        return {Declaration{k, 2 * l * j + transform},
+        return {Declaration{k, 2 * l * j + row},
                 StoreGlobal{buf,
                             Ternary{k <= n / 2, k, n - k},
                             CallExpr{"real_folded_value", {value, k, Literal{n}}}}};
@@ -177,10 +212,10 @@ struct StockhamKernelTRTRTReal : StockhamKernelRR
 
         Expression lane = thread_id % threads_per_transform;
         auto ordinary = pass_io(false, lane, [&](Expression j, unsigned int reg) {
-            return output_value(j, registers ? R[reg] : lds_complex[offset_lds + j], reg);
+            return output_value(j, transform, registers ? R[reg] : lds_complex[offset_lds + j], reg);
         });
         if(direction == 1)
-            return {If{inbound, ordinary}};
+            return registers ? StatementList{If{inbound, ordinary}} : cooperative_io(false);
 
         StatementList s;
         if(factors.size() == 1)
@@ -208,7 +243,10 @@ struct StockhamKernelTRTRTReal : StockhamKernelRR
         auto endpoint = forward_pair(j, [&](Expression k) -> Expression { return lds_complex[k]; });
         s += If{block_id == 0,
                 {For{j, thread_id, j <= length / 2, workgroup_size, endpoint}}};
-        s += If{And{inbound, transform != 0}, ordinary};
+        if(registers)
+            s += If{And{inbound, transform != 0}, ordinary};
+        else
+            s += cooperative_io(false);
         return s;
     }
 };
