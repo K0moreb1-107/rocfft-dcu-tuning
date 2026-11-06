@@ -396,6 +396,8 @@ public:
     RealBlockIO      real_io;
     void*            local_real_twiddles = nullptr;
     size_t           local_real_twiddles_size = 0;
+    void*            trtrt_pair_twiddles = nullptr;
+    size_t           trtrt_pair_twiddles_size = 0;
     void*            cc_boundary_twiddles = nullptr;
     size_t           cc_boundary_twiddles_size = 0;
     void*            twiddles_large      = nullptr;

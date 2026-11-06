@@ -1,0 +1,12 @@
+{
+  "stage": "stage3",
+  "parent": "55b929204cfae32117e62461596304b38cd2701f",
+  "files": [
+    "device/generator/real_transform_transpose.h",
+    "rtc_transpose_kernel.cpp",
+    "device/generator/real_transform_common.h",
+    "tree_node.cpp",
+    "include/tree_node.h"
+  ],
+  "status": "实现完成，GPU 验证待执行"
+}

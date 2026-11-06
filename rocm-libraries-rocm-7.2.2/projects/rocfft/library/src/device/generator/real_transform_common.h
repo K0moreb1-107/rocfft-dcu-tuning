@@ -161,7 +161,7 @@ template <typename T> __device__ __forceinline__ T real_inverse_middle(T p)
 
 inline std::string real_transpose_name(const RealBlockIO& io, int direction)
 {
-    return "_trtrt_real_v3_role" + std::to_string(static_cast<int>(io.role))
+    return "_trtrt_real_v4_role" + std::to_string(static_cast<int>(io.role))
            + (direction == -1 ? "_fwd" : "_back")
            + "_N" + std::to_string(io.n) + "_L" + std::to_string(io.columns)
            + "_R" + std::to_string(io.rows);

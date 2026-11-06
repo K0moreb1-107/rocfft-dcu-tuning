@@ -150,6 +150,8 @@ RTCKernelArgs RTCKernelTranspose::get_launch_args(DeviceCallIn& data)
         kargs.append_size_t(data.node->inStride[1]);
         kargs.append_size_t(data.node->outStride[0]);
         kargs.append_size_t(data.node->outStride[1]);
+        if(data.node->real_io.role == RealBlockRole::TransposeMiddle)
+            kargs.append_ptr(data.node->trtrt_pair_twiddles);
         kargs.append_ptr(data.callbacks.load_cb_fn);
         kargs.append_ptr(data.callbacks.load_cb_data);
         kargs.append_unsigned_int(data.callbacks.load_cb_lds_bytes);
