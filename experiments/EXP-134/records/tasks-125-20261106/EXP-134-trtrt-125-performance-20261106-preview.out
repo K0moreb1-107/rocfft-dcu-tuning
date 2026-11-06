@@ -1,0 +1,1109 @@
+{
+  "task": "measure",
+  "paths": {
+    "run": "/public/home/zhangkewei/zr/experiments/EXP-134/runs/EXP-134-trtrt-125-performance-20261106",
+    "logs": "/public/home/zhangkewei/zr/experiments/EXP-134/runs/EXP-134-trtrt-125-performance-20261106/logs",
+    "build": "/public/home/zhangkewei/zr/experiments/EXP-134/artifacts/build/measurement/EXP-134-trtrt-125-performance-20261106",
+    "install": "/public/home/zhangkewei/zr/experiments/EXP-134/artifacts/install/EXP-134-trtrt-125-performance-20261106",
+    "cache": "/public/home/zhangkewei/zr/experiments/EXP-134/artifacts/cache/EXP-134-trtrt-125-performance-20261106"
+  },
+  "resolved_preregistration": {
+    "schema_version": 1,
+    "policy": "FFT-event-cufft261012-single-v3",
+    "experiment": "EXP-134",
+    "run_id": "EXP-134-trtrt-125-performance-20261106",
+    "gpu_arch": "gfx936",
+    "resources": {
+      "partition": "hx1hdnormal01",
+      "cpus": 8,
+      "time_limit": "03:00:00",
+      "node_exclusive": true,
+      "exclude": "a01r4n05"
+    },
+    "event_iterations": 30,
+    "timing_warmups": 10,
+    "timing_source_sha256": "b28fe276cf55c917c621820da9d0686289936434edbbb8bb25c40f89d28af771",
+    "timing_support_sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6",
+    "cases": [
+      {
+        "N": 65610,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 65610,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 65824,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 65824,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 67914,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 67914,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 69972,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 69972,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 71500,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 71500,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 78336,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 78336,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 78732,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 78732,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 79200,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 79200,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 85536,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 85536,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 87360,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 87360,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 91854,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 91854,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 93636,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 93636,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 95370,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 95370,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 96040,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 96040,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 101640,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 101640,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 109850,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 109850,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 115192,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 115192,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 118272,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 118272,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 121000,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 121000,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 121380,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 121380,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 133280,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 133280,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 135252,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 135252,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 140250,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 140250,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 145002,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 145002,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 147420,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 147420,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 161280,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 161280,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 161568,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 161568,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 161700,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 161700,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 176256,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 176256,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 176904,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 176904,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 191250,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 191250,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 194922,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 194922,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 214326,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 214326,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 215424,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 215424,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 216750,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 216750,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 224910,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 224910,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 240570,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 240570,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 244800,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 244800,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 246840,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 246840,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 259896,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 259896,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 269280,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 269280,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 270336,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 270336,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 283920,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 283920,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 294912,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 294912,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 297432,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 297432,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 319488,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 319488,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 326700,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 326700,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 327184,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 327184,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 343332,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 343332,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 376992,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 376992,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 391680,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 391680,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 400554,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 400554,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 406250,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 406250,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 431970,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 431970,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 440640,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 440640,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 459270,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 459270,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 477360,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 477360,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 489600,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 489600,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 500094,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 500094,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 517140,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 517140,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 567000,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 567000,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 575960,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 575960,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 584766,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 584766,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 589560,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 589560,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 660960,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 660960,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 663552,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 663552,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 676260,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 676260,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 702270,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 702270,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 745472,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 745472,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 841500,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 841500,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 858330,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 858330,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 873600,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 873600,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 908820,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 908820,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 962948,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 962948,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1040400,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1040400,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1109262,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1109262,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1149984,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1149984,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1170450,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1170450,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1188946,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1188946,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1193400,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1193400,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1392640,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1392640,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1405118,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1405118,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1445850,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1445850,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1514700,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1514700,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1572864,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1572864,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1660594,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1660594,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1670420,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1670420,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1835008,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1835008,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1837462,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1837462,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1942148,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1942148,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 1995840,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 1995840,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 2129920,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 2129920,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 2171546,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 2171546,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 2377892,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 2377892,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 2539732,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 2539732,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 2628288,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 2628288,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 2839714,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 2839714,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 3211264,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 3211264,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 3460600,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 3460600,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 3566838,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 3566838,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 3670016,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 3670016,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 4194304,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 4194304,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 4343092,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 4343092,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 4554550,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 4554550,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 4755784,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 4755784,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 5345344,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 5345344,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 5797836,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 5797836,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 6000000,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 6000000,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 6632550,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 6632550,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 7556976,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 7556976,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 7715736,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 7715736,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 8619000,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 8619000,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 9211644,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 9211644,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 9845550,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 9845550,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 9920232,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 9920232,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 10540530,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 10540530,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 11288816,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 11288816,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 12083500,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 12083500,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 12750000,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 12750000,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 12937320,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 12937320,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 13798400,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 13798400,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 14727440,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 14727440,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 15721600,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 15721600,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 16402500,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 16402500,
+        "func": "d2z_1d"
+      },
+      {
+        "N": 16773120,
+        "func": "z2d_1d"
+      },
+      {
+        "N": 16773120,
+        "func": "d2z_1d"
+      }
+    ],
+    "case_scope": "125 default TRTRT sizes: retain the original 25 and add 100 new sizes; retime both versions and both real directions, preserving native decomposition and tuning.",
+    "arms": {
+      "previous": {
+        "install": "/public/home/zhangkewei/zr/experiments/EXP-133/artifacts/install/EXP-133-trtrt-real-20261103",
+        "source_repo": "/public/home/zhangkewei/zr",
+        "source_commit": "32259fdd684a66fb570e7a6826ed214f3e02a98f",
+        "source_state": "{\"commit\": \"32259fdd684a66fb570e7a6826ed214f3e02a98f\", \"repo\": \"/public/home/zhangkewei/zr\", \"requested_commit\": \"cf3482fa8a44c9e667c20023dd6ad9617b8d5f1c\", \"source\": \"/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft\", \"source_status\": \"not checked by user policy\", \"task_input_sha256\": {\"/public/home/zhangkewei/zr/jobs/workspace_task.slurm\": \"a96f676dc98502aafe3d78f0f4533833d195e6e7aafe0bd797491489d9c2009d\", \"/public/home/zhangkewei/zr/manage.py\": \"e45dea313a931a10575d57684568a5ee0629c95da1272442274674b04457a223\", \"/public/home/zhangkewei/zr/tools/fft_measurement/common.py\": \"9364629fa1672d923f0f542e0f4a3b54d0845b2a4923ab00fc3b4ecd8e2c9978\", \"/public/home/zhangkewei/zr/tools/workspace_manager/__init__.py\": \"2159044b06526336a64fcc63c6f2e2a45336f1915fef1468d2949d7a3e243430\", \"/public/home/zhangkewei/zr/tools/workspace_manager/deferred.py\": \"ed8f26b32f78a49144468eb9f62759f4fe4e18ae8df5ebf0723a41924f8dd19f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/diagnostics.py\": \"dff3fd98e889b5ce426a6b931b3297b902f8019630ee197871fa3b6319bea77a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/manager.py\": \"c16a83799c21bc5008588e072513dad87761bdb767f34734473332ec2fb4bde4\", \"/public/home/zhangkewei/zr/tools/workspace_manager/pending_build_validation.py\": \"116d6ef1fce5ac06490e299dc8391015150ba79ad7c2083445d37012aa296a0a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/revalidate.py\": \"8eb32c869950833637bce01bac1567e041e1df3af9f5a195e4147c5f697508f2\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_cc_diagnostic_runner.py\": \"5d3585c63d5b6e3b240c1f6be473cc80edd21d21f341c38b73395981bdfbb9a3\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_diagnostics.py\": \"dd95d3dcf71e0cc7518d6ccc16068e68af4e946d6ac3c59c4bcb66b330385fed\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_dual_revalidate.py\": \"1c9b60a2bec2ac7b6571a33fc1b0b1969dcb8274ec2a49036bc01a164b89229c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_job_gpu_step.py\": \"db176605f6bfa59f4b2d6bbda8df870ac89c29338ca4b006352b32827b884781\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_manager.py\": \"1686cd8b530bdf6d953d33ec8f0cc4e699483ba4f8d69784346f14d8c7252c1c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_build_validation.py\": \"922169d078998501318319560221c2821dfb8016f0a83e85578838d1b46cb812\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_reference.py\": \"e3eaa683910c69db878755633aeae5670da3c1f6bcd23bf21a87dede83125274\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_reference_only_revalidate.py\": \"32a7c928f95abacd506ba21bca926bb8da83a9076fecf92745e3ea750ddd1359\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_revalidate.py\": \"a70264119ccd7b0c96d8167913954b37175ddce887030f9d092ccb79f6475e77\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_source_identity.py\": \"b2785a1750c03e2fd9ef72797e7de89cd32df5f1f9322696d03e3d0adff1863f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_validation_resume.py\": \"94a5097a6178fc9f50e1910b1f1097658ced1ce0d538fe3c713004ed3e2b1460\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_finish.py\": \"2f16de0901d8f5a132516de07d46d50311b3424e4817d03edd7f2cc92b3c71f0\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_resume.py\": \"764768d342bbd1b342f789e4585273ef69a3df55879652e3cdd32e50c4bcc6f5\"}, \"tracked_state\": \"not checked by user policy\"}",
+        "library_sha256": "f9873ad7b0299cfe4df28f01ecbb56dd64329ca26de4e55e0847345741826723",
+        "build_provenance": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-real-build-20261103/build-provenance.json"
+      },
+      "candidate": {
+        "install": "/public/home/zhangkewei/zr/experiments/EXP-134/artifacts/install/EXP-134-trtrt-io-phase-20261106",
+        "source_repo": "/public/home/zhangkewei/zr",
+        "source_commit": "8a44f6ceee6dc4481e35f75292fc62ecfa79411a",
+        "source_state": "{\"commit\": \"8a44f6ceee6dc4481e35f75292fc62ecfa79411a\", \"repo\": \"/public/home/zhangkewei/zr\", \"requested_commit\": \"bf3e583323d580922e61aec8e3d3826238062586\", \"source\": \"/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft\", \"source_status\": \"not checked by user policy\", \"task_input_sha256\": {\"/public/home/zhangkewei/zr/jobs/workspace_task.slurm\": \"a96f676dc98502aafe3d78f0f4533833d195e6e7aafe0bd797491489d9c2009d\", \"/public/home/zhangkewei/zr/manage.py\": \"e45dea313a931a10575d57684568a5ee0629c95da1272442274674b04457a223\", \"/public/home/zhangkewei/zr/tools/fft_measurement/common.py\": \"9364629fa1672d923f0f542e0f4a3b54d0845b2a4923ab00fc3b4ecd8e2c9978\", \"/public/home/zhangkewei/zr/tools/workspace_manager/__init__.py\": \"2159044b06526336a64fcc63c6f2e2a45336f1915fef1468d2949d7a3e243430\", \"/public/home/zhangkewei/zr/tools/workspace_manager/deferred.py\": \"ed8f26b32f78a49144468eb9f62759f4fe4e18ae8df5ebf0723a41924f8dd19f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/diagnostics.py\": \"dff3fd98e889b5ce426a6b931b3297b902f8019630ee197871fa3b6319bea77a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/manager.py\": \"c16a83799c21bc5008588e072513dad87761bdb767f34734473332ec2fb4bde4\", \"/public/home/zhangkewei/zr/tools/workspace_manager/pending_build_validation.py\": \"116d6ef1fce5ac06490e299dc8391015150ba79ad7c2083445d37012aa296a0a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/revalidate.py\": \"8eb32c869950833637bce01bac1567e041e1df3af9f5a195e4147c5f697508f2\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_cc_diagnostic_runner.py\": \"5d3585c63d5b6e3b240c1f6be473cc80edd21d21f341c38b73395981bdfbb9a3\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_diagnostics.py\": \"dd95d3dcf71e0cc7518d6ccc16068e68af4e946d6ac3c59c4bcb66b330385fed\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_dual_revalidate.py\": \"1c9b60a2bec2ac7b6571a33fc1b0b1969dcb8274ec2a49036bc01a164b89229c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_job_gpu_step.py\": \"db176605f6bfa59f4b2d6bbda8df870ac89c29338ca4b006352b32827b884781\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_manager.py\": \"1686cd8b530bdf6d953d33ec8f0cc4e699483ba4f8d69784346f14d8c7252c1c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_build_validation.py\": \"922169d078998501318319560221c2821dfb8016f0a83e85578838d1b46cb812\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_reference.py\": \"e3eaa683910c69db878755633aeae5670da3c1f6bcd23bf21a87dede83125274\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_reference_only_revalidate.py\": \"32a7c928f95abacd506ba21bca926bb8da83a9076fecf92745e3ea750ddd1359\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_revalidate.py\": \"a70264119ccd7b0c96d8167913954b37175ddce887030f9d092ccb79f6475e77\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_source_identity.py\": \"b2785a1750c03e2fd9ef72797e7de89cd32df5f1f9322696d03e3d0adff1863f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_validation_resume.py\": \"94a5097a6178fc9f50e1910b1f1097658ced1ce0d538fe3c713004ed3e2b1460\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_finish.py\": \"2f16de0901d8f5a132516de07d46d50311b3424e4817d03edd7f2cc92b3c71f0\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_resume.py\": \"764768d342bbd1b342f789e4585273ef69a3df55879652e3cdd32e50c4bcc6f5\"}, \"tracked_state\": \"not checked by user policy\"}",
+        "library_sha256": "5abed2a82d7e1a6f5f12fbd5e2fa9a6a9ad139fb296f55b9d70a3282f0187318",
+        "build_provenance": "/public/home/zhangkewei/zr/experiments/EXP-134/runs/EXP-134-trtrt-io-phase-build-20261106/build-provenance.json"
+      }
+    },
+    "comparison_kind": "TRTRT_io_phase",
+    "arm_labels": {
+      "previous": "EXP133",
+      "candidate": "EXP134"
+    },
+    "acceptance": "After fresh numerical and actual-path validation, retime all 125 sizes and both versions with the unchanged 10/30 protocol. Keep all slow points; median ratios and IQRs only.",
+    "coverage_path": "/public/home/zhangkewei/zr/experiments/EXP-134/records/tasks-125-20261106/performance-scope.json",
+    "coverage_sha256": "88a39b49f1b2c93620969b3192abdf219bbeea205b9b24deb45df00c086099d6",
+    "measurement_conditions": {
+      "precision": "double",
+      "dimensions": 1,
+      "batch": 1,
+      "placement": "out-of-place",
+      "load_path": "default",
+      "input_pattern": "linear_index_real_imaginary_zero",
+      "callbacks": "none",
+      "scale_factor": 1,
+      "reference": "Validated EXP133 versus EXP134 on the same exclusive gfx936.",
+      "geometry": "Default plans. TRTRT factor lengths and original TR/RT fusions retained; report actual-path classification.",
+      "samples": "One process per case/version, 10 warmups and 30 timed events, input restored after external correctness checks."
+    },
+    "source_state_policy": "Record actual starting commit and library identity. Do not freeze or compare source state during build.",
+    "comparison_description": "EXP133 vs EXP134",
+    "a100_reference": {
+      "dataset": "test_fft_261012",
+      "manifest": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/manifest.json",
+      "manifest_sha256": "9ff261260c8b8a3f96baff9746c962e7a10a07bbed3b417e8176a8564d208c5c",
+      "median_table": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/medians.csv",
+      "median_table_sha256": "4153c23ffd6c59328a813360180ea77c3594f62d7489ecc60d193ad117e645b6",
+      "source": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/test_fft/src/fft_test_1d.cu",
+      "source_sha256": "f48f52127a94e682da854cb4036ffbbaf150bd2de18753c3f0c8f426916e6f35",
+      "warmups": 10,
+      "event_iterations": 30,
+      "input_pattern": "linear_index_real_imaginary_zero",
+      "comparison": "cross_device_reference",
+      "source_binary_correspondence_verified": false
+    },
+    "candidate_branch": "exp-134-trtrt-io-phase"
+  },
+  "submission_command": [
+    "sbatch",
+    "--parsable",
+    "--chdir=/public/home/zhangkewei/zr",
+    "--output=/public/home/zhangkewei/zr/experiments/EXP-134/runs/EXP-134-trtrt-125-performance-20261106/logs/slurm_%j.out",
+    "--error=/public/home/zhangkewei/zr/experiments/EXP-134/runs/EXP-134-trtrt-125-performance-20261106/logs/slurm_%j.err",
+    "--cpus-per-task=8",
+    "--partition=hx1hdnormal01",
+    "--time=03:00:00",
+    "--exclusive",
+    "--exclude=a01r4n05",
+    "/public/home/zhangkewei/zr/jobs/workspace_task.slurm",
+    "measure",
+    "/public/home/zhangkewei/zr/experiments/EXP-134/runs/EXP-134-trtrt-125-performance-20261106/submit-manifest.json"
+  ],
+  "processes": 500,
+  "cases": 250,
+  "timing_warmups": 10,
+  "event_iterations": 30,
+  "formal": true,
+  "node_exclusive": true,
+  "notice": "One process per case/version; all event samples retained, median ratios, distribution and order plots."
+}
