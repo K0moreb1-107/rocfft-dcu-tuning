@@ -1,0 +1,595 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-134",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "ed2204a1643a617665a01dc0549de1a80d16f7c3",
+  "starting_experiment_commit": "c4f78b24eaf8b13dbbc413e018e8b9efc438780e",
+  "candidate_branch": "exp-134-trtrt-io-phase",
+  "reference_policy": "Reuse validated EXP133 for comparison.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-134-trtrt-io-phase-20261106",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "bf3e583323d580922e61aec8e3d3826238062586",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-134-trtrt-coverage-validate-20261107",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "00:30:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05"
+  },
+  "acceptance": "Numerical error <1e-9 and actual v4 roles 8/9/10, preserving default geometry and original tuning; two representative cases fail fast, then aggregate remaining errors. No performance job.",
+  "existing_build_validation": {
+    "build_record": "/public/home/zhangkewei/zr/experiments/EXP-134/runs/EXP-134-trtrt-io-phase-build-20261106/build-provenance.json",
+    "evidence_record": "trtrt-real-validation.json",
+    "isolated_helpers": true
+  },
+  "validation": {
+    "profile": "exp134-trtrt-real-numerical-path",
+    "cases": [
+      {
+        "N": 66560,
+        "L": 160,
+        "R": 208,
+        "merge_tr": true,
+        "merge_rt": true,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT1",
+        "first_tpb": 16,
+        "last_tpb": 4,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT1",
+            "first_tpb",
+            "16"
+          ]
+        ],
+        "func": "z2d_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 14198570,
+        "L": 4913,
+        "R": 1445,
+        "merge_tr": false,
+        "merge_rt": false,
+        "recursive_first": true,
+        "structure": "TRTRT-recursive-R1",
+        "first_tpb": null,
+        "last_tpb": 1,
+        "first_chain": [
+          "CC"
+        ],
+        "reasons": [
+          [
+            "recursive",
+            "first_chain_and_outer_RT",
+            "CC/RT=0"
+          ]
+        ],
+        "func": "d2z_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 74880,
+        "L": 195,
+        "R": 192,
+        "merge_tr": true,
+        "merge_rt": true,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT1",
+        "first_tpb": 4,
+        "last_tpb": 8,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT1",
+            "last_tpb",
+            "8"
+          ]
+        ],
+        "func": "z2d_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 74880,
+        "L": 195,
+        "R": 192,
+        "merge_tr": true,
+        "merge_rt": true,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT1",
+        "first_tpb": 4,
+        "last_tpb": 8,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT1",
+            "last_tpb",
+            "8"
+          ]
+        ],
+        "func": "d2z_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 4941258,
+        "L": 7203,
+        "R": 343,
+        "merge_tr": false,
+        "merge_rt": true,
+        "recursive_first": true,
+        "structure": "TRTRT-recursive-R1",
+        "first_tpb": null,
+        "last_tpb": 5,
+        "first_chain": [
+          "TRTRT",
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-recursive-R1",
+            "last_tpb",
+            "5"
+          ]
+        ],
+        "func": "z2d_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 4941258,
+        "L": 7203,
+        "R": 343,
+        "merge_tr": false,
+        "merge_rt": true,
+        "recursive_first": true,
+        "structure": "TRTRT-recursive-R1",
+        "first_tpb": null,
+        "last_tpb": 5,
+        "first_chain": [
+          "TRTRT",
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-recursive-R1",
+            "last_tpb",
+            "5"
+          ]
+        ],
+        "func": "d2z_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 106250,
+        "L": 125,
+        "R": 425,
+        "merge_tr": true,
+        "merge_rt": false,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT0",
+        "first_tpb": 10,
+        "last_tpb": 3,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT0",
+            "first_tpb",
+            "10"
+          ]
+        ],
+        "func": "z2d_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 106250,
+        "L": 125,
+        "R": 425,
+        "merge_tr": true,
+        "merge_rt": false,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT0",
+        "first_tpb": 10,
+        "last_tpb": 3,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT0",
+            "first_tpb",
+            "10"
+          ]
+        ],
+        "func": "d2z_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 81634,
+        "L": 119,
+        "R": 343,
+        "merge_tr": true,
+        "merge_rt": true,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT1",
+        "first_tpb": 15,
+        "last_tpb": 5,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT1",
+            "first_tpb",
+            "15"
+          ]
+        ],
+        "func": "z2d_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 81634,
+        "L": 119,
+        "R": 343,
+        "merge_tr": true,
+        "merge_rt": true,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT1",
+        "first_tpb": 15,
+        "last_tpb": 5,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT1",
+            "first_tpb",
+            "15"
+          ]
+        ],
+        "func": "d2z_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 14198570,
+        "L": 4913,
+        "R": 1445,
+        "merge_tr": false,
+        "merge_rt": false,
+        "recursive_first": true,
+        "structure": "TRTRT-recursive-R1",
+        "first_tpb": null,
+        "last_tpb": 1,
+        "first_chain": [
+          "CC"
+        ],
+        "reasons": [
+          [
+            "recursive",
+            "first_chain_and_outer_RT",
+            "CC/RT=0"
+          ]
+        ],
+        "func": "z2d_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 72576,
+        "L": 192,
+        "R": 189,
+        "merge_tr": true,
+        "merge_rt": false,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT0",
+        "first_tpb": 8,
+        "last_tpb": 3,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT0",
+            "first_tpb",
+            "8"
+          ]
+        ],
+        "func": "z2d_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 72576,
+        "L": 192,
+        "R": 189,
+        "merge_tr": true,
+        "merge_rt": false,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT0",
+        "first_tpb": 8,
+        "last_tpb": 3,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT0",
+            "first_tpb",
+            "8"
+          ]
+        ],
+        "func": "d2z_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 66560,
+        "L": 160,
+        "R": 208,
+        "merge_tr": true,
+        "merge_rt": true,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT1",
+        "first_tpb": 16,
+        "last_tpb": 4,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT1",
+            "first_tpb",
+            "16"
+          ]
+        ],
+        "func": "d2z_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 67228,
+        "L": 98,
+        "R": 343,
+        "merge_tr": true,
+        "merge_rt": true,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT1",
+        "first_tpb": 18,
+        "last_tpb": 5,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT1",
+            "first_tpb",
+            "18"
+          ]
+        ],
+        "func": "z2d_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 67228,
+        "L": 98,
+        "R": 343,
+        "merge_tr": true,
+        "merge_rt": true,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT1",
+        "first_tpb": 18,
+        "last_tpb": 5,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT1",
+            "first_tpb",
+            "18"
+          ]
+        ],
+        "func": "d2z_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 81250,
+        "L": 125,
+        "R": 325,
+        "merge_tr": true,
+        "merge_rt": true,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT1",
+        "first_tpb": 10,
+        "last_tpb": 4,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT1",
+            "first_tpb",
+            "10"
+          ]
+        ],
+        "func": "z2d_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 81250,
+        "L": 125,
+        "R": 325,
+        "merge_tr": true,
+        "merge_rt": true,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT1",
+        "first_tpb": 10,
+        "last_tpb": 4,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT1",
+            "first_tpb",
+            "10"
+          ]
+        ],
+        "func": "d2z_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 67500,
+        "L": 150,
+        "R": 225,
+        "merge_tr": true,
+        "merge_rt": false,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT0",
+        "first_tpb": 12,
+        "last_tpb": 3,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT0",
+            "first_tpb",
+            "12"
+          ]
+        ],
+        "func": "z2d_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 67500,
+        "L": 150,
+        "R": 225,
+        "merge_tr": true,
+        "merge_rt": false,
+        "recursive_first": false,
+        "structure": "TRTRT-TR1-RT0",
+        "first_tpb": 12,
+        "last_tpb": 3,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "TRTRT-TR1-RT0",
+            "first_tpb",
+            "12"
+          ]
+        ],
+        "func": "d2z_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 16777216,
+        "L": 2048,
+        "R": 4096,
+        "merge_tr": false,
+        "merge_rt": false,
+        "recursive_first": false,
+        "structure": "TRTRT-TR0-RT0",
+        "first_tpb": 1,
+        "last_tpb": 1,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "size_limit",
+            "inclusive",
+            "16777216"
+          ]
+        ],
+        "func": "z2d_1d",
+        "mode": "trtrt"
+      },
+      {
+        "N": 16777216,
+        "L": 2048,
+        "R": 4096,
+        "merge_tr": false,
+        "merge_rt": false,
+        "recursive_first": false,
+        "structure": "TRTRT-TR0-RT0",
+        "first_tpb": 1,
+        "last_tpb": 1,
+        "first_chain": [
+          "stockham"
+        ],
+        "reasons": [
+          [
+            "size_limit",
+            "inclusive",
+            "16777216"
+          ]
+        ],
+        "func": "d2z_1d",
+        "mode": "trtrt"
+      }
+    ],
+    "sample_N": [
+      66560,
+      67228,
+      67500,
+      72576,
+      74880,
+      81250,
+      81634,
+      106250,
+      4941258,
+      14198570,
+      16777216
+    ],
+    "regressions": [],
+    "binary": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/measurement/EXP-131-official-full-performance-20261101/fft_test_1d",
+    "binary_sha256": "7cbba89304c6bd256023aca9fcdc370db9fd0d078e69b5b7c018a8389882f202",
+    "identity_binary": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/measurement/EXP-131-official-full-performance-20261101/device_identity",
+    "identity_binary_sha256": "c210e3db10d95706ffd328bdbfbbfc5e74d7beb8dad92716d86df6c6991e9a08",
+    "plan_probe_source": "/public/home/zhangkewei/zr/experiments/EXP-134/scripts/trtrt_plan_probe.cpp",
+    "plan_probe_source_sha256": "e166dfa69c068cefbfe9b6a88f618fc806a903069751d943d16ac0e414a70b47",
+    "reference_build_record": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-real-build-20261103/build-provenance.json",
+    "reference_source_commit": "32259fdd684a66fb570e7a6826ed214f3e02a98f",
+    "reference_library_sha256": "f9873ad7b0299cfe4df28f01ecbb56dd64329ca26de4e55e0847345741826723",
+    "scope": "11 previously untested default TRTRT sizes, both directions. Cover missing block row counts, recursive CC without outer RT and exact inclusive upper limit. Reuse EXP134 build and EXP133 reference.",
+    "dependency_manifest": "/public/home/zhangkewei/zr/experiments/EXP-134/records/tasks-125-20261106/validation-dependencies.json",
+    "dependency_manifest_sha256": "2941d6743e41cd37702c55550310ecbbb8f8eb232d87953eda1042630f5ee3c8",
+    "N_count": 11
+  },
+  "post_build_validation": {
+    "script": "/public/home/zhangkewei/zr/experiments/EXP-134/scripts/validate_trtrt_125.py",
+    "sha256": "177bf1260571c415baf5e4b11bbf23b49fea8c2f172fec9824269858fa283c66",
+    "inputs": [
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-134/scripts/trtrt_plan_probe.cpp",
+        "sha256": "e166dfa69c068cefbfe9b6a88f618fc806a903069751d943d16ac0e414a70b47"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-134/records/tasks-125-20261106/validation-dependencies.json",
+        "sha256": "2941d6743e41cd37702c55550310ecbbb8f8eb232d87953eda1042630f5ee3c8"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-134/records/coverage-supplement-20261107/selected-cases.json",
+        "sha256": "bf61a9dbfb4bbc998f4f515c5a490880634f1e46b8dac7dfc8c91d80c9dde329"
+      }
+    ]
+  }
+}

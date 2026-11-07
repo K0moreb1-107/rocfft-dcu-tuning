@@ -1,0 +1,352 @@
+{
+  "method": "Static classification from actual generated 64KiB pool and current default planner. Geometry/TPB predictions cross-checked on all 250 existing device runs.",
+  "scope": "One-dimensional, double precision, batch 1, out-of-place, contiguous, zero offsets, interleaved half spectrum, default plans, gfx936 wave64/64KiB LDS; no solution override.",
+  "primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17
+  ],
+  "N_min": 65536,
+  "N_max": 16777216,
+  "total_even_smooth_N": 11045,
+  "default_plan_counts": {
+    "CC": 194,
+    "TRTRT": 10851
+  },
+  "target_TRTRT_N": 10851,
+  "gate_eligible_TRTRT_N": 10851,
+  "gate_eligibility": "All modeled direct TRTRT in this scope meet the static gate; not an exhaustive numerical or dispatch test. No workload weights.",
+  "extended_upper_limit": 33554432,
+  "extended_TRTRT_N": 13941,
+  "extended_gate_eligible_TRTRT_N": 10851,
+  "prior_validated_N": 125,
+  "prior_validated_combinations": 250,
+  "validation_job": "1050906",
+  "validation_record": "/public/home/zhangkewei/zr/experiments/EXP-134/runs/EXP-134-trtrt-125-validate-20261106/trtrt-real-validation.json",
+  "validation_evidence_sha256": "83244bcdace99c17ee7ce1f4d3ebbe186a584f73acf71d2ff249b5a5f3e1e5d7",
+  "library_sha256": "5abed2a82d7e1a6f5f12fbd5e2fa9a6a9ad139fb296f55b9d70a3282f0187318",
+  "library_build_commit": "8a44f6ceee6dc4481e35f75292fc62ecfa79411a",
+  "structural_populations": {
+    "False/True/False": 818,
+    "False/True/True": 398,
+    "False/False/True": 429,
+    "False/False/False": 7503,
+    "True/False/True": 13,
+    "True/False/False": 1690
+  },
+  "recursive_chain_populations": {
+    "TRTRT+stockham/outer_RT=1": 11,
+    "CC/outer_RT=1": 2,
+    "TRTRT+stockham/outer_RT=0": 1679,
+    "CC/outer_RT=0": 11
+  },
+  "modeled_feature_count": 53,
+  "already_tested_features": 43,
+  "missing_features": [
+    [
+      "TRTRT-TR1-RT0",
+      "first_tpb",
+      "10"
+    ],
+    [
+      "TRTRT-TR1-RT0",
+      "first_tpb",
+      "12"
+    ],
+    [
+      "TRTRT-TR1-RT0",
+      "first_tpb",
+      "8"
+    ],
+    [
+      "TRTRT-TR1-RT1",
+      "first_tpb",
+      "10"
+    ],
+    [
+      "TRTRT-TR1-RT1",
+      "first_tpb",
+      "15"
+    ],
+    [
+      "TRTRT-TR1-RT1",
+      "first_tpb",
+      "16"
+    ],
+    [
+      "TRTRT-TR1-RT1",
+      "first_tpb",
+      "18"
+    ],
+    [
+      "TRTRT-TR1-RT1",
+      "last_tpb",
+      "8"
+    ],
+    [
+      "TRTRT-recursive-R1",
+      "last_tpb",
+      "5"
+    ],
+    [
+      "recursive",
+      "first_chain_and_outer_RT",
+      "CC/RT=0"
+    ]
+  ],
+  "selected": [
+    {
+      "N": 74880,
+      "L": 195,
+      "R": 192,
+      "merge_tr": true,
+      "merge_rt": true,
+      "recursive_first": false,
+      "structure": "TRTRT-TR1-RT1",
+      "first_tpb": 4,
+      "last_tpb": 8,
+      "first_chain": [
+        "stockham"
+      ],
+      "reasons": [
+        [
+          "TRTRT-TR1-RT1",
+          "last_tpb",
+          "8"
+        ]
+      ]
+    },
+    {
+      "N": 4941258,
+      "L": 7203,
+      "R": 343,
+      "merge_tr": false,
+      "merge_rt": true,
+      "recursive_first": true,
+      "structure": "TRTRT-recursive-R1",
+      "first_tpb": null,
+      "last_tpb": 5,
+      "first_chain": [
+        "TRTRT",
+        "stockham"
+      ],
+      "reasons": [
+        [
+          "TRTRT-recursive-R1",
+          "last_tpb",
+          "5"
+        ]
+      ]
+    },
+    {
+      "N": 106250,
+      "L": 125,
+      "R": 425,
+      "merge_tr": true,
+      "merge_rt": false,
+      "recursive_first": false,
+      "structure": "TRTRT-TR1-RT0",
+      "first_tpb": 10,
+      "last_tpb": 3,
+      "first_chain": [
+        "stockham"
+      ],
+      "reasons": [
+        [
+          "TRTRT-TR1-RT0",
+          "first_tpb",
+          "10"
+        ]
+      ]
+    },
+    {
+      "N": 81634,
+      "L": 119,
+      "R": 343,
+      "merge_tr": true,
+      "merge_rt": true,
+      "recursive_first": false,
+      "structure": "TRTRT-TR1-RT1",
+      "first_tpb": 15,
+      "last_tpb": 5,
+      "first_chain": [
+        "stockham"
+      ],
+      "reasons": [
+        [
+          "TRTRT-TR1-RT1",
+          "first_tpb",
+          "15"
+        ]
+      ]
+    },
+    {
+      "N": 14198570,
+      "L": 4913,
+      "R": 1445,
+      "merge_tr": false,
+      "merge_rt": false,
+      "recursive_first": true,
+      "structure": "TRTRT-recursive-R1",
+      "first_tpb": null,
+      "last_tpb": 1,
+      "first_chain": [
+        "CC"
+      ],
+      "reasons": [
+        [
+          "recursive",
+          "first_chain_and_outer_RT",
+          "CC/RT=0"
+        ]
+      ]
+    },
+    {
+      "N": 72576,
+      "L": 192,
+      "R": 189,
+      "merge_tr": true,
+      "merge_rt": false,
+      "recursive_first": false,
+      "structure": "TRTRT-TR1-RT0",
+      "first_tpb": 8,
+      "last_tpb": 3,
+      "first_chain": [
+        "stockham"
+      ],
+      "reasons": [
+        [
+          "TRTRT-TR1-RT0",
+          "first_tpb",
+          "8"
+        ]
+      ]
+    },
+    {
+      "N": 66560,
+      "L": 160,
+      "R": 208,
+      "merge_tr": true,
+      "merge_rt": true,
+      "recursive_first": false,
+      "structure": "TRTRT-TR1-RT1",
+      "first_tpb": 16,
+      "last_tpb": 4,
+      "first_chain": [
+        "stockham"
+      ],
+      "reasons": [
+        [
+          "TRTRT-TR1-RT1",
+          "first_tpb",
+          "16"
+        ]
+      ]
+    },
+    {
+      "N": 67228,
+      "L": 98,
+      "R": 343,
+      "merge_tr": true,
+      "merge_rt": true,
+      "recursive_first": false,
+      "structure": "TRTRT-TR1-RT1",
+      "first_tpb": 18,
+      "last_tpb": 5,
+      "first_chain": [
+        "stockham"
+      ],
+      "reasons": [
+        [
+          "TRTRT-TR1-RT1",
+          "first_tpb",
+          "18"
+        ]
+      ]
+    },
+    {
+      "N": 81250,
+      "L": 125,
+      "R": 325,
+      "merge_tr": true,
+      "merge_rt": true,
+      "recursive_first": false,
+      "structure": "TRTRT-TR1-RT1",
+      "first_tpb": 10,
+      "last_tpb": 4,
+      "first_chain": [
+        "stockham"
+      ],
+      "reasons": [
+        [
+          "TRTRT-TR1-RT1",
+          "first_tpb",
+          "10"
+        ]
+      ]
+    },
+    {
+      "N": 67500,
+      "L": 150,
+      "R": 225,
+      "merge_tr": true,
+      "merge_rt": false,
+      "recursive_first": false,
+      "structure": "TRTRT-TR1-RT0",
+      "first_tpb": 12,
+      "last_tpb": 3,
+      "first_chain": [
+        "stockham"
+      ],
+      "reasons": [
+        [
+          "TRTRT-TR1-RT0",
+          "first_tpb",
+          "12"
+        ]
+      ]
+    },
+    {
+      "N": 16777216,
+      "L": 2048,
+      "R": 4096,
+      "merge_tr": false,
+      "merge_rt": false,
+      "recursive_first": false,
+      "structure": "TRTRT-TR0-RT0",
+      "first_tpb": 1,
+      "last_tpb": 1,
+      "first_chain": [
+        "stockham"
+      ],
+      "reasons": [
+        [
+          "size_limit",
+          "inclusive",
+          "16777216"
+        ]
+      ]
+    }
+  ],
+  "input_sha256": {
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/tree_node_real.cpp": "ac7c86e6dd191d1215e953f0c8522bdbf92f98231e5dd8ef1a2864f60e283925",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/tree_node_1D.cpp": "e1cce88cbf0b9b9704da21dad378c925ad4528cad09a11e46f987e57fbc9bf72",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/fuse_shim.cpp": "1a2a1ef101f3091aed357c5c619bc6ff3adfc65f591a942b26db7148e1e71c23",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/node_factory.cpp": "5b774f2238202a4fcc3c552581f245c1100f31deedef2adb6836c0fa913b3c5f",
+    "experiments/EXP-134/runs/EXP-134-trtrt-io-phase-build-20261106/build-provenance.json": "6bde41bd23521f95cd6ae3a61824216010556bdf6f09666af5225a57fc1ba1a1",
+    "experiments/EXP-134/runs/EXP-134-trtrt-125-validate-20261106/trtrt-real-validation.json": "83244bcdace99c17ee7ce1f4d3ebbe186a584f73acf71d2ff249b5a5f3e1e5d7",
+    "experiments/EXP-134/artifacts/build/EXP-134-trtrt-io-phase-20261106/library/src/solutions.cpp": "a30f442463c4ff5e3cb651ecb3e776e32821d9bc2088b51aa3dfb644493801c3",
+    "experiments/EXP-134/artifacts/build/EXP-134-trtrt-io-phase-20261106/library/src/device/function_pool_init_0.cpp": "28c5ba1d263975036c7b95f0e45258b60e95fd2d7bf2dd9976accd74ce855702",
+    "experiments/EXP-134/artifacts/build/EXP-134-trtrt-io-phase-20261106/library/src/device/function_pool_init_1.cpp": "8f2c8a95d9fd2ae025f0b2ee132da7824c3da0f9ef2104e537e2b471c911e6a5",
+    "experiments/EXP-134/artifacts/build/EXP-134-trtrt-io-phase-20261106/library/src/device/function_pool_init_2.cpp": "3421049e4576e7750c3e77005b7e16205de7075ec375795a4b33192abc0bd785",
+    "experiments/EXP-134/artifacts/build/EXP-134-trtrt-io-phase-20261106/library/src/device/function_pool_init_3.cpp": "e7f37ac84dfd043eff7805eea890570d04b4ecf941ca3a19f3ce054f3d3af6a5",
+    "experiments/EXP-134/artifacts/build/EXP-134-trtrt-io-phase-20261106/library/src/device/function_pool_init_4.cpp": "0fa874aa09f92a9b10a1f2e951e02f3a903f1d4254a00577d331fc4eda105849",
+    "experiments/EXP-134/artifacts/build/EXP-134-trtrt-io-phase-20261106/library/src/device/function_pool_init_5.cpp": "9ee4d9a479caff65acc637395fe33e168b2d8117fee61c44ca67684e6aa13cd9",
+    "experiments/EXP-134/artifacts/build/EXP-134-trtrt-io-phase-20261106/library/src/device/function_pool_init_6.cpp": "1d4fa692d3d8b64b3cf665fe40304f4f51fc3510fa023ffb4bab2e8d50a45deb",
+    "experiments/EXP-134/artifacts/build/EXP-134-trtrt-io-phase-20261106/library/src/device/function_pool_init_7.cpp": "6b6cadcfddb497d9378e6875cde9679f9ab7218781a5913ebc8e8e4dfa4c8ee7"
+  }
+}
