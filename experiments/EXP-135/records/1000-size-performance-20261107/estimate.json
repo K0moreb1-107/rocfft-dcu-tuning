@@ -1,0 +1,231 @@
+{
+  "historical_runs": [
+    {
+      "job_id": "1012931",
+      "elapsed_seconds": 3213,
+      "processes": 1164,
+      "process_seconds": 2986.924288999998,
+      "preregistration": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-performance-20261101/preregistration.json",
+      "preregistration_sha256": "976d92591a7769c378ba308a10be53cd7182dd825abea79781159d0e8a1cf04d",
+      "process_evidence": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-performance-20261101/processes.json",
+      "process_evidence_sha256": "76b65f3a9a175a051095adb67464ba14f8a3e0e545c7dfd52ac9b0aec9e969e3"
+    },
+    {
+      "job_id": "1019360",
+      "elapsed_seconds": 5322,
+      "processes": 1959,
+      "process_seconds": 4991.741365000008,
+      "preregistration": "/public/home/zhangkewei/zr/experiments/EXP-132/runs/EXP-132-register-exchange-performance-20261102/preregistration.json",
+      "preregistration_sha256": "fbcf2d8ef2107741955deafdea10eac8afb677468c6b30ecefe0d91e85921157",
+      "process_evidence": "/public/home/zhangkewei/zr/experiments/EXP-132/runs/EXP-132-register-exchange-performance-20261102/processes.json",
+      "process_evidence_sha256": "3f333305bc7052b10fba55581c35125a43aafa27f8f4cb23824380e22dbe9935"
+    },
+    {
+      "job_id": "1031614",
+      "elapsed_seconds": 1529,
+      "processes": 500,
+      "process_seconds": 1429.0337939999993,
+      "preregistration": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-125-performance-20261104/preregistration.json",
+      "preregistration_sha256": "265ed7f2896eed4ba2e448e162e8815b49397a7da406115e10b7fa8160cdf1c4",
+      "process_evidence": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-125-performance-20261104/processes.json",
+      "process_evidence_sha256": "d4552130560c53c4f2a25e5a4d647ec1fa318feea930efbc5b23bf9bef4faed9"
+    },
+    {
+      "job_id": "1057597",
+      "elapsed_seconds": 142,
+      "processes": 44,
+      "process_seconds": 123.59820600000003,
+      "preregistration": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-coverage-official-performance-20261107/preregistration.json",
+      "preregistration_sha256": "2005468f246f1d7abe04e762bd7d855a077c74d208f4236011ae1f2efb5c9d44",
+      "process_evidence": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-coverage-official-performance-20261107/processes.json",
+      "process_evidence_sha256": "6c105cac463c5b148ccb0cc270a5890818fbd3992f0dab5650d507b3e7fef02a"
+    },
+    {
+      "job_id": "1059044",
+      "elapsed_seconds": 171,
+      "processes": 54,
+      "process_seconds": 150.56982100000002,
+      "preregistration": "/public/home/zhangkewei/zr/experiments/EXP-135/runs/EXP-135-trtrt-last-exchange-performance-20261107/preregistration.json",
+      "preregistration_sha256": "56fe7312c5c4ef1e6c96644fe2b2eb99aafdcd9de060970b48f8051eadcbc4b1",
+      "process_evidence": "/public/home/zhangkewei/zr/experiments/EXP-135/runs/EXP-135-trtrt-last-exchange-performance-20261107/processes.json",
+      "process_evidence_sha256": "b768820f8ba9861fe044bb7056f1397fd8de9ec3587527a06d4ba788b01dff42"
+    }
+  ],
+  "per_bin_rates": [
+    {
+      "bin_power": 16,
+      "process_seconds": {
+        "z2d_1d": {
+          "mean_seconds": 2.347172801268499,
+          "observed_processes": 473,
+          "basis": "observed"
+        },
+        "d2z_1d": {
+          "mean_seconds": 2.474229256302521,
+          "observed_processes": 476,
+          "basis": "observed"
+        },
+        "z2z_1d": {
+          "mean_seconds": 2.8297259185185184,
+          "observed_processes": 405,
+          "basis": "observed"
+        }
+      }
+    },
+    {
+      "bin_power": 17,
+      "process_seconds": {
+        "z2d_1d": {
+          "mean_seconds": 2.348383563076923,
+          "observed_processes": 325,
+          "basis": "observed"
+        },
+        "d2z_1d": {
+          "mean_seconds": 2.4922987129909364,
+          "observed_processes": 331,
+          "basis": "observed"
+        },
+        "z2z_1d": {
+          "mean_seconds": 2.8669610350877193,
+          "observed_processes": 285,
+          "basis": "observed"
+        }
+      }
+    },
+    {
+      "bin_power": 18,
+      "process_seconds": {
+        "z2d_1d": {
+          "mean_seconds": 2.3782470601851853,
+          "observed_processes": 216,
+          "basis": "observed"
+        },
+        "d2z_1d": {
+          "mean_seconds": 2.5341846904761907,
+          "observed_processes": 210,
+          "basis": "observed"
+        },
+        "z2z_1d": {
+          "mean_seconds": 2.912752882352941,
+          "observed_processes": 170,
+          "basis": "observed"
+        }
+      }
+    },
+    {
+      "bin_power": 19,
+      "process_seconds": {
+        "z2d_1d": {
+          "mean_seconds": 2.4232345652173914,
+          "observed_processes": 115,
+          "basis": "observed"
+        },
+        "d2z_1d": {
+          "mean_seconds": 2.532652191304348,
+          "observed_processes": 115,
+          "basis": "observed"
+        },
+        "z2z_1d": {
+          "mean_seconds": 3.157152611764706,
+          "observed_processes": 85,
+          "basis": "observed"
+        }
+      }
+    },
+    {
+      "bin_power": 20,
+      "process_seconds": {
+        "z2d_1d": {
+          "mean_seconds": 2.7217217446808513,
+          "observed_processes": 47,
+          "basis": "observed"
+        },
+        "d2z_1d": {
+          "mean_seconds": 2.73016185106383,
+          "observed_processes": 47,
+          "basis": "observed"
+        },
+        "z2z_1d": {
+          "mean_seconds": 3.0582556,
+          "observed_processes": 15,
+          "basis": "observed"
+        }
+      }
+    },
+    {
+      "bin_power": 21,
+      "process_seconds": {
+        "z2d_1d": {
+          "mean_seconds": 2.7922050666666665,
+          "observed_processes": 30,
+          "basis": "observed"
+        },
+        "d2z_1d": {
+          "mean_seconds": 2.7424797272727273,
+          "observed_processes": 33,
+          "basis": "observed"
+        },
+        "z2z_1d": {
+          "mean_seconds": 3.4959999,
+          "observed_processes": 10,
+          "basis": "observed"
+        }
+      }
+    },
+    {
+      "bin_power": 22,
+      "process_seconds": {
+        "z2d_1d": {
+          "mean_seconds": 3.34401325,
+          "observed_processes": 28,
+          "basis": "observed"
+        },
+        "d2z_1d": {
+          "mean_seconds": 3.20257392,
+          "observed_processes": 25,
+          "basis": "observed"
+        },
+        "z2z_1d": {
+          "mean_seconds": 4.0071380245882,
+          "observed_processes": 0,
+          "basis": "extrapolate from real times in the same bin and observed complex overhead in the preceding measured bin"
+        }
+      }
+    },
+    {
+      "bin_power": 23,
+      "process_seconds": {
+        "z2d_1d": {
+          "mean_seconds": 4.121353742857143,
+          "observed_processes": 35,
+          "basis": "observed"
+        },
+        "d2z_1d": {
+          "mean_seconds": 3.72315746875,
+          "observed_processes": 32,
+          "basis": "observed"
+        },
+        "z2z_1d": {
+          "mean_seconds": 4.661011887443734,
+          "observed_processes": 0,
+          "basis": "extrapolate from real times in the same bin and observed complex overhead in the preceding measured bin"
+        }
+      }
+    }
+  ],
+  "estimated_process_seconds": 17974.26686796726,
+  "estimated_collection_and_plot_seconds": 1199.5944720000089,
+  "center_wall_seconds": 19173.86133996727,
+  "planning_range_hours": [
+    5,
+    6
+  ],
+  "wall_limit_hours": 8,
+  "queue_included": false,
+  "caveats": [
+    "Largest complex sizes and odd real paths have less matching history.",
+    "All timings run serially on one allocated gfx936. Requested limit includes margin."
+  ],
+  "disk_peak_budget_bytes": 536870912,
+  "disk_estimation": "Scale 13 MiB process and 22 MiB plot storage from 1164 processes / 582 cases; budget also covers logs, binaries and filesystem overhead."
+}
