@@ -57,11 +57,6 @@ TreeNode::~TreeNode()
         Repo::ReleaseTwiddle1D(local_real_twiddles);
         local_real_twiddles = nullptr;
     }
-    if(trtrt_pair_twiddles)
-    {
-        Repo::ReleaseTwiddle1D(trtrt_pair_twiddles);
-        trtrt_pair_twiddles = nullptr;
-    }
     if(cc_boundary_twiddles)
     {
         Repo::ReleaseTwiddle1D(cc_boundary_twiddles);
@@ -303,12 +298,6 @@ bool LeafNode::CreateDeviceResources()
         std::tie(local_real_twiddles, local_real_twiddles_size)
             = Repo::GetTwiddles1D(
                 2 * phase_length, (phase_length + 1) / 2, precision, deviceProp, 0, false, {});
-    }
-    if(real_io.role == RealBlockRole::TransposeMiddle)
-    {
-        const auto length = direction == -1 ? real_io.rows : real_io.columns;
-        std::tie(trtrt_pair_twiddles, trtrt_pair_twiddles_size)
-            = Repo::GetTwiddles1D(2 * length, length, precision, deviceProp, 0, false, {});
     }
     if(real_io.HasBoundaryLargePhase())
         std::tie(cc_boundary_twiddles,cc_boundary_twiddles_size)
