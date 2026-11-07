@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "policy": "FFT-event-cufft261012-single-v3",
+  "timing_source_sha256": "b28fe276cf55c917c621820da9d0686289936434edbbb8bb25c40f89d28af771",
+  "timing_support_sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6",
+  "timing_warmups": 10,
+  "event_iterations": 30,
+  "a100_reference": {
+    "dataset": "test_fft_261012",
+    "manifest": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/manifest.json",
+    "manifest_sha256": "9ff261260c8b8a3f96baff9746c962e7a10a07bbed3b417e8176a8564d208c5c",
+    "median_table": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/medians.csv",
+    "median_table_sha256": "4153c23ffd6c59328a813360180ea77c3594f62d7489ecc60d193ad117e645b6",
+    "source": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/test_fft/src/fft_test_1d.cu",
+    "source_sha256": "f48f52127a94e682da854cb4036ffbbaf150bd2de18753c3f0c8f426916e6f35",
+    "warmups": 10,
+    "event_iterations": 30,
+    "input_pattern": "linear_index_real_imaginary_zero",
+    "comparison": "cross_device_reference",
+    "source_binary_correspondence_verified": false
+  },
+  "experiment": "EXP-135",
+  "run_id": "EXP-135-trtrt-last-exchange-performance-20261107",
+  "gpu_arch": "gfx936",
+  "candidate_branch": "exp-135-trtrt-last-exchange",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "00:30:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05"
+  },
+  "cases": [
+    {
+      "N": 4941258,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 4343092,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 343332,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 400554,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 67228,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 135252,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 67914,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 79200,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 96040,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2129920,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 87360,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 78336,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 14198570,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 140250,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 4941258,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 71500,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 65536,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 65536,
+      "func": "d2z_1d"
+    }
+  ],
+  "case_scope": "The 18 candidate path-validation combinations: five cases for each optimization, six unchanged TRTRT controls and two CC controls.",
+  "comparison_kind": "trtrt_last_exchange_and_first_batch",
+  "comparison_description": "Official rocFFT EXP096 / validated EXP133 / EXP135",
+  "arms": {
+    "official": {
+      "registry_id": "install-exp096-official"
+    },
+    "previous": {
+      "install": "/public/home/zhangkewei/zr/experiments/EXP-133/artifacts/install/EXP-133-trtrt-real-20261103",
+      "source_repo": "/public/home/zhangkewei/zr",
+      "source_commit": "32259fdd684a66fb570e7a6826ed214f3e02a98f",
+      "source_state": "{\"commit\": \"32259fdd684a66fb570e7a6826ed214f3e02a98f\", \"repo\": \"/public/home/zhangkewei/zr\", \"requested_commit\": \"cf3482fa8a44c9e667c20023dd6ad9617b8d5f1c\", \"source\": \"/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft\", \"source_status\": \"not checked by user policy\", \"task_input_sha256\": {\"/public/home/zhangkewei/zr/jobs/workspace_task.slurm\": \"a96f676dc98502aafe3d78f0f4533833d195e6e7aafe0bd797491489d9c2009d\", \"/public/home/zhangkewei/zr/manage.py\": \"e45dea313a931a10575d57684568a5ee0629c95da1272442274674b04457a223\", \"/public/home/zhangkewei/zr/tools/fft_measurement/common.py\": \"9364629fa1672d923f0f542e0f4a3b54d0845b2a4923ab00fc3b4ecd8e2c9978\", \"/public/home/zhangkewei/zr/tools/workspace_manager/__init__.py\": \"2159044b06526336a64fcc63c6f2e2a45336f1915fef1468d2949d7a3e243430\", \"/public/home/zhangkewei/zr/tools/workspace_manager/deferred.py\": \"ed8f26b32f78a49144468eb9f62759f4fe4e18ae8df5ebf0723a41924f8dd19f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/diagnostics.py\": \"dff3fd98e889b5ce426a6b931b3297b902f8019630ee197871fa3b6319bea77a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/manager.py\": \"c16a83799c21bc5008588e072513dad87761bdb767f34734473332ec2fb4bde4\", \"/public/home/zhangkewei/zr/tools/workspace_manager/pending_build_validation.py\": \"116d6ef1fce5ac06490e299dc8391015150ba79ad7c2083445d37012aa296a0a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/revalidate.py\": \"8eb32c869950833637bce01bac1567e041e1df3af9f5a195e4147c5f697508f2\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_cc_diagnostic_runner.py\": \"5d3585c63d5b6e3b240c1f6be473cc80edd21d21f341c38b73395981bdfbb9a3\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_diagnostics.py\": \"dd95d3dcf71e0cc7518d6ccc16068e68af4e946d6ac3c59c4bcb66b330385fed\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_dual_revalidate.py\": \"1c9b60a2bec2ac7b6571a33fc1b0b1969dcb8274ec2a49036bc01a164b89229c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_job_gpu_step.py\": \"db176605f6bfa59f4b2d6bbda8df870ac89c29338ca4b006352b32827b884781\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_manager.py\": \"1686cd8b530bdf6d953d33ec8f0cc4e699483ba4f8d69784346f14d8c7252c1c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_build_validation.py\": \"922169d078998501318319560221c2821dfb8016f0a83e85578838d1b46cb812\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_reference.py\": \"e3eaa683910c69db878755633aeae5670da3c1f6bcd23bf21a87dede83125274\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_reference_only_revalidate.py\": \"32a7c928f95abacd506ba21bca926bb8da83a9076fecf92745e3ea750ddd1359\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_revalidate.py\": \"a70264119ccd7b0c96d8167913954b37175ddce887030f9d092ccb79f6475e77\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_source_identity.py\": \"b2785a1750c03e2fd9ef72797e7de89cd32df5f1f9322696d03e3d0adff1863f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_validation_resume.py\": \"94a5097a6178fc9f50e1910b1f1097658ced1ce0d538fe3c713004ed3e2b1460\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_finish.py\": \"2f16de0901d8f5a132516de07d46d50311b3424e4817d03edd7f2cc92b3c71f0\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_resume.py\": \"764768d342bbd1b342f789e4585273ef69a3df55879652e3cdd32e50c4bcc6f5\"}, \"tracked_state\": \"not checked by user policy\"}",
+      "library_sha256": "f9873ad7b0299cfe4df28f01ecbb56dd64329ca26de4e55e0847345741826723",
+      "build_provenance": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-real-build-20261103/build-provenance.json"
+    },
+    "candidate": {
+      "install": "/public/home/zhangkewei/zr/experiments/EXP-135/artifacts/install/EXP-135-trtrt-last-exchange-20261107",
+      "source_repo": "/public/home/zhangkewei/zr",
+      "source_commit": "32f36aeccc4ed9eb43c9c05a999155723af66a32",
+      "source_state": "{\"commit\": \"32f36aeccc4ed9eb43c9c05a999155723af66a32\", \"repo\": \"/public/home/zhangkewei/zr\", \"requested_commit\": \"afcdce426f1533d3c45eee8b481d64b6d6c1c203\", \"source\": \"/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft\", \"source_status\": \"not checked by user policy\", \"task_input_sha256\": {\"/public/home/zhangkewei/zr/jobs/workspace_task.slurm\": \"a96f676dc98502aafe3d78f0f4533833d195e6e7aafe0bd797491489d9c2009d\", \"/public/home/zhangkewei/zr/manage.py\": \"e45dea313a931a10575d57684568a5ee0629c95da1272442274674b04457a223\", \"/public/home/zhangkewei/zr/tools/fft_measurement/common.py\": \"9364629fa1672d923f0f542e0f4a3b54d0845b2a4923ab00fc3b4ecd8e2c9978\", \"/public/home/zhangkewei/zr/tools/workspace_manager/__init__.py\": \"2159044b06526336a64fcc63c6f2e2a45336f1915fef1468d2949d7a3e243430\", \"/public/home/zhangkewei/zr/tools/workspace_manager/deferred.py\": \"ed8f26b32f78a49144468eb9f62759f4fe4e18ae8df5ebf0723a41924f8dd19f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/diagnostics.py\": \"dff3fd98e889b5ce426a6b931b3297b902f8019630ee197871fa3b6319bea77a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/manager.py\": \"c16a83799c21bc5008588e072513dad87761bdb767f34734473332ec2fb4bde4\", \"/public/home/zhangkewei/zr/tools/workspace_manager/pending_build_validation.py\": \"116d6ef1fce5ac06490e299dc8391015150ba79ad7c2083445d37012aa296a0a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/revalidate.py\": \"8eb32c869950833637bce01bac1567e041e1df3af9f5a195e4147c5f697508f2\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_cc_diagnostic_runner.py\": \"5d3585c63d5b6e3b240c1f6be473cc80edd21d21f341c38b73395981bdfbb9a3\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_diagnostics.py\": \"dd95d3dcf71e0cc7518d6ccc16068e68af4e946d6ac3c59c4bcb66b330385fed\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_dual_revalidate.py\": \"1c9b60a2bec2ac7b6571a33fc1b0b1969dcb8274ec2a49036bc01a164b89229c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_job_gpu_step.py\": \"db176605f6bfa59f4b2d6bbda8df870ac89c29338ca4b006352b32827b884781\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_manager.py\": \"1686cd8b530bdf6d953d33ec8f0cc4e699483ba4f8d69784346f14d8c7252c1c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_build_validation.py\": \"922169d078998501318319560221c2821dfb8016f0a83e85578838d1b46cb812\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_reference.py\": \"e3eaa683910c69db878755633aeae5670da3c1f6bcd23bf21a87dede83125274\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_reference_only_revalidate.py\": \"32a7c928f95abacd506ba21bca926bb8da83a9076fecf92745e3ea750ddd1359\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_revalidate.py\": \"a70264119ccd7b0c96d8167913954b37175ddce887030f9d092ccb79f6475e77\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_source_identity.py\": \"b2785a1750c03e2fd9ef72797e7de89cd32df5f1f9322696d03e3d0adff1863f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_validation_resume.py\": \"94a5097a6178fc9f50e1910b1f1097658ced1ce0d538fe3c713004ed3e2b1460\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_finish.py\": \"2f16de0901d8f5a132516de07d46d50311b3424e4817d03edd7f2cc92b3c71f0\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_resume.py\": \"764768d342bbd1b342f789e4585273ef69a3df55879652e3cdd32e50c4bcc6f5\"}, \"tracked_state\": \"not checked by user policy\"}",
+      "library_sha256": "a2f183a1bdbaf06f203ee29054705c0fc92e4a2bd210a2db6dab8a8840bfb76b",
+      "build_provenance": "/public/home/zhangkewei/zr/experiments/EXP-135/runs/EXP-135-trtrt-last-exchange-build-20261107/build-provenance.json"
+    }
+  },
+  "arm_labels": {
+    "official": "\u5b98\u65b9 rocFFT\uff08EXP096\uff09",
+    "previous": "EXP133",
+    "candidate": "EXP135"
+  },
+  "acceptance": "Candidate numerical and actual path validation must pass first. Compare same-device sample medians versus EXP133 and official EXP096.",
+  "measurement_conditions": {
+    "precision": "double",
+    "dimensions": 1,
+    "batch": 1,
+    "placement": "out-of-place",
+    "load_path": "default",
+    "input_pattern": "linear_index_real_imaginary_zero",
+    "callbacks": "none",
+    "scale_factor": 1,
+    "reference": "Three libraries: EXP096 official, EXP133 validated, and EXP135.",
+    "geometry": "Default plans. The candidate is validated against EXP133 native complex geometry and actual role dispatch.",
+    "samples": "One process per case/version, 10 warmups and 30 timed events, input restored after external correctness checks."
+  },
+  "coverage_path": "/public/home/zhangkewei/zr/experiments/EXP-135/records/implementation-20261107/validation-cases.json",
+  "coverage_sha256": "e5970affce7bb809d64bab51e1b99955b65f990ef4d112cd6f85c1bdc12cead0",
+  "source_state_policy": "Record actual starting commit and library identity. Do not freeze or compare source state during build."
+}
