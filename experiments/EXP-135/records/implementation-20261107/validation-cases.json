@@ -1,0 +1,220 @@
+{
+  "status": "planned",
+  "case_scope": "Representatives of both new TRTRT paths and unaffected controls",
+  "smoke": [
+    {
+      "N": 4941258,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 135252,
+      "func": "d2z_1d"
+    }
+  ],
+  "cases": [
+    {
+      "N": 4941258,
+      "func": "z2d_1d",
+      "mode": "trtrt",
+      "L": 7203,
+      "R": 343,
+      "merge_tr": false,
+      "merge_rt": true,
+      "recursive_first": true,
+      "expectation": "interleaved_last_pass",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-coverage-official-validate-20261107/trtrt-real-validation/4941258-z2d_1d/metadata/plan.txt"
+    },
+    {
+      "N": 4343092,
+      "func": "z2d_1d",
+      "mode": "trtrt",
+      "L": 3757,
+      "R": 578,
+      "merge_tr": false,
+      "merge_rt": true,
+      "recursive_first": true,
+      "expectation": "interleaved_last_pass",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-125-validate-20261104/trtrt-real-validation/4343092-z2d_1d/metadata/plan.txt"
+    },
+    {
+      "N": 343332,
+      "func": "z2d_1d",
+      "mode": "trtrt",
+      "L": 374,
+      "R": 459,
+      "merge_tr": true,
+      "merge_rt": true,
+      "recursive_first": false,
+      "expectation": "interleaved_last_pass",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-125-validate-20261104/trtrt-real-validation/343332-z2d_1d/metadata/plan.txt"
+    },
+    {
+      "N": 400554,
+      "func": "z2d_1d",
+      "mode": "trtrt",
+      "L": 357,
+      "R": 561,
+      "merge_tr": true,
+      "merge_rt": true,
+      "recursive_first": false,
+      "expectation": "interleaved_last_pass",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-125-validate-20261104/trtrt-real-validation/400554-z2d_1d/metadata/plan.txt"
+    },
+    {
+      "N": 67228,
+      "func": "z2d_1d",
+      "mode": "trtrt",
+      "L": 98,
+      "R": 343,
+      "merge_tr": true,
+      "merge_rt": true,
+      "recursive_first": false,
+      "expectation": "interleaved_last_pass",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-coverage-official-validate-20261107/trtrt-real-validation/67228-z2d_1d/metadata/plan.txt"
+    },
+    {
+      "N": 135252,
+      "func": "d2z_1d",
+      "mode": "trtrt",
+      "L": 234,
+      "R": 289,
+      "merge_tr": false,
+      "merge_rt": true,
+      "recursive_first": false,
+      "expectation": "folded_first_stockham",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-125-validate-20261104/trtrt-real-validation/135252-d2z_1d/metadata/plan.txt"
+    },
+    {
+      "N": 67914,
+      "func": "d2z_1d",
+      "mode": "trtrt",
+      "L": 147,
+      "R": 231,
+      "merge_tr": false,
+      "merge_rt": true,
+      "recursive_first": false,
+      "expectation": "folded_first_stockham",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-125-validate-20261104/trtrt-real-validation/67914-d2z_1d/metadata/plan.txt"
+    },
+    {
+      "N": 79200,
+      "func": "d2z_1d",
+      "mode": "trtrt",
+      "L": 200,
+      "R": 198,
+      "merge_tr": false,
+      "merge_rt": true,
+      "recursive_first": false,
+      "expectation": "folded_first_stockham",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-125-validate-20261104/trtrt-real-validation/79200-d2z_1d/metadata/plan.txt"
+    },
+    {
+      "N": 96040,
+      "func": "d2z_1d",
+      "mode": "trtrt",
+      "L": 196,
+      "R": 245,
+      "merge_tr": false,
+      "merge_rt": true,
+      "recursive_first": false,
+      "expectation": "folded_first_stockham",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-125-validate-20261104/trtrt-real-validation/96040-d2z_1d/metadata/plan.txt"
+    },
+    {
+      "N": 2129920,
+      "func": "d2z_1d",
+      "mode": "trtrt",
+      "L": 1040,
+      "R": 1024,
+      "merge_tr": false,
+      "merge_rt": true,
+      "recursive_first": false,
+      "expectation": "folded_first_stockham",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-125-validate-20261104/trtrt-real-validation/2129920-d2z_1d/metadata/plan.txt"
+    },
+    {
+      "N": 87360,
+      "func": "z2d_1d",
+      "mode": "trtrt",
+      "L": 210,
+      "R": 208,
+      "merge_tr": false,
+      "merge_rt": true,
+      "recursive_first": false,
+      "expectation": "single_wave",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-125-validate-20261104/trtrt-real-validation/87360-z2d_1d/metadata/plan.txt"
+    },
+    {
+      "N": 78336,
+      "func": "z2d_1d",
+      "mode": "trtrt",
+      "L": 192,
+      "R": 204,
+      "merge_tr": true,
+      "merge_rt": true,
+      "recursive_first": false,
+      "expectation": "register_local_exchange",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-125-validate-20261104/trtrt-real-validation/78336-z2d_1d/metadata/plan.txt"
+    },
+    {
+      "N": 14198570,
+      "func": "z2d_1d",
+      "mode": "trtrt",
+      "L": 4913,
+      "R": 1445,
+      "merge_tr": false,
+      "merge_rt": false,
+      "recursive_first": true,
+      "expectation": "separate_rt",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-coverage-official-validate-20261107/trtrt-real-validation/14198570-z2d_1d/metadata/plan.txt"
+    },
+    {
+      "N": 140250,
+      "func": "d2z_1d",
+      "mode": "trtrt",
+      "L": 255,
+      "R": 275,
+      "merge_tr": false,
+      "merge_rt": false,
+      "recursive_first": false,
+      "expectation": "packed_first_stockham",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-125-validate-20261104/trtrt-real-validation/140250-d2z_1d/metadata/plan.txt"
+    },
+    {
+      "N": 4941258,
+      "func": "d2z_1d",
+      "mode": "trtrt",
+      "L": 7203,
+      "R": 343,
+      "merge_tr": false,
+      "merge_rt": true,
+      "recursive_first": true,
+      "expectation": "recursive_first",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-coverage-official-validate-20261107/trtrt-real-validation/4941258-d2z_1d/metadata/plan.txt"
+    },
+    {
+      "N": 71500,
+      "func": "d2z_1d",
+      "mode": "trtrt",
+      "L": 143,
+      "R": 250,
+      "merge_tr": true,
+      "merge_rt": true,
+      "recursive_first": false,
+      "expectation": "merged_tr",
+      "baseline_plan": "experiments/EXP-133/runs/EXP-133-trtrt-125-validate-20261104/trtrt-real-validation/71500-d2z_1d/metadata/plan.txt"
+    },
+    {
+      "N": 65536,
+      "func": "z2d_1d",
+      "mode": "cc",
+      "expectation": "unchanged_cc"
+    },
+    {
+      "N": 65536,
+      "func": "d2z_1d",
+      "mode": "cc",
+      "expectation": "unchanged_cc"
+    }
+  ]
+}

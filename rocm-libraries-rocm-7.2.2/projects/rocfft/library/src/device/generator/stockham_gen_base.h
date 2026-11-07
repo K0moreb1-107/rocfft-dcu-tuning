@@ -82,8 +82,9 @@ struct StockhamKernel : public StockhamGeneratorSpecs
     unsigned int transforms_per_block;
 
     // data that may be overridden by subclasses (different tiling types)
-    unsigned int n_device_calls = 1;
-    bool         writeGuard     = false;
+    unsigned int n_device_calls      = 1;
+    bool         writeGuard          = false;
+    bool         interleave_last_pass = false;
 
     static unsigned int compute_nregisters(unsigned int                     length,
                                            const std::vector<unsigned int>& factors,
@@ -778,8 +779,10 @@ struct StockhamKernel : public StockhamGeneratorSpecs
         StatementList& body = f.body;
         body += Declaration{W};
         body += Declaration{t};
+        const auto exchange_stride
+            = interleave_last_pass ? Variable{lstride.name, "unsigned int"} : lstride;
         body += Declaration{
-            lstride, Ternary{Parens{stride_type == "SB_UNIT"}, Parens{1}, Parens{stride_lds}}};
+            exchange_stride, Ternary{Parens{stride_type == "SB_UNIT"}, Parens{1}, Parens{stride_lds}}};
         body += Declaration{l_offset};
 
         bool register_local = false;
@@ -856,6 +859,14 @@ struct StockhamKernel : public StockhamGeneratorSpecs
                 // internal lds store (half-with-linear and full-with-linear/nonlinear)
                 StatementList reg2lds_full;
                 StatementList reg2lds_half;
+                // Reuse the final half-LDS exchange to put adjacent rows in adjacent lanes.
+                const bool interleave = interleave_last_pass && npass + 2 == factors.size();
+                Variable    input_lane{"last_exchange_input_lane", "const unsigned int"};
+                if(interleave)
+                {
+                    reg2lds_half += Declaration{input_lane, thread};
+                    reg2lds_half += Assign{lstride, Literal{transforms_per_block}};
+                }
                 // linear variant store (half) and load (half)
                 for(auto component : {Component::REAL, Component::IMAG})
                 {
@@ -866,6 +877,13 @@ struct StockhamKernel : public StockhamGeneratorSpecs
                     // minimize sync as possible
                     if(!isFirstStore)
                         reg2lds_half += sync_threads();
+                    if(interleave)
+                    {
+                        // The imaginary scatter still owns the original rows.
+                        if(component == Component::IMAG)
+                            reg2lds_half += Assign{thread, input_lane};
+                        reg2lds_half += Assign{offset_lds, thread_id / threads_per_transform};
+                    }
                     reg2lds_half += add_work(
                         std::bind(store_lds, this, _1, _2, _3, _4, _5, component, cumheight),
                         half_width,
@@ -875,6 +893,11 @@ struct StockhamKernel : public StockhamGeneratorSpecs
                     half_width  = factors[npass + 1];
                     half_height = static_cast<float>(length) / half_width / threads_per_transform;
                     reg2lds_half += sync_threads();
+                    if(interleave)
+                    {
+                        reg2lds_half += Assign{thread, thread_id / transforms_per_block};
+                        reg2lds_half += Assign{offset_lds, thread_id % transforms_per_block};
+                    }
                     reg2lds_half
                         += add_work(std::bind(load_lds, this, _1, _2, _3, _4, _5, component),
                                     half_width,

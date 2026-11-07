@@ -46,6 +46,21 @@ using namespace std::placeholders;
 
 #include "device/kernel-generator-embed.h"
 
+static bool trtrt_interleave_last_pass(const StockhamGeneratorSpecs& specs,
+                                      ComputeScheme                 scheme,
+                                      int                           direction,
+                                      DirectRegType                 dir2regMode)
+{
+    const auto threads = specs.threads_per_transform;
+    return scheme == CS_KERNEL_STOCKHAM && specs.real_io.role == RealBlockRole::TransposeOutput
+           && direction == 1 && specs.half_lds && specs.ebtype == EmbeddedType::NONE
+           && specs.direct_to_from_reg && dir2regMode == DirectRegType::TRY_ENABLE_IF_SUPPORT
+           && specs.wgs_is_derived && specs.workgroup_size > 64 && threads
+           && specs.workgroup_size % threads == 0 && specs.workgroup_size / threads > 1
+           && specs.factors.size() > 1
+           && product(specs.factors.begin(), specs.factors.end() - 2) % threads != 0;
+}
+
 // generate name for RTC stockham kernel
 std::string stockham_rtc_kernel_name(const StockhamGeneratorSpecs&    specs,
                                      const StockhamGeneratorSpecs&    specs2d,
@@ -258,7 +273,11 @@ std::string stockham_rtc_kernel_name(const StockhamGeneratorSpecs&    specs,
     if(specs.sbrc_ordinary_twiddle_recurrence)
         kernel_name += "_ordtwrec128k";
     if(specs.real_io.IsTRTRT())
+    {
+        if(trtrt_interleave_last_pass(specs, scheme, direction, dir2regMode))
+            kernel_name += "_interleaved_last_pass";
         kernel_name += real_transpose_name(specs.real_io, direction);
+    }
     if(specs.real_io.IsCCLocal())
     {
         kernel_name += "_cc_local_v6_role" + std::to_string(static_cast<int>(specs.real_io.role));
@@ -338,7 +357,11 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
         if(scheme == CS_KERNEL_STOCKHAM)
         {
             if(specs.real_io.IsTRTRT())
+            {
                 kernel = std::make_unique<StockhamKernelTRTRTReal>(specs, direction);
+                kernel->interleave_last_pass
+                    = trtrt_interleave_last_pass(specs, scheme, direction, dir2regMode);
+            }
             else
                 kernel = std::make_unique<StockhamKernelRR>(specs);
         }

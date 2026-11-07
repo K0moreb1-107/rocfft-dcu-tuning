@@ -132,17 +132,20 @@ struct StockhamKernelTRTRTReal : StockhamKernelRR
         return s;
     }
 
-    StatementList output_value(Expression j, const Variable& value, unsigned int reg) const
+    StatementList output_value(Expression      j,
+                               Expression      row,
+                               const Variable& value,
+                               unsigned int    reg) const
     {
         const unsigned int n = real_io.n, l = real_io.columns;
         if(direction == 1)
         {
-            Expression index = 2 * l * j + transform;
+            Expression index = 2 * l * j + row;
             return {StoreGlobal{real_pointer(buf), index, value.x()},
                     StoreGlobal{real_pointer(buf), index + l, value.y()}};
         }
         Variable k{"trtrt_k_" + std::to_string(reg), "const size_t"};
-        return {Declaration{k, 2 * l * j + transform},
+        return {Declaration{k, 2 * l * j + row},
                 StoreGlobal{buf,
                             Ternary{k <= n / 2, k, n - k},
                             CallExpr{"real_folded_value", {value, k, Literal{n}}}}};
@@ -175,10 +178,18 @@ struct StockhamKernelTRTRTReal : StockhamKernelRR
         if(real_io.role != RealBlockRole::TransposeOutput)
             return StockhamKernelRR::store_to_global(registers);
 
-        Expression lane = thread_id % threads_per_transform;
+        const bool       interleaved = registers && interleave_last_pass;
+        const Variable   output_row{"output_row", "const size_t"};
+        const Expression row = interleaved ? output_row : transform;
+        const Expression lane = interleaved ? Expression{thread_id / transforms_per_block}
+                                            : Expression{thread_id % threads_per_transform};
         auto ordinary = pass_io(false, lane, [&](Expression j, unsigned int reg) {
-            return output_value(j, registers ? R[reg] : lds_complex[offset_lds + j], reg);
+            return output_value(j, row, registers ? R[reg] : lds_complex[offset_lds + j], reg);
         });
+        if(interleaved)
+            return {Declaration{output_row,
+                                block_id * transforms_per_block + thread_id % transforms_per_block},
+                    If{output_row < Literal{static_cast<unsigned int>(real_io.columns)}, ordinary}};
         if(direction == 1)
             return {If{inbound, ordinary}};
 

@@ -1,0 +1,16 @@
+{
+  "experiment": "EXP-135",
+  "branch": "exp-135-trtrt-last-exchange",
+  "source_baseline": "32259fdd684a66fb570e7a6826ed214f3e02a98f",
+  "base_commit": "d0c0d2ef8be4d8ef7cf71cc5e26d018ddfd5b36b",
+  "workspace_parent": "8c5c9b4b934b11bde5177b16c60d453fefb5f66e",
+  "library_tree": "221bb8a02ef92805902158498910b38d32386e57",
+  "restored_paths": [
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/real_transform_common.h",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/real_transform_transpose.h",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/stockham_gen_trtrt_real.h",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/include/tree_node.h",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/rtc_transpose_kernel.cpp",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/tree_node.cpp"
+  ]
+}

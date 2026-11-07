@@ -461,10 +461,22 @@ void TreeNode::CollapseContiguousDims()
     size_t              newInputBatch = batch;
     std::vector<size_t> inputDimsToCollapse
         = collectCollapse(iDist, newInputBatch, length, inStride);
+    // The first ordinary d2z TRTRT leaf writes a packed complex matrix.
+    // Its one batch spans L * R elements when the rows are folded.
+    size_t outputDist = oDist;
+    if(scheme == CS_KERNEL_STOCKHAM && direction == -1 && batch == 1 && length.size() == 2
+       && outStride.size() == 2 && inStride == outStride && outStride[0] == 1
+       && outStride[1] == length[0] && iDist == length[0] * length[1] && oDist == iDist + 1
+       && parent && parent->scheme == CS_L1D_TRTRT && parent->childNodes.size() >= 3
+       && parent->childNodes[1].get() == this
+       && parent->childNodes[0]->real_io.role == RealBlockRole::TransposeInput
+       && parent->childNodes[2]->real_io.role == RealBlockRole::TransposeMiddle)
+        outputDist = iDist;
+
     auto                outputLengthTemp = GetOutputLength();
     size_t              newOutputBatch   = batch;
     std::vector<size_t> outputDimsToCollapse
-        = collectCollapse(oDist, newOutputBatch, outputLengthTemp, outStride);
+        = collectCollapse(outputDist, newOutputBatch, outputLengthTemp, outStride);
     if(inputDimsToCollapse != outputDimsToCollapse || newInputBatch != newOutputBatch)
         return;
 
@@ -479,7 +491,8 @@ void TreeNode::CollapseContiguousDims()
     }
 
     doCollapse(iDist, inputDimsToCollapse, length, inStride);
-    doCollapse(oDist, outputDimsToCollapse, outputLengthTemp, outStride);
+    doCollapse(outputDist, outputDimsToCollapse, outputLengthTemp, outStride);
+    oDist = outputDist;
     batch = newInputBatch;
 
     if(!outputLength.empty())
