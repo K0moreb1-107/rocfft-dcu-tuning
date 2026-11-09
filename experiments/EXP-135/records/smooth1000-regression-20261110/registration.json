@@ -1,0 +1,45 @@
+{
+  "experiment": "EXP-135",
+  "formal_source_job": "1059167",
+  "run_id": "EXP-135-smooth1000-regression-diagnose-20261110",
+  "cases": 54,
+  "regressions": 47,
+  "controls": 7,
+  "pmc_cases": 14,
+  "per_phase_processes": {
+    "clean": 272,
+    "metadata": 136,
+    "trace": 136,
+    "pmc": 84,
+    "total": 628
+  },
+  "clean_samples": 8160,
+  "estimate_minutes": [
+    50,
+    75
+  ],
+  "time_limit": "02:00:00",
+  "storage_budget_bytes": 2147483648,
+  "primary_arms": [
+    "official",
+    "candidate"
+  ],
+  "checkpoint_arms": [
+    "baseline",
+    "previous"
+  ],
+  "checkpoint_validation_job": "1011528",
+  "evidence": {
+    "diagnostic-selection.json": "8c7a6fca9683e5128edd6cc74660599f23e218e746af307f7be79452279bc0d2",
+    "static-path-inventory.json": "e8e1b685d7e22cc4849c4c6a459e74b45c1698bf4b7fccf1e84efb18417b3e0f",
+    "offline-radix-isa.json": "5deb45f5da3cfaa399d953860d8681efe531c244cab3dc82d90d9ce0192bf83a",
+    "host-replay.json": "2f646feaa9f4c9db1568edf82b03fcb5a9c7a922b643a84268a500ce25deca9e",
+    "investigation.md": "64a81e97f2905d29ab26ba309864dcd6d0eefa39ae805899c3585acbf696f6fc"
+  },
+  "arm_labels": {
+    "official": "Official EXP096",
+    "baseline": "EXP129 stable checkpoint",
+    "previous": "EXP131 radix checkpoint",
+    "candidate": "EXP135"
+  }
+}

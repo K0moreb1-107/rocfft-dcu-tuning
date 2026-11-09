@@ -1,0 +1,308 @@
+{
+  "scope": "Offline ordinary SBRR FP64, two-dimensional addressing, out-of-place. For each geometry only the listed radix headers differ. No GPU timing; actual plan and ISA may differ.",
+  "generator_sha256": "bdf8e8bffd38e8c93d3a3cf6f7d6be7c8f4728908c9509a1325a710d49601424",
+  "results": [
+    {
+      "N": 33,
+      "variant": "original_radix",
+      "spec": {
+        "length": 33,
+        "scheme": "CS_KERNEL_STOCKHAM",
+        "alignment": "NONE",
+        "pool_limit": 65536,
+        "factors": [
+          11,
+          3
+        ],
+        "wgs": 253,
+        "tpb": 23,
+        "tpt": 11,
+        "half_lds": true,
+        "direct": true,
+        "aot": false,
+        "large_twd_three_steps": false
+      },
+      "vgpr": 124,
+      "sgpr": 30,
+      "scratch_bytes": 0,
+      "compiler_occupancy": 2,
+      "fp64_ops": 312,
+      "alu_vector_ops": 571,
+      "ds_ops": 16,
+      "barriers": 3,
+      "sha256_source": "8d4ae6066ba41b4724f2a8b9a930dd55090af2b6521f15618c5fb4a210313fdf",
+      "sha256_asm": "0c83a635508150d801f0b5c72275b4243ec9caf635b7edcccfd39c913670f1dc"
+    },
+    {
+      "N": 33,
+      "variant": "rewritten_radix",
+      "spec": {
+        "length": 33,
+        "scheme": "CS_KERNEL_STOCKHAM",
+        "alignment": "NONE",
+        "pool_limit": 65536,
+        "factors": [
+          11,
+          3
+        ],
+        "wgs": 253,
+        "tpb": 23,
+        "tpt": 11,
+        "half_lds": true,
+        "direct": true,
+        "aot": false,
+        "large_twd_three_steps": false
+      },
+      "vgpr": 80,
+      "sgpr": 32,
+      "scratch_bytes": 0,
+      "compiler_occupancy": 3,
+      "fp64_ops": 182,
+      "alu_vector_ops": 441,
+      "ds_ops": 16,
+      "barriers": 3,
+      "sha256_source": "764b904dc6b082b0d121eeffb4052f0902cfaf6ca285786bd7020a00ee9f3c2f",
+      "sha256_asm": "5267158b9c7d9c3aebadcd6a94209a4b28b4c91e167458939fa9d69c9fe91c5c"
+    },
+    {
+      "N": 624,
+      "variant": "original_radix",
+      "spec": {
+        "length": 624,
+        "scheme": "CS_KERNEL_STOCKHAM",
+        "alignment": "NONE",
+        "pool_limit": 65536,
+        "factors": [
+          13,
+          4,
+          6,
+          2
+        ],
+        "wgs": 52,
+        "tpb": 1,
+        "tpt": 52,
+        "half_lds": false,
+        "direct": true,
+        "aot": false,
+        "large_twd_three_steps": false
+      },
+      "vgpr": 123,
+      "sgpr": 40,
+      "scratch_bytes": 0,
+      "compiler_occupancy": 2,
+      "fp64_ops": 676,
+      "alu_vector_ops": 1049,
+      "ds_ops": 49,
+      "barriers": 0,
+      "sha256_source": "519bc4982deb57c3e645cab3340b4b8d63d1479192bfd481705b0e4118934306",
+      "sha256_asm": "d1365ef0f837c719f9539c5de1326ef9aebc692847d6727a443743325a3d93d1"
+    },
+    {
+      "N": 624,
+      "variant": "rewritten_radix",
+      "spec": {
+        "length": 624,
+        "scheme": "CS_KERNEL_STOCKHAM",
+        "alignment": "NONE",
+        "pool_limit": 65536,
+        "factors": [
+          13,
+          4,
+          6,
+          2
+        ],
+        "wgs": 52,
+        "tpb": 1,
+        "tpt": 52,
+        "half_lds": false,
+        "direct": true,
+        "aot": false,
+        "large_twd_three_steps": false
+      },
+      "vgpr": 123,
+      "sgpr": 40,
+      "scratch_bytes": 0,
+      "compiler_occupancy": 2,
+      "fp64_ops": 484,
+      "alu_vector_ops": 857,
+      "ds_ops": 49,
+      "barriers": 0,
+      "sha256_source": "9fe0f2794b401c775574e28c8956ee1dd29af78c270958cccf3506fbda620694",
+      "sha256_asm": "e188a243adaf5914e79cc26313fdfd658c3ee6ba9377a7547a87a61ffc20a3da"
+    },
+    {
+      "N": 1331,
+      "variant": "original_radix",
+      "spec": {
+        "length": 1331,
+        "scheme": "CS_KERNEL_STOCKHAM",
+        "alignment": "NONE",
+        "pool_limit": 65536,
+        "factors": [
+          11,
+          11,
+          11
+        ],
+        "wgs": 242,
+        "tpb": 2,
+        "tpt": 121,
+        "half_lds": true,
+        "direct": true,
+        "aot": false,
+        "large_twd_three_steps": false
+      },
+      "vgpr": 145,
+      "sgpr": 40,
+      "scratch_bytes": 0,
+      "compiler_occupancy": 1,
+      "fp64_ops": 950,
+      "alu_vector_ops": 1289,
+      "ds_ops": 53,
+      "barriers": 7,
+      "sha256_source": "9c0de44aa0884be8f44ab6a6019defa691e12d2ccd3d79fb30709c83043949e3",
+      "sha256_asm": "c6cfda7d833a7ed4cda5fe9df41d5441d2221d3f166c8ff9132acfc47edc152b"
+    },
+    {
+      "N": 1331,
+      "variant": "rewritten_radix",
+      "spec": {
+        "length": 1331,
+        "scheme": "CS_KERNEL_STOCKHAM",
+        "alignment": "NONE",
+        "pool_limit": 65536,
+        "factors": [
+          11,
+          11,
+          11
+        ],
+        "wgs": 242,
+        "tpb": 2,
+        "tpt": 121,
+        "half_lds": true,
+        "direct": true,
+        "aot": false,
+        "large_twd_three_steps": false
+      },
+      "vgpr": 109,
+      "sgpr": 40,
+      "scratch_bytes": 0,
+      "compiler_occupancy": 2,
+      "fp64_ops": 560,
+      "alu_vector_ops": 901,
+      "ds_ops": 53,
+      "barriers": 7,
+      "sha256_source": "64e4d394efc54bf069d1c2efa0a7ae136782d4d5e86696f0e721d55a35876ab0",
+      "sha256_asm": "f648b2941683dc4328109a197e5c37108302c97b8db9cee369f13e7cea16088b"
+    },
+    {
+      "N": 1989,
+      "variant": "original_radix",
+      "spec": {
+        "length": 1989,
+        "scheme": "CS_KERNEL_STOCKHAM",
+        "alignment": "NONE",
+        "pool_limit": 65536,
+        "factors": [
+          17,
+          13,
+          9
+        ],
+        "wgs": 153,
+        "tpb": 1,
+        "tpt": 153,
+        "half_lds": true,
+        "direct": true,
+        "aot": false,
+        "large_twd_three_steps": false
+      },
+      "vgpr": 249,
+      "sgpr": 56,
+      "scratch_bytes": 0,
+      "compiler_occupancy": 1,
+      "fp64_ops": 1492,
+      "alu_vector_ops": 1941,
+      "ds_ops": 66,
+      "barriers": 7,
+      "sha256_source": "9a1464d1b24800df5d50d92184d7386ae362cc64a6e05d8074ceb0bc4387af07",
+      "sha256_asm": "13d05cc0c0c32ba145f3e7ea5c32269dc99e07cb6047afd9749cccfc53811524"
+    },
+    {
+      "N": 1989,
+      "variant": "rewritten_radix",
+      "spec": {
+        "length": 1989,
+        "scheme": "CS_KERNEL_STOCKHAM",
+        "alignment": "NONE",
+        "pool_limit": 65536,
+        "factors": [
+          17,
+          13,
+          9
+        ],
+        "wgs": 153,
+        "tpb": 1,
+        "tpt": 153,
+        "half_lds": true,
+        "direct": true,
+        "aot": false,
+        "large_twd_three_steps": false
+      },
+      "vgpr": 159,
+      "sgpr": 56,
+      "scratch_bytes": 0,
+      "compiler_occupancy": 1,
+      "fp64_ops": 884,
+      "alu_vector_ops": 1330,
+      "ds_ops": 66,
+      "barriers": 7,
+      "sha256_source": "f27608b06a57ae34542430790fd80d97b38087d20237de0ae31f388e0aedc286",
+      "sha256_asm": "cfa5d52701191fd9d0aec31a776d14e02ce29e995c6fe4abef5ef5ef401fd2d7"
+    }
+  ],
+  "register_exchange_624": {
+    "stage": 2,
+    "factors": [
+      13,
+      4,
+      6,
+      2
+    ],
+    "tpt": 52,
+    "permutation": [
+      0,
+      6,
+      1,
+      7,
+      2,
+      8,
+      3,
+      9,
+      4,
+      10,
+      5,
+      11
+    ],
+    "cycles": [
+      [
+        0
+      ],
+      [
+        1,
+        6,
+        3,
+        7,
+        9,
+        10,
+        5,
+        8,
+        4,
+        2
+      ],
+      [
+        11
+      ]
+    ],
+    "complex_assignments_per_thread": 11,
+    "logical_lds_bytes_per_transform_removed": 19968
+  }
+}
