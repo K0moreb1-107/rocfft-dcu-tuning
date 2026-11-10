@@ -19,6 +19,7 @@
 // THE SOFTWARE.
 
 #include <algorithm>
+#include <limits>
 #include <optional>
 
 #include "../../shared/arithmetic.h"
@@ -41,6 +42,43 @@ static bool sbrc_static_load_available(const StockhamGeneratorSpecs& specs)
     return std::all_of(specs.factors.begin(), specs.factors.end(), [](unsigned int factor) {
         return IsPo2(factor);
     });
+}
+
+static bool packed_tr_input_available(const LeafNode&               node,
+                                      const StockhamGeneratorSpecs& specs,
+                                      const std::string&            gpu_arch,
+                                      CallbackType                  cbtype)
+{
+    if((gpu_arch != "gfx936" && gpu_arch.rfind("gfx936:", 0) != 0)
+       || node.scheme != CS_KERNEL_STOCKHAM || node.precision != rocfft_precision_double
+       || node.batch != 1 || node.placement != rocfft_placement_notinplace
+       || node.inArrayType != rocfft_array_type_complex_interleaved
+       || node.outArrayType != rocfft_array_type_complex_interleaved
+       || cbtype != CallbackType::NONE || node.ebtype != EmbeddedType::NONE
+       || node.real_io.role != RealBlockRole::None || node.fuseBlue != BFT_NONE || node.large1D
+       || !specs.half_lds || !specs.direct_to_from_reg
+       || node.dir2regMode != DirectRegType::TRY_ENABLE_IF_SUPPORT)
+        return false;
+
+    const auto threads = specs.threads_per_transform;
+    if(specs.factors.size() < 2 || !threads || specs.workgroup_size % threads != 0
+       || specs.length / specs.factors.front() >= threads)
+        return false;
+
+    if(node.length.size() != 3 || node.inStride.size() != 3 || node.outStride.size() != 3)
+        return false;
+    const auto columns = node.length[1];
+    const auto planes  = node.length[2];
+    const auto rows    = specs.workgroup_size / threads;
+    // A block can cross at most one plane boundary. Leave room for invalid tail lanes.
+    if(rows < 2 || columns < rows || !planes
+       || columns > (std::numeric_limits<unsigned int>::max() - rows) / planes)
+        return false;
+
+    const auto plane_stride = node.length[0] * columns;
+    return node.inStride[0] == columns && node.inStride[1] == 1
+           && node.inStride[2] == plane_stride && node.outStride[0] == 1
+           && node.outStride[1] == node.length[0] && node.outStride[2] == plane_stride;
 }
 
 RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&    node,
@@ -105,7 +143,9 @@ RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&   
               && node.precision == rocfft_precision_double && node.ebtype == EmbeddedType::NONE
               && callback_type == CallbackType::NONE && specs->direct_to_from_reg;
 
-        specs->real_io = node.real_io;
+        specs->real_io         = node.real_io;
+        specs->packed_tr_input
+            = packed_tr_input_available(node, *specs, gpu_arch, callback_type);
         switch(node.real_io.role)
         {
         case RealBlockRole::FoldedPackedColumns:
@@ -126,7 +166,8 @@ RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&   
                 specs->real_io.load = RealBlockLoad::LDS;
             break;
         default:
-            specs->static_initial_reg_load = ordinary_sbrc && sbrc_static_load_available(*specs);
+            specs->static_initial_reg_load
+                = specs->packed_tr_input || (ordinary_sbrc && sbrc_static_load_available(*specs));
             specs->static_initial_reg_load_linear
                 = specs->static_initial_reg_load
                   && node.dir2regMode != DirectRegType::TRY_ENABLE_IF_SUPPORT;

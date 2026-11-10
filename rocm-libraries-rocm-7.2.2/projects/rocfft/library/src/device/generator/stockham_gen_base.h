@@ -860,6 +860,7 @@ struct StockhamKernel : public StockhamGeneratorSpecs
                 StatementList reg2lds_full;
                 StatementList reg2lds_half;
                 // Reuse the final half-LDS exchange to put adjacent rows in adjacent lanes.
+                const bool interleave_first = packed_tr_input && npass == 0;
                 const bool interleave = interleave_last_pass && npass + 2 == factors.size();
                 Variable    input_lane{"last_exchange_input_lane", "const unsigned int"};
                 if(interleave)
@@ -884,6 +885,12 @@ struct StockhamKernel : public StockhamGeneratorSpecs
                             reg2lds_half += Assign{thread, input_lane};
                         reg2lds_half += Assign{offset_lds, thread_id / threads_per_transform};
                     }
+                    if(interleave_first && component == Component::IMAG)
+                    {
+                        reg2lds_half += Assign{thread, thread_id / transforms_per_block};
+                        reg2lds_half += Assign{offset_lds,
+                                              stride_lds * Parens{thread_id % transforms_per_block}};
+                    }
                     reg2lds_half += add_work(
                         std::bind(store_lds, this, _1, _2, _3, _4, _5, component, cumheight),
                         half_width,
@@ -897,6 +904,14 @@ struct StockhamKernel : public StockhamGeneratorSpecs
                     {
                         reg2lds_half += Assign{thread, thread_id / transforms_per_block};
                         reg2lds_half += Assign{offset_lds, thread_id % transforms_per_block};
+                    }
+                    // First-pass producers used the interleaved rows. The next pass uses
+                    // the original row-major thread assignment and the same LDS slots.
+                    if(interleave_first)
+                    {
+                        reg2lds_half += Assign{thread, thread_id % threads_per_transform};
+                        reg2lds_half += Assign{
+                            offset_lds, stride_lds * Parens{thread_id / threads_per_transform}};
                     }
                     reg2lds_half
                         += add_work(std::bind(load_lds, this, _1, _2, _3, _4, _5, component),
@@ -1003,9 +1018,11 @@ struct StockhamKernel : public StockhamGeneratorSpecs
         body += LineBreak{};
         body += CommentLines{"calc the thread_in_device value once and for all device funcs"};
         body += Declaration{thread_in_device,
-                            Ternary{lds_linear,
-                                    thread_id % threads_per_transform,
-                                    thread_id / transforms_per_block}};
+                            packed_tr_input
+                                ? Expression{thread_id / transforms_per_block}
+                                : Expression{Ternary{lds_linear,
+                                                     thread_id % threads_per_transform,
+                                                     thread_id / transforms_per_block}}};
 
         // before starting the transform job (core device function)
         // we call a re-load lds-to-reg function here, but it's not always doing things.

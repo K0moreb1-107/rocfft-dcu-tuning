@@ -272,6 +272,8 @@ std::string stockham_rtc_kernel_name(const StockhamGeneratorSpecs&    specs,
     kernel_name += rtc_cbtype_name(cbtype);
     if(specs.sbrc_ordinary_twiddle_recurrence)
         kernel_name += "_ordtwrec128k";
+    if(specs.packed_tr_input)
+        kernel_name += "_packed_tr";
     if(specs.real_io.IsTRTRT())
     {
         if(trtrt_interleave_last_pass(specs, scheme, direction, dir2regMode))
