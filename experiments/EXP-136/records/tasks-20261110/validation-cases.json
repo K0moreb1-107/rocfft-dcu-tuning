@@ -1,0 +1,805 @@
+{
+  "reference_job": 1074432,
+  "reference_audit_sha256": "e6179f95c7f35d46de6a71655a8c8481a6ac19b62b030de2f7811a7c502270fb",
+  "source_coverage_sha256": "9c142f2b793a832b63488fa0b1ce2820032bc17b3ec2d024c8e313b7341ff79a",
+  "smoke_count": 2,
+  "cases": [
+    {
+      "N": 3557763,
+      "func": "z2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_81_factors_3_3_3_3_wgs_108_tpt_27_halfLds_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1331_factors_11_11_11_wgs_242_tpt_121_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "expected_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_81_factors_3_3_3_3_wgs_108_tpt_27_halfLds_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1331_factors_11_11_11_wgs_242_tpt_121_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "packed_leaves": [
+        {
+          "position": 1,
+          "length": [
+            33,
+            81,
+            1331
+          ],
+          "factors": [
+            11,
+            3
+          ],
+          "in_strides": [
+            81,
+            1,
+            2673
+          ],
+          "out_strides": [
+            1,
+            33,
+            2673
+          ],
+          "wgs": 253,
+          "tpb": 23,
+          "tpt": 11
+        }
+      ]
+    },
+    {
+      "N": 6498063,
+      "func": "z2d_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "herm2c_copy_rtc_dim1_dp_CI_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_back_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_back",
+        "fft_rtc_back_len_99_factors_3_3_11_wgs_220_tpt_11_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_back",
+        "fft_rtc_back_len_1989_factors_17_13_9_wgs_153_tpt_153_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "c2r_copy_rtc_dim1_dp_CI_R"
+      ],
+      "expected_names": [
+        "herm2c_copy_rtc_dim1_dp_CI_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_back_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_back",
+        "fft_rtc_back_len_99_factors_3_3_11_wgs_220_tpt_11_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_back",
+        "fft_rtc_back_len_1989_factors_17_13_9_wgs_153_tpt_153_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "c2r_copy_rtc_dim1_dp_CI_R"
+      ],
+      "packed_leaves": [
+        {
+          "position": 2,
+          "length": [
+            33,
+            99,
+            1989
+          ],
+          "factors": [
+            11,
+            3
+          ],
+          "in_strides": [
+            99,
+            1,
+            3267
+          ],
+          "out_strides": [
+            1,
+            33,
+            3267
+          ],
+          "wgs": 253,
+          "tpb": 23,
+          "tpt": 11
+        }
+      ]
+    },
+    {
+      "N": 3557763,
+      "func": "d2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "r2c_copy_rtc_dim1_dp_R_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_81_factors_3_3_3_3_wgs_108_tpt_27_halfLds_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1331_factors_11_11_11_wgs_242_tpt_121_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "c2herm_copy_rtc_dim1_dp_CI_CI"
+      ],
+      "expected_names": [
+        "r2c_copy_rtc_dim1_dp_R_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_81_factors_3_3_3_3_wgs_108_tpt_27_halfLds_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1331_factors_11_11_11_wgs_242_tpt_121_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "c2herm_copy_rtc_dim1_dp_CI_CI"
+      ],
+      "packed_leaves": [
+        {
+          "position": 2,
+          "length": [
+            33,
+            81,
+            1331
+          ],
+          "factors": [
+            11,
+            3
+          ],
+          "in_strides": [
+            81,
+            1,
+            2673
+          ],
+          "out_strides": [
+            1,
+            33,
+            2673
+          ],
+          "wgs": 253,
+          "tpb": 23,
+          "tpt": 11
+        }
+      ]
+    },
+    {
+      "N": 3557763,
+      "func": "z2d_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "herm2c_copy_rtc_dim1_dp_CI_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_back_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_back",
+        "fft_rtc_back_len_81_factors_3_3_3_3_wgs_108_tpt_27_halfLds_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_back",
+        "fft_rtc_back_len_1331_factors_11_11_11_wgs_242_tpt_121_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "c2r_copy_rtc_dim1_dp_CI_R"
+      ],
+      "expected_names": [
+        "herm2c_copy_rtc_dim1_dp_CI_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_back_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_back",
+        "fft_rtc_back_len_81_factors_3_3_3_3_wgs_108_tpt_27_halfLds_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_back",
+        "fft_rtc_back_len_1331_factors_11_11_11_wgs_242_tpt_121_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "c2r_copy_rtc_dim1_dp_CI_R"
+      ],
+      "packed_leaves": [
+        {
+          "position": 2,
+          "length": [
+            33,
+            81,
+            1331
+          ],
+          "factors": [
+            11,
+            3
+          ],
+          "in_strides": [
+            81,
+            1,
+            2673
+          ],
+          "out_strides": [
+            1,
+            33,
+            2673
+          ],
+          "wgs": 253,
+          "tpb": 23,
+          "tpt": 11
+        }
+      ]
+    },
+    {
+      "N": 4135131,
+      "func": "d2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "r2c_copy_rtc_dim1_dp_R_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_63_factors_3_3_7_wgs_252_tpt_21_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1989_factors_17_13_9_wgs_153_tpt_153_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "c2herm_copy_rtc_dim1_dp_CI_CI"
+      ],
+      "expected_names": [
+        "r2c_copy_rtc_dim1_dp_R_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_63_factors_3_3_7_wgs_252_tpt_21_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1989_factors_17_13_9_wgs_153_tpt_153_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "c2herm_copy_rtc_dim1_dp_CI_CI"
+      ],
+      "packed_leaves": [
+        {
+          "position": 2,
+          "length": [
+            33,
+            63,
+            1989
+          ],
+          "factors": [
+            11,
+            3
+          ],
+          "in_strides": [
+            63,
+            1,
+            2079
+          ],
+          "out_strides": [
+            1,
+            33,
+            2079
+          ],
+          "wgs": 253,
+          "tpb": 23,
+          "tpt": 11
+        }
+      ]
+    },
+    {
+      "N": 4135131,
+      "func": "z2d_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "herm2c_copy_rtc_dim1_dp_CI_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_back_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_back",
+        "fft_rtc_back_len_63_factors_3_3_7_wgs_252_tpt_21_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_back",
+        "fft_rtc_back_len_1989_factors_17_13_9_wgs_153_tpt_153_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "c2r_copy_rtc_dim1_dp_CI_R"
+      ],
+      "expected_names": [
+        "herm2c_copy_rtc_dim1_dp_CI_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_back_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_back",
+        "fft_rtc_back_len_63_factors_3_3_7_wgs_252_tpt_21_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_back",
+        "fft_rtc_back_len_1989_factors_17_13_9_wgs_153_tpt_153_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "c2r_copy_rtc_dim1_dp_CI_R"
+      ],
+      "packed_leaves": [
+        {
+          "position": 2,
+          "length": [
+            33,
+            63,
+            1989
+          ],
+          "factors": [
+            11,
+            3
+          ],
+          "in_strides": [
+            63,
+            1,
+            2079
+          ],
+          "out_strides": [
+            1,
+            33,
+            2079
+          ],
+          "wgs": 253,
+          "tpb": 23,
+          "tpt": 11
+        }
+      ]
+    },
+    {
+      "N": 4135131,
+      "func": "z2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_63_factors_3_3_7_wgs_252_tpt_21_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1989_factors_17_13_9_wgs_153_tpt_153_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "expected_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_63_factors_3_3_7_wgs_252_tpt_21_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1989_factors_17_13_9_wgs_153_tpt_153_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "packed_leaves": [
+        {
+          "position": 1,
+          "length": [
+            33,
+            63,
+            1989
+          ],
+          "factors": [
+            11,
+            3
+          ],
+          "in_strides": [
+            63,
+            1,
+            2079
+          ],
+          "out_strides": [
+            1,
+            33,
+            2079
+          ],
+          "wgs": 253,
+          "tpb": 23,
+          "tpt": 11
+        }
+      ]
+    },
+    {
+      "N": 5122656,
+      "func": "z2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_77_factors_7_11_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_2016_factors_2_2_2_2_2_3_3_7_wgs_224_tpt_112_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "expected_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_33_factors_11_3_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_77_factors_7_11_wgs_253_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_2016_factors_2_2_2_2_2_3_3_7_wgs_224_tpt_112_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "packed_leaves": [
+        {
+          "position": 1,
+          "length": [
+            33,
+            77,
+            2016
+          ],
+          "factors": [
+            11,
+            3
+          ],
+          "in_strides": [
+            77,
+            1,
+            2541
+          ],
+          "out_strides": [
+            1,
+            33,
+            2541
+          ],
+          "wgs": 253,
+          "tpb": 23,
+          "tpt": 11
+        }
+      ]
+    },
+    {
+      "N": 6426225,
+      "func": "z2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_45_factors_5_3_3_wgs_120_tpt_15_halfLds_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_65_factors_13_5_wgs_247_tpt_13_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_2197_factors_13_13_13_wgs_169_tpt_169_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "expected_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_45_factors_5_3_3_wgs_120_tpt_15_halfLds_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_65_factors_13_5_wgs_247_tpt_13_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_2197_factors_13_13_13_wgs_169_tpt_169_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "packed_leaves": [
+        {
+          "position": 1,
+          "length": [
+            45,
+            65,
+            2197
+          ],
+          "factors": [
+            5,
+            3,
+            3
+          ],
+          "in_strides": [
+            65,
+            1,
+            2925
+          ],
+          "out_strides": [
+            1,
+            45,
+            2925
+          ],
+          "wgs": 120,
+          "tpb": 8,
+          "tpt": 15
+        }
+      ]
+    },
+    {
+      "N": 7393750,
+      "func": "z2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_65_factors_13_5_wgs_247_tpt_13_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_65_factors_13_5_wgs_247_tpt_13_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1750_factors_2_5_5_7_5_wgs_175_tpt_175_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "expected_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_65_factors_13_5_wgs_247_tpt_13_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_65_factors_13_5_wgs_247_tpt_13_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1750_factors_2_5_5_7_5_wgs_175_tpt_175_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "packed_leaves": [
+        {
+          "position": 1,
+          "length": [
+            65,
+            65,
+            1750
+          ],
+          "factors": [
+            13,
+            5
+          ],
+          "in_strides": [
+            65,
+            1,
+            4225
+          ],
+          "out_strides": [
+            1,
+            65,
+            4225
+          ],
+          "wgs": 247,
+          "tpb": 19,
+          "tpt": 13
+        }
+      ]
+    },
+    {
+      "N": 10266750,
+      "func": "z2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_65_factors_13_5_wgs_247_tpt_13_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_65_factors_13_5_wgs_247_tpt_13_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_2430_factors_10_3_3_3_3_3_wgs_81_tpt_81_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "expected_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_65_factors_13_5_wgs_247_tpt_13_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_65_factors_13_5_wgs_247_tpt_13_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_2430_factors_10_3_3_3_3_3_wgs_81_tpt_81_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "packed_leaves": [
+        {
+          "position": 1,
+          "length": [
+            65,
+            65,
+            2430
+          ],
+          "factors": [
+            13,
+            5
+          ],
+          "in_strides": [
+            65,
+            1,
+            4225
+          ],
+          "out_strides": [
+            1,
+            65,
+            4225
+          ],
+          "wgs": 247,
+          "tpb": 19,
+          "tpt": 13
+        }
+      ]
+    },
+    {
+      "N": 11514555,
+      "func": "z2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_65_factors_13_5_wgs_247_tpt_13_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_81_factors_3_3_3_3_wgs_108_tpt_27_halfLds_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_2187_factors_3_3_3_3_3_3_3_wgs_243_tpt_243_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "expected_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_65_factors_13_5_wgs_247_tpt_13_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_81_factors_3_3_3_3_wgs_108_tpt_27_halfLds_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_2187_factors_3_3_3_3_3_3_3_wgs_243_tpt_243_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "packed_leaves": [
+        {
+          "position": 1,
+          "length": [
+            65,
+            81,
+            2187
+          ],
+          "factors": [
+            13,
+            5
+          ],
+          "in_strides": [
+            81,
+            1,
+            5265
+          ],
+          "out_strides": [
+            1,
+            65,
+            5265
+          ],
+          "wgs": 247,
+          "tpb": 19,
+          "tpt": 13
+        }
+      ]
+    },
+    {
+      "N": 14066208,
+      "func": "z2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_68_factors_17_4_wgs_255_tpt_17_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_102_factors_17_6_wgs_119_tpt_17_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_2028_factors_13_4_3_13_wgs_156_tpt_156_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "expected_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_68_factors_17_4_wgs_255_tpt_17_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_102_factors_17_6_wgs_119_tpt_17_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_2028_factors_13_4_3_13_wgs_156_tpt_156_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "packed_leaves": [
+        {
+          "position": 1,
+          "length": [
+            68,
+            102,
+            2028
+          ],
+          "factors": [
+            17,
+            4
+          ],
+          "in_strides": [
+            102,
+            1,
+            6936
+          ],
+          "out_strides": [
+            1,
+            68,
+            6936
+          ],
+          "wgs": 255,
+          "tpb": 15,
+          "tpt": 17
+        }
+      ]
+    },
+    {
+      "N": 15536640,
+      "func": "z2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_34_factors_17_2_wgs_255_tpt_17_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_119_factors_17_7_wgs_255_tpt_17_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd_diag",
+        "fft_rtc_fwd_len_3840_factors_10_6_2_2_2_2_2_2_wgs_128_tpt_128_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "expected_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_34_factors_17_2_wgs_255_tpt_17_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg_packed_tr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_119_factors_17_7_wgs_255_tpt_17_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd_diag",
+        "fft_rtc_fwd_len_3840_factors_10_6_2_2_2_2_2_2_wgs_128_tpt_128_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "packed_leaves": [
+        {
+          "position": 1,
+          "length": [
+            34,
+            119,
+            3840
+          ],
+          "factors": [
+            17,
+            2
+          ],
+          "in_strides": [
+            119,
+            1,
+            4046
+          ],
+          "out_strides": [
+            1,
+            34,
+            4046
+          ],
+          "wgs": 255,
+          "tpb": 15,
+          "tpt": 17
+        }
+      ]
+    },
+    {
+      "N": 6388800,
+      "func": "z2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_22_factors_11_2_wgs_64_tpt_2_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_121_factors_11_11_wgs_121_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_2400_factors_4_10_10_6_wgs_240_tpt_240_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "expected_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_22_factors_11_2_wgs_64_tpt_2_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_121_factors_11_11_wgs_121_tpt_11_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_2400_factors_4_10_10_6_wgs_240_tpt_240_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "packed_leaves": []
+    },
+    {
+      "N": 3576375,
+      "func": "z2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_25_factors_5_5_wgs_255_tpt_5_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_85_factors_17_5_wgs_255_tpt_17_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1683_factors_17_3_11_3_wgs_51_tpt_51_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "expected_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_25_factors_5_5_wgs_255_tpt_5_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_85_factors_17_5_wgs_255_tpt_17_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1683_factors_17_3_11_3_wgs_51_tpt_51_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI"
+      ],
+      "packed_leaves": []
+    },
+    {
+      "N": 3576375,
+      "func": "d2z_1d",
+      "mode": "ordinary",
+      "previous_names": [
+        "r2c_copy_rtc_dim1_dp_R_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_25_factors_5_5_wgs_255_tpt_5_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_85_factors_17_5_wgs_255_tpt_17_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1683_factors_17_3_11_3_wgs_51_tpt_51_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "c2herm_copy_rtc_dim1_dp_CI_CI"
+      ],
+      "expected_names": [
+        "r2c_copy_rtc_dim1_dp_R_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "fft_rtc_fwd_len_25_factors_5_5_wgs_255_tpt_5_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_85_factors_17_5_wgs_255_tpt_17_halfLds_dim_3_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd",
+        "fft_rtc_fwd_len_1683_factors_17_3_11_3_wgs_51_tpt_51_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI",
+        "c2herm_copy_rtc_dim1_dp_CI_CI"
+      ],
+      "packed_leaves": []
+    }
+  ]
+}

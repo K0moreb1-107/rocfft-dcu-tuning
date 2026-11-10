@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-136",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "812615d2f3f7cf5691a839f82513b550eeac87d7",
+  "starting_experiment_commit": "4f0ed5934cba78e6748b9ed5c68350df02fe6a79",
+  "candidate_branch": "exp-136-packed-tr-head",
+  "reference_policy": "Reuse the verified EXP135 library in later same-device comparisons.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-136-packed-tr-head-20261110",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "9634269b111eb1fd8b7c06f08f80a017c5919fc0",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-136-packed-tr-head-validate-20261110",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "00:30:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "dependency": "afterok:1085657"
+  },
+  "existing_build_validation": {
+    "build_record": "/public/home/zhangkewei/zr/experiments/EXP-136/runs/EXP-136-packed-tr-head-build-20261110/build-provenance.json",
+    "evidence_record": "packed-tr-validation.json"
+  },
+  "pending_build_validation": {
+    "build_config": "/public/home/zhangkewei/zr/experiments/EXP-136/runs/EXP-136-packed-tr-head-build-20261110/submit-manifest.json",
+    "build_config_sha256": "cee854fbfeab813c8b2495b34147be346b267bad9e2cbd3f126605d511f06fa5",
+    "build_job_id": "1085657"
+  },
+  "validation": {
+    "profile": "exp136-packed-tr-numerical-path",
+    "matrix": "/public/home/zhangkewei/zr/experiments/EXP-136/records/tasks-20261110/validation-cases.json",
+    "matrix_sha256": "65bc48330ac32f4e648b03cc31aff87614b70b18f833ecd46d7f297469a24b1c",
+    "case_count": 17,
+    "build_job_id": "1085657",
+    "dependency_manifest": "/public/home/zhangkewei/zr/experiments/EXP-136/records/tasks-20261110/validation-dependencies.json",
+    "dependency_manifest_sha256": "6fe876ed5e2600f43a411c3ef0dbff957344f68ea9bb0702e2087f18916dec57",
+    "binary": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/measurement/EXP-131-official-full-performance-20261101/fft_test_1d",
+    "binary_sha256": "7cbba89304c6bd256023aca9fcdc370db9fd0d078e69b5b7c018a8389882f202",
+    "identity_binary": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/measurement/EXP-131-official-full-performance-20261101/device_identity",
+    "identity_binary_sha256": "c210e3db10d95706ffd328bdbfbbfc5e74d7beb8dad92716d86df6c6991e9a08"
+  },
+  "post_build_validation": {
+    "script": "/public/home/zhangkewei/zr/experiments/EXP-136/scripts/validate_packed_tr.py",
+    "sha256": "eee7f1d2d8e78df0ca0189a26af2c085870fdf2bca22082d0653d66c23007dc5",
+    "inputs": [
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-136/records/tasks-20261110/validation-cases.json",
+        "sha256": "65bc48330ac32f4e648b03cc31aff87614b70b18f833ecd46d7f297469a24b1c"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-136/records/tasks-20261110/validation-dependencies.json",
+        "sha256": "6fe876ed5e2600f43a411c3ef0dbff957344f68ea9bb0702e2087f18916dec57"
+      }
+    ]
+  },
+  "acceptance": "Validate strict error below 1e-9 and actual default packed TR launches. Two representative cases first."
+}
