@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-136",
+  "gpu_arch": "gfx936",
+  "run_id": "EXP-136-packed-tr-head-queue-20261110",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "00:30:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "dependency": "afterok:1085777"
+  },
+  "revalidated_measurement": {
+    "validation_arm": "candidate",
+    "validation_config": "/public/home/zhangkewei/zr/experiments/EXP-136/runs/EXP-136-packed-tr-head-validate-20261110/submit-manifest.json",
+    "validation_job_id": "1085777",
+    "measurement_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-136-packed-tr-head-performance-20261110.json",
+    "measurement_config_sha256": "f51dbcfdb6ae6fd51e71d80664cd34855346b740917b77065b232d5e713741ee"
+  }
+}
