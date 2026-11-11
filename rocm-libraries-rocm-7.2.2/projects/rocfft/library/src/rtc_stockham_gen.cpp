@@ -386,7 +386,7 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
             kernel = std::make_unique<StockhamKernelCR>(specs);
         else if(scheme == CS_KERNEL_STOCKHAM_BLOCK_RC)
         {
-            if(specs.real_io.role == RealBlockRole::PackedInverseRows)
+            if(specs.real_io.IsPackedInverseRows())
                 kernel=std::make_unique<StockhamKernelPackedInverseRows>(specs);
             else if(specs.real_io.role == RealBlockRole::FoldedSpectrumRows)
                 kernel=std::make_unique<StockhamKernelFoldedSpectrumRows>(specs);
@@ -528,6 +528,8 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
 
     if(specs.real_io.IsCCLocal() || specs.real_io.IsTRTRT())
         src += real_transform_device_helpers();
+    if(specs.real_io.role == RealBlockRole::PackedOddInverseRows)
+        src += real_odd_inverse_device_helpers();
 
     src += lds2reg->render();
     src += reg2lds->render();

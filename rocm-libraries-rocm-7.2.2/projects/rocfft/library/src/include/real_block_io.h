@@ -15,6 +15,7 @@ enum class RealBlockRole
     TransposeInput      = 8,
     TransposeMiddle     = 9,
     TransposeOutput     = 10,
+    PackedOddInverseRows = 11,
 };
 
 enum class RealBlockLoad
@@ -33,10 +34,14 @@ struct RealBlockIO
     size_t        columns = 0;
     size_t        rows    = 0;
 
+    bool IsPackedInverseRows() const
+    {
+        return role == RealBlockRole::PackedInverseRows || role == RealBlockRole::PackedOddInverseRows;
+    }
     bool IsCCLocal() const
     {
         return role == RealBlockRole::FoldedPackedColumns
-               || role == RealBlockRole::PackedInverseRows
+               || IsPackedInverseRows()
                || role == RealBlockRole::LocalPostColumns
                || role == RealBlockRole::FoldedSpectrumRows;
     }
@@ -54,8 +59,7 @@ struct RealBlockIO
     }
     bool IsOutputBoundary() const
     {
-        return role == RealBlockRole::PackedInverseRows
-               || role == RealBlockRole::FoldedSpectrumRows
+        return IsPackedInverseRows() || role == RealBlockRole::FoldedSpectrumRows
                || role == RealBlockRole::TransposeOutput;
     }
     bool HasBoundaryLargePhase() const
@@ -82,6 +86,13 @@ struct RealBlockIO
             return direction == -1 ? std::make_pair(columns / 2 + 1, rows)
                                    : std::make_pair(columns, rows / 2 + 1);
         return {rows, columns};
+    }
+    static bool CanUseSingleRowOutput(size_t length,
+                                      size_t last_factor,
+                                      size_t threads,
+                                      size_t rows_per_block)
+    {
+        return rows_per_block == 1 && last_factor && threads == length / last_factor;
     }
     // The native first-pass map covers lane+h*threads+w*(length/first_factor).
     // pass_io guards its final partial group; no power-of-two condition is needed.

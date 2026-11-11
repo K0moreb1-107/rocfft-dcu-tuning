@@ -17,15 +17,16 @@ struct StockhamKernelCCRealRows : StockhamKernelRC
     ArgumentList global_arguments() override
     {
         auto a = StockhamKernelRC::global_arguments();
-        a.append(phases);
+        if (io.role != RealBlockRole::PackedOddInverseRows)
+            a.append(phases);
         if (io.HasBoundaryLargePhase())
             a.append(boundary_phases);
         return a;
     }
     bool use_single_row_output() const
     {
-        return transforms_per_block == 1
-            && threads_per_transform == length / factors.back();
+        return RealBlockIO::CanUseSingleRowOutput(
+            length, factors.back(), threads_per_transform, transforms_per_block);
     }
     StatementList set_direct_to_from_registers() override
     {
@@ -91,8 +92,11 @@ struct StockhamKernelPackedInverseRows : StockhamKernelCCRealRows
                 active += ElseIf { j == length / 2,
                     { Assign { own, CallExpr { "real_inverse_middle", { p } } },
                         Assign { lds_complex[slot * length + j], own } } };
+            const auto preprocess = io.role == RealBlockRole::PackedOddInverseRows
+                ? Call { "real_pre_pair_odd", { scalar_type }, { p, q, j, own, other } }
+                : Call { "real_pre_pair", { scalar_type }, { p, q, phases[j], own, other } };
             active += Else { { Assign { q, LoadGlobal { buf, base + length - j } },
-                Call { "real_pre_pair", { scalar_type }, { p, q, phases[j], own, other } },
+                preprocess,
                 Assign { lds_complex[slot * length + j], own },
                 Assign { lds_complex[slot * length + length - j], other } } };
             a += If { row < static_cast<unsigned int>(io.columns), active };
@@ -193,11 +197,28 @@ struct StockhamKernelPackedInverseRows : StockhamKernelCCRealRows
                 Declaration { lane, thread_id % threads_per_transform } };
             s += pass_io(false, lane, [&](Expression j, unsigned int reg)
                 {
-                    Expression index = row + static_cast<unsigned int>(2 * io.columns) * j;
+                    const auto columns = static_cast<unsigned int>(io.columns);
+                    Expression index = row + 2 * columns * j;
+                    Expression imaginary_index = index + columns;
+                    if (io.role == RealBlockRole::PackedOddInverseRows)
+                    {
+                        // Odd samples wrap at (2*j + length) mod (2*length).
+                        // The middle register group is the only one that straddles the wrap.
+                        const auto middle = factors.back() / 2;
+                        Expression shifted = j + length / 2;
+                        if (reg > middle)
+                            shifted = shifted - length;
+                        else if (reg == middle)
+                        {
+                            const auto wrap_lane = (threads_per_transform + 1) / 2;
+                            shifted = Ternary { Expression { lane < wrap_lane },
+                                Expression { shifted }, Expression { shifted - length } };
+                        }
+                        imaginary_index = row + columns + 2 * columns * shifted;
+                    }
                     return StatementList {
                         StoreGlobal { real_pointer(buf), index, R[reg].x() },
-                        StoreGlobal { real_pointer(buf),
-                            index + static_cast<unsigned int>(io.columns), R[reg].y() } };
+                        StoreGlobal { real_pointer(buf), imaginary_index, R[reg].y() } };
                 });
             return s;
         }

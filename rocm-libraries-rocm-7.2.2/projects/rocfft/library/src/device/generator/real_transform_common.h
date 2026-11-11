@@ -26,7 +26,7 @@ struct RealTransformTypedIOVisitor : BaseVisitor
         auto y = x;
         y.typed_real_io = true;
         y.user_boundary = io.IsOutputBoundary();
-        y.real_boundary = io.role == RealBlockRole::PackedInverseRows
+        y.real_boundary = io.IsPackedInverseRows()
                           || (io.role == RealBlockRole::TransposeOutput && direction == 1);
         return { y };
     }
@@ -155,6 +155,32 @@ template <typename T> __device__ __forceinline__ T real_inverse_endpoints(T p)
 template <typename T> __device__ __forceinline__ T real_inverse_middle(T p)
 {
     return T { 2 * p.x, -2 * p.y };
+}
+)src";
+}
+
+inline std::string real_odd_inverse_device_helpers()
+{
+    return R"src(
+__device__ __forceinline__ double real_xor_sign(double value, unsigned long long mask)
+{
+    unsigned long long bits;
+    __builtin_memcpy(&bits, &value, sizeof(bits));
+    bits ^= mask;
+    __builtin_memcpy(&value, &bits, sizeof(value));
+    return value;
+}
+
+template <typename T>
+__device__ __forceinline__ void real_pre_pair_odd(T p, T q, unsigned int index, T& own, T& other)
+{
+    // The sum of the even and odd spectra does not depend on their order.
+    // For the difference, odd indices exchange the two spectra.
+    const auto sign = static_cast<unsigned long long>(index & 1u) << 63;
+    const auto sx = p.x + q.x, sy = p.y - q.y;
+    const auto dx = real_xor_sign(p.x - q.x, sign), dy = real_xor_sign(p.y + q.y, sign);
+    own = T { sx - dy, sy + dx };
+    other = T { sx + dy, dx - sy };
 }
 )src";
 }

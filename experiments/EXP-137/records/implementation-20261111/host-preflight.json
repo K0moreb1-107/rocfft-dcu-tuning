@@ -1,0 +1,169 @@
+{
+  "reference": "EXP-136",
+  "architecture": "gfx936",
+  "unchanged_sources": 12,
+  "checked_math_cases": 18,
+  "max_relative_l2": 7.01187e-17,
+  "offline_compiles": [
+    {
+      "N": 320000,
+      "Q": 625,
+      "WGS": 125,
+      "variant": "baseline",
+      "callbacks": false,
+      "metadata": {
+        "vgpr_count": 49,
+        "sgpr_count": 19,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 21,
+        "fp64_arithmetic": 230,
+        "vector_xor": 0,
+        "barriers": 7
+      },
+      "generated_sha256": "6552501c995c332d1aa1bd7194abaf009042497bc1d9d113d1048c247f71c808"
+    },
+    {
+      "N": 320000,
+      "Q": 625,
+      "WGS": 125,
+      "variant": "baseline",
+      "callbacks": true,
+      "metadata": {
+        "vgpr_count": 80,
+        "sgpr_count": 58,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 21,
+        "fp64_arithmetic": 249,
+        "vector_xor": 0,
+        "barriers": 7
+      },
+      "generated_sha256": "9ac5ed3b334d5d18a4743a7f41de2b3f0a1958778b041516e469e775a189a68c"
+    },
+    {
+      "N": 320000,
+      "Q": 625,
+      "WGS": 125,
+      "variant": "odd",
+      "callbacks": false,
+      "metadata": {
+        "vgpr_count": 49,
+        "sgpr_count": 19,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 18,
+        "fp64_arithmetic": 218,
+        "vector_xor": 6,
+        "barriers": 7
+      },
+      "generated_sha256": "0f59cd0724fd8c834fa4146741cce048b5b2db051f434f30a1ac0309468c109c"
+    },
+    {
+      "N": 320000,
+      "Q": 625,
+      "WGS": 125,
+      "variant": "odd",
+      "callbacks": true,
+      "metadata": {
+        "vgpr_count": 91,
+        "sgpr_count": 60,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 18,
+        "fp64_arithmetic": 237,
+        "vector_xor": 6,
+        "barriers": 7
+      },
+      "generated_sha256": "25f755d816ec94e1270b3a916fce7edece6d3f5b3393100f00764cd53e21da29"
+    },
+    {
+      "N": 1362944,
+      "Q": 1331,
+      "WGS": 121,
+      "variant": "baseline",
+      "callbacks": false,
+      "metadata": {
+        "vgpr_count": 111,
+        "sgpr_count": 39,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 38,
+        "fp64_arithmetic": 634,
+        "vector_xor": 0,
+        "barriers": 5
+      },
+      "generated_sha256": "8ebfb02ccfe26cb952b26595f3fd976acc5a68241b49457360f67ceda429dc69"
+    },
+    {
+      "N": 1362944,
+      "Q": 1331,
+      "WGS": 121,
+      "variant": "baseline",
+      "callbacks": true,
+      "metadata": {
+        "vgpr_count": 128,
+        "sgpr_count": 58,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 38,
+        "fp64_arithmetic": 677,
+        "vector_xor": 0,
+        "barriers": 5
+      },
+      "generated_sha256": "d1f5376fcc1a3b32b888d61d6ad6e356e14875d3fd80c71496b8e1c651f9ad98"
+    },
+    {
+      "N": 1362944,
+      "Q": 1331,
+      "WGS": 121,
+      "variant": "odd",
+      "callbacks": false,
+      "metadata": {
+        "vgpr_count": 112,
+        "sgpr_count": 39,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 32,
+        "fp64_arithmetic": 610,
+        "vector_xor": 12,
+        "barriers": 5
+      },
+      "generated_sha256": "1f5e146efba17300fcac9410a8e52a6ea9716c2e0129fbd3fa061a39e6de008a"
+    },
+    {
+      "N": 1362944,
+      "Q": 1331,
+      "WGS": 121,
+      "variant": "odd",
+      "callbacks": true,
+      "metadata": {
+        "vgpr_count": 139,
+        "sgpr_count": 60,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 32,
+        "fp64_arithmetic": 653,
+        "vector_xor": 12,
+        "barriers": 5
+      },
+      "generated_sha256": "62c0ac4d2f69db7de20bdc64bcaf70aca151141d4699c5169c610ee99584049e"
+    }
+  ]
+}

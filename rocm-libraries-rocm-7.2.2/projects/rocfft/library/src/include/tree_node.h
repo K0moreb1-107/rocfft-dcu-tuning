@@ -588,7 +588,7 @@ std::optional<RealBufferView> GetPhysicalOutputBufferView() const
         return RealBufferView{{real_io.n / 2 + (direction == -1 ? 1 : 0)}, {1}, oDist};
     if(real_io.role == RealBlockRole::FoldedPackedColumns)
         return RealBufferView { { real_io.columns, real_io.rows }, { real_io.rows, 1 }, oDist };
-    if(real_io.role == RealBlockRole::PackedInverseRows)
+    if(real_io.IsPackedInverseRows())
         return RealBufferView { { real_io.n / 2 }, { 1 }, oDist };
     if(real_io.role == RealBlockRole::FoldedSpectrumRows)
         return RealBufferView { { real_io.n / 2 + 1 }, { 1 }, oDist };

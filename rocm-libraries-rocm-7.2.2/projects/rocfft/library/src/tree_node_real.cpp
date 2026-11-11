@@ -297,11 +297,23 @@ bool RealTransEvenNode::TryBuildCCLocalTree(const TreeNode& cfft, size_t n)
     last->real_io = io;
     last->real_io.role
         = inverse ? RealBlockRole::PackedInverseRows : RealBlockRole::FoldedSpectrumRows;
+    if(inverse && q % 2)
+    {
+        // A single row per block always uses the aligned SBRC entry.
+        const auto rc = pool.get_kernel(FMKey(q, precision, CS_KERNEL_STOCKHAM_BLOCK_RC, TILE_ALIGNED));
+        if(!rc.factors.empty()
+           && RealBlockIO::CanUseSingleRowOutput(
+               q, rc.factors.back(), rc.threads_per_transform[0], rc.transforms_per_block))
+            last->real_io.role = RealBlockRole::PackedOddInverseRows;
+    }
     last->allowInplace = false;
     last->allowedOutBuf = OB_USER_OUT;
     last->allowedOutArrayTypes = { rocfft_array_type_complex_interleaved };
-    last->comments.push_back(
-        inverse ? "EXP128 row-local real pre" : "EXP128 folded half spectrum and terminal row");
+    if(last->real_io.role == RealBlockRole::PackedOddInverseRows)
+        last->comments.push_back("EXP137 odd row-local real pre");
+    else
+        last->comments.push_back(
+            inverse ? "EXP128 row-local real pre" : "EXP128 folded half spectrum and terminal row");
     childNodes.emplace_back(std::move(first));
     childNodes.emplace_back(std::move(last));
     cc_local_pipeline = true;

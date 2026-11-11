@@ -150,13 +150,14 @@ RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&   
         {
         case RealBlockRole::FoldedPackedColumns:
         case RealBlockRole::PackedInverseRows:
+        case RealBlockRole::PackedOddInverseRows:
         case RealBlockRole::LocalPostColumns:
         case RealBlockRole::FoldedSpectrumRows:
             specs->direct_to_from_reg             = true;
             specs->static_initial_reg_load        = true;
             specs->static_initial_reg_load_linear = pool_scheme == CS_KERNEL_STOCKHAM_BLOCK_RC;
             specs->real_io.load                   = RealBlockLoad::Registers;
-            if(node.real_io.role == RealBlockRole::PackedInverseRows
+            if(node.real_io.IsPackedInverseRows()
                && !RealBlockIO::CanRegisterPre(
                    specs->length, specs->factors.front(), specs->threads_per_transform))
                 specs->real_io.load = RealBlockLoad::LDS;
