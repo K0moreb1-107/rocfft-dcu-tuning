@@ -1,0 +1,17 @@
+{
+  "job": "1096527",
+  "argv": [
+    "sbatch",
+    "--parsable",
+    "--chdir=/public/home/zhangkewei/zr",
+    "--output=/public/home/zhangkewei/zr/experiments/EXP-137/runs/EXP-137-cc-odd-inverse-rows-build-20261111/logs/slurm_%j.out",
+    "--error=/public/home/zhangkewei/zr/experiments/EXP-137/runs/EXP-137-cc-odd-inverse-rows-build-20261111/logs/slurm_%j.err",
+    "--cpus-per-task=16",
+    "--partition=hx1hdnormal01",
+    "--time=02:00:00",
+    "--exclude=a01r4n05",
+    "/public/home/zhangkewei/zr/jobs/workspace_task.slurm",
+    "build",
+    "/public/home/zhangkewei/zr/experiments/EXP-137/runs/EXP-137-cc-odd-inverse-rows-build-20261111/submit-manifest.json"
+  ]
+}
