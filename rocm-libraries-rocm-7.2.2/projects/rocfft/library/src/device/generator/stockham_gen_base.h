@@ -504,15 +504,10 @@ struct StockhamKernel : public StockhamGeneratorSpecs
            || precisions.front() != rocfft_precision_double)
             return false;
 
-        if(half_lds && workgroup_size == 256
-           && (matches_kernel_shape(256, 32, {8, 4, 8})
-               || matches_kernel_shape(512, 64, {8, 8, 8})
-               || matches_kernel_shape(1024, 64, {8, 8, 4, 4})))
-            return true;
-
-        return sbrc_ordinary_twiddle_recurrence && scheme == "CS_KERNEL_STOCKHAM_BLOCK_RC"
-               && static_initial_reg_load && workgroup_size == 512
-               && matches_kernel_shape(512, 128, {8, 8, 8});
+        return half_lds && workgroup_size == 256
+               && (matches_kernel_shape(256, 32, {8, 4, 8})
+                   || matches_kernel_shape(512, 64, {8, 8, 8})
+                   || matches_kernel_shape(1024, 64, {8, 8, 4, 4}));
     }
 
     // The "stacked" twiddle table starts at the second factor, since

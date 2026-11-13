@@ -175,20 +175,6 @@ RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&   
             break;
         }
 
-        // This exact map already satisfies the static-load geometry.  CC-local
-        // kernels retain the ordinary recurrence selected before overriding loads.
-        if(ordinary_sbrc && specs->length == 512
-           && specs->workgroup_size == 512 && specs->threads_per_transform == 128
-           && specs->factors == std::vector<unsigned int>{8, 8, 8})
-        {
-            const TreeNode* plan_root = &node;
-            while(plan_root->parent != nullptr)
-                plan_root = plan_root->parent;
-            specs->sbrc_ordinary_twiddle_recurrence
-                = plan_root->dimension == 1 && plan_root->length.size() == 1
-                  && plan_root->length.front() == 131072;
-        }
-
         if(node.isPartialPassEnabled())
         {
             pp_params.off_dim     = node.ppOffDim;

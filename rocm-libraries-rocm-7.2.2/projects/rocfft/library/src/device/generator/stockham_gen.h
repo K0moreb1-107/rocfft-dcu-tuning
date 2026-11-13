@@ -58,7 +58,6 @@ struct StockhamGeneratorSpecs
     bool         direct_to_from_reg    = false;
     bool         static_initial_reg_load = false;
     bool         static_initial_reg_load_linear = false;
-    bool         sbrc_ordinary_twiddle_recurrence = false;
     bool         packed_tr_input = false;
     // dimension of the kernel - 0 if the generated kernel accepts a
     // 'dim' argument at runtime; otherwise the dimension is
