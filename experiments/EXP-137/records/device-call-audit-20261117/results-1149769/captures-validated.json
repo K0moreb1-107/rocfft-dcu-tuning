@@ -1,0 +1,1005 @@
+{
+  "complete": true,
+  "job_id": "1149769",
+  "source_commit": "d6561377da1943dc63111ed025a7151d47b025d1",
+  "gpu": {
+    "count": 1,
+    "uuid": "30303134633035323431366132313231",
+    "arch": "gfx936:sramecc+:xnack-",
+    "runtime_version": 60326113,
+    "driver_version": 60326113
+  },
+  "cases": [
+    {
+      "N": 4913,
+      "func": "z2z_1d",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2z_1d-4913/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_L1D_CC"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_17_factors_17_wgs_120_tpt_1_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned",
+        "fft_rtc_back_len_17_factors_17_wgs_120_tpt_1_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned_CB",
+        "fft_rtc_back_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase5_3step_dirReg",
+        "fft_rtc_back_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase5_3step_dirReg_CB",
+        "fft_rtc_fwd_len_17_factors_17_wgs_120_tpt_1_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned",
+        "fft_rtc_fwd_len_17_factors_17_wgs_120_tpt_1_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned_CB",
+        "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase5_3step_dirReg",
+        "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase5_3step_dirReg_CB",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2z_1d",
+        "N": "4913",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "3.3306690738754696e-16",
+        "err_b": "8.7512497604980022e-16"
+      },
+      "status": "captured"
+    },
+    {
+      "N": 16807,
+      "func": "z2z_1d",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2z_1d-16807/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_L1D_CC"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_twdbase5_3step_dirReg",
+        "fft_rtc_back_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_twdbase5_3step_dirReg_CB",
+        "fft_rtc_back_len_49_factors_7_7_wgs_196_tpt_7_dp_op_CI_CI_unitstride_sbrc_unaligned",
+        "fft_rtc_back_len_49_factors_7_7_wgs_196_tpt_7_dp_op_CI_CI_unitstride_sbrc_unaligned_CB",
+        "fft_rtc_fwd_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_twdbase5_3step_dirReg",
+        "fft_rtc_fwd_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_twdbase5_3step_dirReg_CB",
+        "fft_rtc_fwd_len_49_factors_7_7_wgs_196_tpt_7_dp_op_CI_CI_unitstride_sbrc_unaligned",
+        "fft_rtc_fwd_len_49_factors_7_7_wgs_196_tpt_7_dp_op_CI_CI_unitstride_sbrc_unaligned_CB",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2z_1d",
+        "N": "16807",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "5.5511151231257827e-16",
+        "err_b": "1.5126549167348463e-15"
+      },
+      "status": "captured"
+    },
+    {
+      "N": 34969,
+      "func": "z2z_1d",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2z_1d-34969/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_L1D_CC"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_121_factors_11_11_wgs_121_tpt_11_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned",
+        "fft_rtc_back_len_121_factors_11_11_wgs_121_tpt_11_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned_CB",
+        "fft_rtc_back_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg",
+        "fft_rtc_back_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg_CB",
+        "fft_rtc_fwd_len_121_factors_11_11_wgs_121_tpt_11_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned",
+        "fft_rtc_fwd_len_121_factors_11_11_wgs_121_tpt_11_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned_CB",
+        "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg",
+        "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg_CB",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2z_1d",
+        "N": "34969",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "3.3306690738754696e-16",
+        "err_b": "1.1830141540802469e-15"
+      },
+      "status": "captured"
+    },
+    {
+      "N": 50176,
+      "func": "z2z_1d",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2z_1d-50176/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_L1D_CC"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_1024_factors_8_8_4_4_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_2step_dirReg",
+        "fft_rtc_back_len_1024_factors_8_8_4_4_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_2step_dirReg_CB",
+        "fft_rtc_back_len_49_factors_7_7_wgs_196_tpt_7_dp_op_CI_CI_unitstride_sbrc_unaligned",
+        "fft_rtc_back_len_49_factors_7_7_wgs_196_tpt_7_dp_op_CI_CI_unitstride_sbrc_unaligned_CB",
+        "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_2step_dirReg",
+        "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_2step_dirReg_CB",
+        "fft_rtc_fwd_len_49_factors_7_7_wgs_196_tpt_7_dp_op_CI_CI_unitstride_sbrc_unaligned",
+        "fft_rtc_fwd_len_49_factors_7_7_wgs_196_tpt_7_dp_op_CI_CI_unitstride_sbrc_unaligned_CB",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2z_1d",
+        "N": "50176",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "4.4408920985006262e-16",
+        "err_b": "1.4186569880549522e-15"
+      },
+      "status": "captured"
+    },
+    {
+      "N": 65536,
+      "func": "z2z_1d",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2z_1d-65536/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_L1D_CC"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_aligned",
+        "fft_rtc_back_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_aligned_CB",
+        "fft_rtc_back_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_2step_dirReg",
+        "fft_rtc_back_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_2step_dirReg_CB",
+        "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_aligned",
+        "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_aligned_CB",
+        "fft_rtc_fwd_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_2step_dirReg",
+        "fft_rtc_fwd_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_2step_dirReg_CB",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2z_1d",
+        "N": "65536",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "4.4408920985006262e-16",
+        "err_b": "1.7330320340882487e-15"
+      },
+      "status": "captured"
+    },
+    {
+      "N": 65537,
+      "func": "z2z_1d",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2z_1d-65537/native.db",
+      "schemes": [
+        "CS_BLUESTEIN",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_L1D_CC"
+      ],
+      "kernels": [
+        "chirp_gen_dp",
+        "fft_rtc_back_len_100_factors_5_5_4_wgs_200_tpt_25_halfLds_dp_op_CI_CI_sbcc_fwd_chirp_mul_twdbase8_3step_dirReg",
+        "fft_rtc_back_len_100_factors_5_5_4_wgs_200_tpt_25_halfLds_dp_op_CI_CI_sbcc_fwd_chirp_mul_twdbase8_3step_dirReg_CB",
+        "fft_rtc_back_len_100_factors_5_5_4_wgs_200_tpt_25_halfLds_dp_op_CI_CI_sbcc_fwd_chirp_twdbase8_3step_dirReg",
+        "fft_rtc_back_len_100_factors_5_5_4_wgs_200_tpt_25_halfLds_dp_op_CI_CI_sbcc_inv_chirp_mul_twdbase8_3step_dirReg",
+        "fft_rtc_back_len_1331_factors_11_11_11_wgs_121_tpt_121_dim_2_dp_op_CI_CI_unitstride_sbrc_fwd_chirp_aligned",
+        "fft_rtc_back_len_1331_factors_11_11_11_wgs_121_tpt_121_dim_2_dp_op_CI_CI_unitstride_sbrc_fwd_chirp_mul_aligned",
+        "fft_rtc_back_len_1331_factors_11_11_11_wgs_121_tpt_121_dim_2_dp_op_CI_CI_unitstride_sbrc_inv_chirp_mul_aligned",
+        "fft_rtc_back_len_1331_factors_11_11_11_wgs_121_tpt_121_dim_2_dp_op_CI_CI_unitstride_sbrc_inv_chirp_mul_aligned_CB",
+        "fft_rtc_fwd_len_100_factors_5_5_4_wgs_200_tpt_25_halfLds_dp_op_CI_CI_sbcc_fwd_chirp_mul_twdbase8_3step_dirReg",
+        "fft_rtc_fwd_len_100_factors_5_5_4_wgs_200_tpt_25_halfLds_dp_op_CI_CI_sbcc_fwd_chirp_mul_twdbase8_3step_dirReg_CB",
+        "fft_rtc_fwd_len_100_factors_5_5_4_wgs_200_tpt_25_halfLds_dp_op_CI_CI_sbcc_fwd_chirp_twdbase8_3step_dirReg",
+        "fft_rtc_fwd_len_100_factors_5_5_4_wgs_200_tpt_25_halfLds_dp_op_CI_CI_sbcc_inv_chirp_mul_twdbase8_3step_dirReg",
+        "fft_rtc_fwd_len_1331_factors_11_11_11_wgs_121_tpt_121_dim_2_dp_op_CI_CI_unitstride_sbrc_fwd_chirp_aligned",
+        "fft_rtc_fwd_len_1331_factors_11_11_11_wgs_121_tpt_121_dim_2_dp_op_CI_CI_unitstride_sbrc_fwd_chirp_mul_aligned",
+        "fft_rtc_fwd_len_1331_factors_11_11_11_wgs_121_tpt_121_dim_2_dp_op_CI_CI_unitstride_sbrc_inv_chirp_mul_aligned",
+        "fft_rtc_fwd_len_1331_factors_11_11_11_wgs_121_tpt_121_dim_2_dp_op_CI_CI_unitstride_sbrc_inv_chirp_mul_aligned_CB",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2z_1d",
+        "N": "65537",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "1.8873791418627661e-15",
+        "err_b": "2.6453000668678422e-15"
+      },
+      "status": "captured"
+    },
+    {
+      "N": 78125,
+      "func": "z2z_1d",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2z_1d-78125/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_L1D_CC"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_125_factors_5_5_5_wgs_400_tpt_25_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+        "fft_rtc_back_len_125_factors_5_5_5_wgs_400_tpt_25_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg_CB",
+        "fft_rtc_back_len_625_factors_5_5_5_5_wgs_125_tpt_125_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned",
+        "fft_rtc_back_len_625_factors_5_5_5_5_wgs_125_tpt_125_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned_CB",
+        "fft_rtc_fwd_len_125_factors_5_5_5_wgs_400_tpt_25_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+        "fft_rtc_fwd_len_125_factors_5_5_5_wgs_400_tpt_25_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg_CB",
+        "fft_rtc_fwd_len_625_factors_5_5_5_5_wgs_125_tpt_125_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned",
+        "fft_rtc_fwd_len_625_factors_5_5_5_5_wgs_125_tpt_125_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned_CB",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2z_1d",
+        "N": "78125",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "3.3306690738754696e-16",
+        "err_b": "1.3400923256707965e-15"
+      },
+      "status": "captured"
+    },
+    {
+      "N": 87808,
+      "func": "z2z_1d",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2z_1d-87808/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_L1D_CC"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_unaligned",
+        "fft_rtc_back_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_unaligned_CB",
+        "fft_rtc_back_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg",
+        "fft_rtc_back_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg_CB",
+        "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_unaligned",
+        "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_unaligned_CB",
+        "fft_rtc_fwd_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg",
+        "fft_rtc_fwd_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg_CB",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2z_1d",
+        "N": "87808",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "3.3306690738754696e-16",
+        "err_b": "1.7472666225413335e-15"
+      },
+      "status": "captured"
+    },
+    {
+      "N": 131072,
+      "func": "z2z_1d",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2z_1d-131072/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_L1D_CC"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+        "fft_rtc_back_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg_CB",
+        "fft_rtc_back_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned",
+        "fft_rtc_back_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned_CB",
+        "fft_rtc_fwd_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+        "fft_rtc_fwd_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg_CB",
+        "fft_rtc_fwd_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned",
+        "fft_rtc_fwd_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned_CB",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2z_1d",
+        "N": "131072",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "5.5511151231257827e-16",
+        "err_b": "2.2090158393474914e-15"
+      },
+      "status": "captured"
+    },
+    {
+      "N": 262144,
+      "func": "z2z_1d",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2z_1d-262144/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_L1D_CC"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_512_factors_8_8_8_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+        "fft_rtc_back_len_512_factors_8_8_8_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg_CB",
+        "fft_rtc_back_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned",
+        "fft_rtc_back_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned_CB",
+        "fft_rtc_fwd_len_512_factors_8_8_8_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+        "fft_rtc_fwd_len_512_factors_8_8_8_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg_CB",
+        "fft_rtc_fwd_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned",
+        "fft_rtc_fwd_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned_CB",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2z_1d",
+        "N": "262144",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "5.5511151231257827e-16",
+        "err_b": "2.0447208130534136e-15"
+      },
+      "status": "captured"
+    },
+    {
+      "N": 1048576,
+      "func": "z2z_1d",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2z_1d-1048576/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_L1D_CC"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_1024_factors_8_8_4_4_wgs_256_tpt_128_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned",
+        "fft_rtc_back_len_1024_factors_8_8_4_4_wgs_256_tpt_128_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned_CB",
+        "fft_rtc_back_len_1024_factors_8_8_4_4_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+        "fft_rtc_back_len_1024_factors_8_8_4_4_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg_CB",
+        "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_128_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned",
+        "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_128_dim_2_dp_op_CI_CI_unitstride_sbrc_aligned_CB",
+        "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+        "fft_rtc_fwd_len_1024_factors_8_8_4_4_wgs_256_tpt_64_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg_CB",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2z_1d",
+        "N": "1048576",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "4.4408920985006262e-16",
+        "err_b": "1.5497978309074865e-15"
+      },
+      "status": "captured"
+    },
+    {
+      "N": 33614,
+      "func": "d2z_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/d2z_1d-33614/native.db",
+      "schemes": [
+        "CS_KERNEL_R_TO_CMPLX",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_L1D_CC",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_fwd_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_twdbase5_3step_dirReg",
+        "fft_rtc_fwd_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_twdbase5_3step_dirReg_CBr2c",
+        "fft_rtc_fwd_len_49_factors_7_7_wgs_196_tpt_7_dp_op_CI_CI_unitstride_sbrc_unaligned",
+        "r2c_even_post_dim1_dp_CI_CI",
+        "r2c_even_post_dim1_dp_CI_CI_CB",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "d2z_1d",
+        "N": "33614",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "1.1102230246251565e-16",
+        "err_b": "-1"
+      }
+    },
+    {
+      "N": 69938,
+      "func": "d2z_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/d2z_1d-69938/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_fwd_len_121_factors_11_11_wgs_121_tpt_11_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned_CB_cc_local_v6_role7_C289_Q121_N69938_reg",
+        "fft_rtc_fwd_len_121_factors_11_11_wgs_121_tpt_11_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned_cc_local_v6_role7_C289_Q121_N69938_reg",
+        "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_dirReg_CBr2c_cc_local_v6_role6_C289_Q121_complex_exchange_N69938_reg",
+        "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_dirReg_cc_local_v6_role6_C289_Q121_complex_exchange_N69938_reg",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "d2z_1d",
+        "N": "69938",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "2.2204460492503131e-16",
+        "err_b": "-1"
+      }
+    },
+    {
+      "N": 131072,
+      "func": "d2z_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/d2z_1d-131072/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_aligned_CB_cc_local_v6_role7_C256_Q256_N131072_reg",
+        "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_aligned_cc_local_v6_role7_C256_Q256_N131072_reg",
+        "fft_rtc_fwd_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_dirReg_CBr2c_cc_local_v6_role6_C256_Q256_scalar_exchange_N131072_reg",
+        "fft_rtc_fwd_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_dirReg_cc_local_v6_role6_C256_Q256_scalar_exchange_N131072_reg",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "d2z_1d",
+        "N": "131072",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "2.2204460492503131e-16",
+        "err_b": "-1"
+      }
+    },
+    {
+      "N": 175616,
+      "func": "d2z_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/d2z_1d-175616/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_unaligned_CB_cc_local_v6_role7_C343_Q256_N175616_reg",
+        "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_unaligned_cc_local_v6_role7_C343_Q256_N175616_reg",
+        "fft_rtc_fwd_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_dirReg_CBr2c_cc_local_v6_role6_C343_Q256_complex_exchange_N175616_reg",
+        "fft_rtc_fwd_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_dirReg_cc_local_v6_role6_C343_Q256_complex_exchange_N175616_reg",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "d2z_1d",
+        "N": "175616",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "2.2204460492503131e-16",
+        "err_b": "-1"
+      }
+    },
+    {
+      "N": 262144,
+      "func": "d2z_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/d2z_1d-262144/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_fwd_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_dirReg_CBr2c_cc_local_v6_role6_C256_Q512_scalar_exchange_N262144_reg",
+        "fft_rtc_fwd_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_dirReg_cc_local_v6_role6_C256_Q512_scalar_exchange_N262144_reg",
+        "fft_rtc_fwd_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned_CB_cc_local_v6_role7_C256_Q512_N262144_reg",
+        "fft_rtc_fwd_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned_cc_local_v6_role7_C256_Q512_N262144_reg",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "d2z_1d",
+        "N": "262144",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "2.2204460492503131e-16",
+        "err_b": "-1"
+      }
+    },
+    {
+      "N": 2387718,
+      "func": "d2z_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/d2z_1d-2387718/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM",
+        "CS_KERNEL_TRANSPOSE",
+        "CS_L1D_TRTRT",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_fwd_len_1377_factors_17_3_9_3_wgs_51_tpt_51_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "fft_rtc_fwd_len_867_factors_17_17_3_wgs_51_tpt_51_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_CB_grid1D_trtrt_real_v1_role10_fwd_N2387718_L867_R1377",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_CBr2c_grid1D_trtrt_real_v1_role8_fwd_N2387718_L867_R1377",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_grid1D_trtrt_real_v1_role10_fwd_N2387718_L867_R1377",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_grid1D_trtrt_real_v1_role8_fwd_N2387718_L867_R1377",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd_grid1D_trtrt_real_v1_role9_fwd_N2387718_L867_R1377",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "d2z_1d",
+        "N": "2387718",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "3.3306690738754696e-16",
+        "err_b": "-1"
+      }
+    },
+    {
+      "N": 5916064,
+      "func": "d2z_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/d2z_1d-5916064/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM",
+        "CS_KERNEL_TRANSPOSE",
+        "CS_L1D_TRTRT",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_fwd_len_1232_factors_2_2_2_2_11_7_wgs_176_tpt_176_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "fft_rtc_fwd_len_2401_factors_7_7_7_7_wgs_49_tpt_49_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_CB_grid1D_trtrt_real_v1_role10_fwd_N5916064_L1232_R2401",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_CBr2c_grid1D_trtrt_real_v1_role8_fwd_N5916064_L1232_R2401",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_grid1D_trtrt_real_v1_role10_fwd_N5916064_L1232_R2401",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_grid1D_trtrt_real_v1_role8_fwd_N5916064_L1232_R2401",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd_grid1D_trtrt_real_v1_role9_fwd_N5916064_L1232_R2401",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "d2z_1d",
+        "N": "5916064",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "5.5511151231257827e-16",
+        "err_b": "-1"
+      }
+    },
+    {
+      "N": 33614,
+      "func": "z2d_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2d_1d-33614/native.db",
+      "schemes": [
+        "CS_KERNEL_CMPLX_TO_R",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_L1D_CC",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "c2r_even_pre_dim1_dp_CI_CI",
+        "c2r_even_pre_dim1_dp_CI_CI_CB",
+        "fft_rtc_back_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_twdbase5_3step_dirReg",
+        "fft_rtc_back_len_49_factors_7_7_wgs_196_tpt_7_dp_op_CI_CI_unitstride_sbrc_unaligned",
+        "fft_rtc_back_len_49_factors_7_7_wgs_196_tpt_7_dp_op_CI_CI_unitstride_sbrc_unaligned_CBc2r",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2d_1d",
+        "N": "33614",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "3.5527136788005009e-15",
+        "err_b": "-1"
+      }
+    },
+    {
+      "N": 69938,
+      "func": "z2d_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2d_1d-69938/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_121_factors_11_11_wgs_121_tpt_11_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned_CBc2r_cc_local_v6_role5_C289_Q121_N69938_lds",
+        "fft_rtc_back_len_121_factors_11_11_wgs_121_tpt_11_dim_2_dp_op_CI_CI_unitstride_sbrc_unaligned_cc_local_v6_role5_C289_Q121_N69938_lds",
+        "fft_rtc_back_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg_CB_cc_local_v6_role4_C289_Q121_N69938_reg",
+        "fft_rtc_back_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg_cc_local_v6_role4_C289_Q121_N69938_reg",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2d_1d",
+        "N": "69938",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "1.9243865760169379e-15",
+        "err_b": "-1"
+      }
+    },
+    {
+      "N": 131072,
+      "func": "z2d_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2d_1d-131072/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_aligned_CBc2r_cc_local_v6_role5_C256_Q256_N131072_reg",
+        "fft_rtc_back_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_aligned_cc_local_v6_role5_C256_Q256_N131072_reg",
+        "fft_rtc_back_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg_CB_cc_local_v6_role4_C256_Q256_N131072_reg",
+        "fft_rtc_back_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg_cc_local_v6_role4_C256_Q256_N131072_reg",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2d_1d",
+        "N": "131072",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "2.2204460492503131e-15",
+        "err_b": "-1"
+      }
+    },
+    {
+      "N": 175616,
+      "func": "z2d_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2d_1d-175616/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_unaligned_CBc2r_cc_local_v6_role5_C343_Q256_N175616_reg",
+        "fft_rtc_back_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_unaligned_cc_local_v6_role5_C343_Q256_N175616_reg",
+        "fft_rtc_back_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg_CB_cc_local_v6_role4_C343_Q256_N175616_reg",
+        "fft_rtc_back_len_343_factors_7_7_7_wgs_245_tpt_49_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg_cc_local_v6_role4_C343_Q256_N175616_reg",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2d_1d",
+        "N": "175616",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "2.8125649957170631e-15",
+        "err_b": "-1"
+      }
+    },
+    {
+      "N": 262144,
+      "func": "z2d_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2d_1d-262144/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg_CB_cc_local_v6_role4_C256_Q512_N262144_reg",
+        "fft_rtc_back_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg_cc_local_v6_role4_C256_Q512_N262144_reg",
+        "fft_rtc_back_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned_CBc2r_cc_local_v6_role5_C256_Q512_N262144_reg",
+        "fft_rtc_back_len_512_factors_8_8_8_wgs_512_tpt_128_dp_op_CI_CI_unitstride_sbrc_aligned_cc_local_v6_role5_C256_Q512_N262144_reg",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2d_1d",
+        "N": "262144",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "1.9243865760169379e-15",
+        "err_b": "-1"
+      }
+    },
+    {
+      "N": 2387718,
+      "func": "z2d_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2d_1d-2387718/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM",
+        "CS_KERNEL_TRANSPOSE",
+        "CS_L1D_TRTRT",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_1377_factors_17_3_9_3_wgs_51_tpt_51_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "fft_rtc_back_len_867_factors_17_17_3_wgs_51_tpt_51_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_CB_grid1D_trtrt_real_v1_role8_back_N2387718_L867_R1377",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_CBc2r_grid1D_trtrt_real_v1_role10_back_N2387718_L867_R1377",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_grid1D_trtrt_real_v1_role10_back_N2387718_L867_R1377",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_grid1D_trtrt_real_v1_role8_back_N2387718_L867_R1377",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_back_grid1D_trtrt_real_v1_role9_back_N2387718_L867_R1377",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2d_1d",
+        "N": "2387718",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "2.8125649957170631e-15",
+        "err_b": "-1"
+      }
+    },
+    {
+      "N": 5916064,
+      "func": "z2d_1d",
+      "status": "captured",
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2d_1d-5916064/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM",
+        "CS_KERNEL_TRANSPOSE",
+        "CS_L1D_TRTRT",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_1232_factors_2_2_2_2_11_7_wgs_176_tpt_176_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+        "fft_rtc_back_len_2401_factors_7_7_7_7_wgs_49_tpt_49_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_CB_grid1D_trtrt_real_v1_role8_back_N5916064_L1232_R2401",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_CBc2r_grid1D_trtrt_real_v1_role10_back_N5916064_L1232_R2401",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_grid1D_trtrt_real_v1_role10_back_N5916064_L1232_R2401",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_grid1D_trtrt_real_v1_role8_back_N5916064_L1232_R2401",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_back_grid1D_trtrt_real_v1_role9_back_N5916064_L1232_R2401",
+        "twiddle_gen_N_dp",
+        "twiddle_gen_large_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "numerical": {
+        "func": "z2d_1d",
+        "N": "5916064",
+        "batch": "1",
+        "check": "PASS",
+        "err_a": "3.9968028886505635e-15",
+        "err_b": "-1"
+      }
+    },
+    {
+      "length": [
+        64,
+        64
+      ],
+      "type": 0,
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/64-64-type-0/native.db",
+      "schemes": [
+        "CS_2D_RC",
+        "CS_KERNEL_STOCKHAM",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC"
+      ],
+      "kernels": [
+        "fft_rtc_fwd_len_64_factors_4_4_4_wgs_64_tpt_16_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "fft_rtc_fwd_len_64_factors_4_4_4_wgs_64_tpt_16_dp_op_CI_CI_unitstride_sbrr_dirReg_CB",
+        "fft_rtc_fwd_len_64_factors_8_8_wgs_256_tpt_8_dp_ip_CI_sbcc_dirReg",
+        "fft_rtc_fwd_len_64_factors_8_8_wgs_256_tpt_8_dp_ip_CI_sbcc_dirReg_CB",
+        "twiddle_gen_radices_dp"
+      ],
+      "status": "captured"
+    },
+    {
+      "length": [
+        128,
+        128
+      ],
+      "type": 0,
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/128-128-type-0/native.db",
+      "schemes": [
+        "CS_2D_RC",
+        "CS_KERNEL_STOCKHAM",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC"
+      ],
+      "kernels": [
+        "fft_rtc_fwd_len_128_factors_16_8_wgs_256_tpt_16_dp_ip_CI_sbcc_dirReg",
+        "fft_rtc_fwd_len_128_factors_16_8_wgs_256_tpt_16_dp_ip_CI_sbcc_dirReg_CB",
+        "fft_rtc_fwd_len_128_factors_16_8_wgs_256_tpt_16_halfLds_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "fft_rtc_fwd_len_128_factors_16_8_wgs_256_tpt_16_halfLds_dp_op_CI_CI_unitstride_sbrr_dirReg_CB",
+        "twiddle_gen_radices_dp"
+      ],
+      "status": "captured"
+    },
+    {
+      "length": [
+        64,
+        64,
+        64
+      ],
+      "type": 0,
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/64-64-64-type-0/native.db",
+      "schemes": [
+        "CS_2D_RC",
+        "CS_3D_RC",
+        "CS_KERNEL_STOCKHAM",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC"
+      ],
+      "kernels": [
+        "fft_rtc_fwd_len_64_factors_4_4_4_wgs_64_tpt_16_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "fft_rtc_fwd_len_64_factors_4_4_4_wgs_64_tpt_16_dp_op_CI_CI_unitstride_sbrr_dirReg_CB",
+        "fft_rtc_fwd_len_64_factors_8_8_wgs_256_tpt_8_dp_ip_CI_sbcc_dirReg",
+        "fft_rtc_fwd_len_64_factors_8_8_wgs_256_tpt_8_dp_ip_CI_sbcc_dirReg_CB",
+        "twiddle_gen_radices_dp"
+      ],
+      "status": "captured"
+    },
+    {
+      "length": [
+        128,
+        128,
+        128
+      ],
+      "type": 0,
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/128-128-128-type-0/native.db",
+      "schemes": [
+        "CS_3D_BLOCK_RC",
+        "CS_KERNEL_STOCKHAM_TRANSPOSE_XY_Z"
+      ],
+      "kernels": [
+        "fft_rtc_fwd_len_128_factors_8_4_4_wgs_128_tpt_16_dp_op_CI_CI_unitstride_sbrc_xy_z_aligned",
+        "fft_rtc_fwd_len_128_factors_8_4_4_wgs_128_tpt_16_dp_op_CI_CI_unitstride_sbrc_xy_z_aligned_CB",
+        "twiddle_gen_radices_dp"
+      ],
+      "status": "captured"
+    },
+    {
+      "length": [
+        64,
+        128,
+        256
+      ],
+      "type": 0,
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/64-128-256-type-0/native.db",
+      "schemes": [
+        "CS_3D_BLOCK_RC",
+        "CS_KERNEL_STOCKHAM_TRANSPOSE_XY_Z"
+      ],
+      "kernels": [
+        "fft_rtc_fwd_len_128_factors_8_4_4_wgs_128_tpt_16_dp_op_CI_CI_unitstride_sbrc_xy_z_aligned",
+        "fft_rtc_fwd_len_128_factors_8_4_4_wgs_128_tpt_16_dp_op_CI_CI_unitstride_sbrc_xy_z_aligned_CB",
+        "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_xy_z_aligned",
+        "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_xy_z_aligned_CB",
+        "fft_rtc_fwd_len_64_factors_4_4_4_wgs_128_tpt_16_dp_op_CI_CI_unitstride_sbrc_xy_z_aligned",
+        "twiddle_gen_radices_dp"
+      ],
+      "status": "captured"
+    },
+    {
+      "length": [
+        128,
+        128,
+        128
+      ],
+      "type": 2,
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/128-128-128-type-2/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_REAL_3D_EVEN",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_fwd_len_128_factors_16_8_wgs_256_tpt_16_dp_ip_CI_sbcc_dirReg",
+        "fft_rtc_fwd_len_128_factors_16_8_wgs_256_tpt_16_dp_ip_CI_sbcc_dirReg_CB",
+        "fft_rtc_fwd_len_64_factors_4_4_4_wgs_64_tpt_16_dp_op_CI_CI_unitstride_sbrr_R2C_dirReg",
+        "fft_rtc_fwd_len_64_factors_4_4_4_wgs_64_tpt_16_dp_op_CI_CI_unitstride_sbrr_R2C_dirReg_CBr2c",
+        "twiddle_gen_half_N_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "status": "captured"
+    },
+    {
+      "length": [
+        128,
+        128,
+        128
+      ],
+      "type": 3,
+      "cache": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/128-128-128-type-3/native.db",
+      "schemes": [
+        "CS_KERNEL_STOCKHAM",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC",
+        "CS_REAL_3D_EVEN",
+        "CS_REAL_TRANSFORM_EVEN"
+      ],
+      "kernels": [
+        "fft_rtc_back_len_128_factors_16_8_wgs_256_tpt_16_dp_ip_CI_sbcc_dirReg",
+        "fft_rtc_back_len_128_factors_16_8_wgs_256_tpt_16_dp_ip_CI_sbcc_dirReg_CB",
+        "fft_rtc_back_len_64_factors_4_4_4_wgs_64_tpt_16_dp_op_CI_CI_unitstride_sbrr_C2R_dirReg",
+        "fft_rtc_back_len_64_factors_4_4_4_wgs_64_tpt_16_dp_op_CI_CI_unitstride_sbrr_C2R_dirReg_CBc2r",
+        "twiddle_gen_half_N_dp",
+        "twiddle_gen_radices_dp"
+      ],
+      "status": "captured"
+    }
+  ],
+  "validated_from_original_outputs": [
+    {
+      "N": 33614,
+      "func": "d2z_1d",
+      "secondary_error_sentinel": "-1"
+    },
+    {
+      "N": 69938,
+      "func": "d2z_1d",
+      "secondary_error_sentinel": "-1"
+    },
+    {
+      "N": 131072,
+      "func": "d2z_1d",
+      "secondary_error_sentinel": "-1"
+    },
+    {
+      "N": 175616,
+      "func": "d2z_1d",
+      "secondary_error_sentinel": "-1"
+    },
+    {
+      "N": 262144,
+      "func": "d2z_1d",
+      "secondary_error_sentinel": "-1"
+    },
+    {
+      "N": 2387718,
+      "func": "d2z_1d",
+      "secondary_error_sentinel": "-1"
+    },
+    {
+      "N": 5916064,
+      "func": "d2z_1d",
+      "secondary_error_sentinel": "-1"
+    },
+    {
+      "N": 33614,
+      "func": "z2d_1d",
+      "secondary_error_sentinel": "-1"
+    },
+    {
+      "N": 69938,
+      "func": "z2d_1d",
+      "secondary_error_sentinel": "-1"
+    },
+    {
+      "N": 131072,
+      "func": "z2d_1d",
+      "secondary_error_sentinel": "-1"
+    },
+    {
+      "N": 175616,
+      "func": "z2d_1d",
+      "secondary_error_sentinel": "-1"
+    },
+    {
+      "N": 262144,
+      "func": "z2d_1d",
+      "secondary_error_sentinel": "-1"
+    },
+    {
+      "N": 2387718,
+      "func": "z2d_1d",
+      "secondary_error_sentinel": "-1"
+    },
+    {
+      "N": 5916064,
+      "func": "z2d_1d",
+      "secondary_error_sentinel": "-1"
+    }
+  ]
+}
