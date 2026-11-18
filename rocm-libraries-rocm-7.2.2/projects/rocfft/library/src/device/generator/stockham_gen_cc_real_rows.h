@@ -195,30 +195,31 @@ struct StockhamKernelPackedInverseRows : StockhamKernelCCRealRows
                 lane { "cc_direct_lane", "const unsigned int" };
             StatementList s { Declaration { row, tile_index_in_plane },
                 Declaration { lane, thread_id % threads_per_transform } };
+            const bool rotate = io.role == RealBlockRole::PackedOddInverseRows;
+            if (rotate)
+            {
+                // Reuse the FFT's LDS after all waves have read the last butterfly inputs.
+                // Rotate the imaginary component by floor(Q/2) before the paired stores.
+                s += sync_threads();
+                s += pass_io(false, lane, [&](Expression, unsigned int reg)
+                    {
+                        const unsigned int base = (reg * threads_per_transform + length / 2) % length;
+                        Expression slot = lane + base;
+                        if (base + threads_per_transform > length)
+                            slot = Ternary { Expression { lane < length - base }, Expression { slot },
+                                Expression { lane - (length - base) } };
+                        return StatementList { Assign { lds_real[slot], R[reg].y() } };
+                    });
+                s += sync_threads();
+            }
             s += pass_io(false, lane, [&](Expression j, unsigned int reg)
                 {
                     const auto columns = static_cast<unsigned int>(io.columns);
                     Expression index = row + 2 * columns * j;
-                    Expression imaginary_index = index + columns;
-                    if (io.role == RealBlockRole::PackedOddInverseRows)
-                    {
-                        // Odd samples wrap at (2*j + length) mod (2*length).
-                        // The middle register group is the only one that straddles the wrap.
-                        const auto middle = factors.back() / 2;
-                        Expression shifted = j + length / 2;
-                        if (reg > middle)
-                            shifted = shifted - length;
-                        else if (reg == middle)
-                        {
-                            const auto wrap_lane = (threads_per_transform + 1) / 2;
-                            shifted = Ternary { Expression { lane < wrap_lane },
-                                Expression { shifted }, Expression { shifted - length } };
-                        }
-                        imaginary_index = row + columns + 2 * columns * shifted;
-                    }
+                    Expression imag = rotate ? Expression { lds_real[j] } : Expression { R[reg].y() };
                     return StatementList {
                         StoreGlobal { real_pointer(buf), index, R[reg].x() },
-                        StoreGlobal { real_pointer(buf), imaginary_index, R[reg].y() } };
+                        StoreGlobal { real_pointer(buf), index + columns, imag } };
                 });
             return s;
         }

@@ -1,0 +1,167 @@
+{
+  "shapes": 63,
+  "checked_sources": 126,
+  "unchanged_controls": 12,
+  "offline_isa": [
+    {
+      "N": 75000,
+      "Q": 625,
+      "WGS": 125,
+      "variant": "paired",
+      "callbacks": false,
+      "metadata": {
+        "vgpr_count": 49,
+        "sgpr_count": 19,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 18,
+        "fp64_arithmetic": 218,
+        "vector_xor": 6,
+        "barriers": 9
+      },
+      "generated_sha256": "1ee1a098e315e9f4364d986d9e0daeebf4e341a69728736dd8a2ac4c0d00ff00"
+    },
+    {
+      "N": 75000,
+      "Q": 625,
+      "WGS": 125,
+      "variant": "paired",
+      "callbacks": true,
+      "metadata": {
+        "vgpr_count": 63,
+        "sgpr_count": 60,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 18,
+        "fp64_arithmetic": 237,
+        "vector_xor": 6,
+        "barriers": 9
+      },
+      "generated_sha256": "390bcc021cb2c678f9fb8169d674b1df769feac2c322aed04f89111374e68c36"
+    },
+    {
+      "N": 1280000,
+      "Q": 625,
+      "WGS": 125,
+      "variant": "paired",
+      "callbacks": false,
+      "metadata": {
+        "vgpr_count": 49,
+        "sgpr_count": 19,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 18,
+        "fp64_arithmetic": 218,
+        "vector_xor": 6,
+        "barriers": 9
+      },
+      "generated_sha256": "78a9d5952378a1eb3f29f1d2ccb1822ec165bec54e695857df5973a8006fb79b"
+    },
+    {
+      "N": 1280000,
+      "Q": 625,
+      "WGS": 125,
+      "variant": "paired",
+      "callbacks": true,
+      "metadata": {
+        "vgpr_count": 75,
+        "sgpr_count": 59,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 18,
+        "fp64_arithmetic": 237,
+        "vector_xor": 6,
+        "barriers": 9
+      },
+      "generated_sha256": "31005aafdd5d693a94834f760a3ce060b00ec990a2f619260b2350bca20486f4"
+    },
+    {
+      "N": 1362944,
+      "Q": 1331,
+      "WGS": 121,
+      "variant": "paired",
+      "callbacks": false,
+      "metadata": {
+        "vgpr_count": 112,
+        "sgpr_count": 39,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 32,
+        "fp64_arithmetic": 610,
+        "vector_xor": 12,
+        "barriers": 7
+      },
+      "generated_sha256": "40964f1a01a34efae9bbfd17baa4c730a262f4d4f33b0dad6b60d412a7b8d67a"
+    },
+    {
+      "N": 1362944,
+      "Q": 1331,
+      "WGS": 121,
+      "variant": "paired",
+      "callbacks": true,
+      "metadata": {
+        "vgpr_count": 110,
+        "sgpr_count": 58,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 32,
+        "fp64_arithmetic": 653,
+        "vector_xor": 12,
+        "barriers": 7
+      },
+      "generated_sha256": "ec389d644cac2714a2001c226e4ed37829b86b376383c0df22a27cf0600d65f5"
+    },
+    {
+      "N": 2725888,
+      "Q": 1331,
+      "WGS": 121,
+      "variant": "paired",
+      "callbacks": false,
+      "metadata": {
+        "vgpr_count": 112,
+        "sgpr_count": 39,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 32,
+        "fp64_arithmetic": 610,
+        "vector_xor": 12,
+        "barriers": 7
+      },
+      "generated_sha256": "522b96949325615f2545bac11678bd798c7c6c9bc42518426c5d5b00e92e9114"
+    },
+    {
+      "N": 2725888,
+      "Q": 1331,
+      "WGS": 121,
+      "variant": "paired",
+      "callbacks": true,
+      "metadata": {
+        "vgpr_count": 110,
+        "sgpr_count": 58,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0
+      },
+      "static_instructions": {
+        "global_loads": 32,
+        "fp64_arithmetic": 653,
+        "vector_xor": 12,
+        "barriers": 7
+      },
+      "generated_sha256": "e1d0ddfefd7c56a6fe375c685ef5f59a4cee6c30f24d1db52aaee158702d1fba"
+    }
+  ]
+}
