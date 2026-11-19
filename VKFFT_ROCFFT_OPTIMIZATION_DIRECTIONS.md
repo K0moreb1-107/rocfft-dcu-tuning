@@ -7857,3 +7857,9 @@ z2d 在合并末段的半容量共享存储路径中，复用末轮前已有的�
 ## EXP-138 奇数行逆变换配对写回（2026-11-18）
 
 从 EXP-137 f253add5 继续，以同卡 EXP-136、EXP-137 为对照。63 个默认命中尺寸和 3 个原路径对照。实现、逐尺寸审计、验收与任务记录见 experiments/EXP-138/records/paired-rows/。
+
+### EXP-138 稳定版前的门控精简（2026-11-19）
+
+在候选分支 `exp-138-odd-row-paired-stores` 上整理已测源码 `a4c8d541` 的主机派发逻辑。CC 与 TRTRT 共用实际实数长度窗口、gfx936、wave64 和非 Bluestein 条件，分别保留函数池、分解及资源检查。对齐 SBRC 复用已确认存在的函数键，非对齐时仍查询对应变体。普通 SBRC 的长度由注册因子的乘积生成，二次幂检查使用该长度，同时检查非空因子及工作组与线程的整除关系。改动位于 `library/src/tree_node_real.cpp`、`library/src/include/tree_node_real.h` 和 `library/src/rtc_stockham_kernel.cpp`。
+
+用 EXP-138 原构建的编译数据库及 gfx936 参数编译两个受影响的翻译单元。主机对照从修改前后的源码提取门控，在相同输入下核对 54,720 组派发、10,368 组函数池及资源条件、333,330 组因子和线程参数，全部一致。函数池探针也核对了对齐键查询次数及未对齐键的回退。编译产物、探针及计数位于 `experiments/EXP-138/artifacts/preflight/gate-cleanup-20261119/`。此次只验证代码精简；任务 1159750 的 GPU 计时对应原提交。

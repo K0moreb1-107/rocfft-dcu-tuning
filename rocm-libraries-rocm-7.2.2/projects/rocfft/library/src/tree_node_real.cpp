@@ -217,7 +217,7 @@ void RealTransCmplxNode::AssignParams_internal()
 #define ROCFFT_TRTRT_REAL_FUSION 1
 #endif
 
-bool RealTransEvenNode::CanFuseLocalReal() const
+bool RealTransEvenNode::CanFuseLocalReal(size_t n) const
 {
     if(dimension != 1 || length.size() != 1 || batch != 1
        || precision != rocfft_precision_double || placement != rocfft_placement_notinplace)
@@ -225,6 +225,10 @@ bool RealTransEvenNode::CanFuseLocalReal() const
 
     if(inStride.size() != 1 || outStride.size() != 1 || inStride.front() != 1
        || outStride.front() != 1 || iOffset || oOffset)
+        return false;
+
+    if(n < 65536 || n > (size_t(1) << 24) || deviceProp.warpSize != 64
+       || !is_device_gcn_arch(deviceProp, "gfx936"))
         return false;
 
     if(direction == 1)
@@ -244,8 +248,8 @@ bool RealTransEvenNode::CCRealKernelsAvailable(size_t columns, size_t rows) cons
 
     const auto cc = pool.get_kernel(cc_key);
     const auto rc = pool.get_kernel(rc_key);
-    const auto transpose = columns % rc.transforms_per_block ? TILE_UNALIGNED : TILE_ALIGNED;
-    if(!pool.has_function(FMKey(rows, precision, CS_KERNEL_STOCKHAM_BLOCK_RC, transpose)))
+    if(columns % rc.transforms_per_block
+       && !pool.has_function(FMKey(rows, precision, CS_KERNEL_STOCKHAM_BLOCK_RC, TILE_UNALIGNED)))
         return false;
 
     const size_t lds_divisor = cc.half_lds ? 2 : 1;
@@ -261,11 +265,7 @@ bool RealTransEvenNode::CCRealKernelsAvailable(size_t columns, size_t rows) cons
 
 bool RealTransEvenNode::TryBuildCCLocalTree(const TreeNode& cfft, size_t n)
 {
-    if(n < 65536 || n > (size_t(1) << 24) || cfft.scheme != CS_L1D_CC
-       || cfft.fuseBlue != BFT_NONE)
-        return false;
-
-    if(!is_device_gcn_arch(deviceProp, "gfx936") || deviceProp.warpSize != 64)
+    if(cfft.scheme != CS_L1D_CC)
         return false;
 
     // CC construction has already established the two factors and leaf schemes.
@@ -322,9 +322,7 @@ bool RealTransEvenNode::TryBuildCCLocalTree(const TreeNode& cfft, size_t n)
 
 bool RealTransEvenNode::TryBuildTRTRTRealTree(std::unique_ptr<TreeNode>& cfft, size_t n)
 {
-    if(n < 65536 || n > (size_t(1) << 24) || cfft->scheme != CS_L1D_TRTRT
-       || cfft->fuseBlue != BFT_NONE || cfft->childNodes.size() != 5
-       || !is_device_gcn_arch(deviceProp, "gfx936") || deviceProp.warpSize != 64
+    if(cfft->scheme != CS_L1D_TRTRT || cfft->childNodes.size() != 5
        || deviceProp.sharedMemPerBlock < 2 * 32 * 33 * 2 * sizeof(double))
         return false;
 
@@ -379,7 +377,8 @@ void RealTransEvenNode::BuildTree_internal(SchemeTreeVec& child_scheme_trees)
     set_complex_length(*this, realLength, complexLength);
 
     // Fastest moving dimension must be even:
-    if(realLength->at(0) % 2 != 0)
+    const size_t n = realLength->at(0);
+    if(n % 2 != 0)
         throw std::runtime_error("fastest dimension is not even in RealTransEvenNode");
 
     // check schemes from solution map
@@ -422,11 +421,11 @@ void RealTransEvenNode::BuildTree_internal(SchemeTreeVec& child_scheme_trees)
     // NB: the buffer is real, but we treat it as complex
     cfftPlan->RecursiveBuildTree((noSolution) ? nullptr : child_scheme_trees[fft_node_id].get());
 
-    if(noSolution && CanFuseLocalReal())
+    if(noSolution && cfftPlan->fuseBlue == BFT_NONE && CanFuseLocalReal(n))
     {
-        if(ROCFFT_CC_REAL_FUSION && TryBuildCCLocalTree(*cfftPlan, realLength->at(0)))
+        if(ROCFFT_CC_REAL_FUSION && TryBuildCCLocalTree(*cfftPlan, n))
             return;
-        if(ROCFFT_TRTRT_REAL_FUSION && TryBuildTRTRTRealTree(cfftPlan, realLength->at(0)))
+        if(ROCFFT_TRTRT_REAL_FUSION && TryBuildTRTRTRealTree(cfftPlan, n))
             return;
     }
 

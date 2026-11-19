@@ -35,13 +35,8 @@
 // The length is the product of the registered factors in StockhamGeneratorSpecs.
 static bool sbrc_static_load_available(const StockhamGeneratorSpecs& specs)
 {
-    if(!IsPo2(specs.length) || specs.factors.empty() || !specs.threads_per_transform
-       || specs.workgroup_size % specs.threads_per_transform)
-        return false;
-
-    return std::all_of(specs.factors.begin(), specs.factors.end(), [](unsigned int factor) {
-        return IsPo2(factor);
-    });
+    return !specs.factors.empty() && IsPo2(specs.length) && specs.threads_per_transform
+           && specs.workgroup_size % specs.threads_per_transform == 0;
 }
 
 static bool packed_tr_input_available(const LeafNode&               node,

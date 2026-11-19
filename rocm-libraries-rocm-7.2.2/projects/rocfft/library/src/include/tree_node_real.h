@@ -59,7 +59,7 @@ protected:
     {
         scheme = CS_REAL_TRANSFORM_EVEN;
     }
-    bool CanFuseLocalReal() const;
+    bool CanFuseLocalReal(size_t n) const;
     bool CCRealKernelsAvailable(size_t columns, size_t rows) const;
 
     void AssignParams_internal() override;
