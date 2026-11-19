@@ -409,6 +409,8 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
             lds2reg = std::make_unique<Function>(kernel->generate_lds_to_reg_input_function());
             reg2lds = std::make_unique<Function>(kernel->generate_lds_from_reg_output_function());
             device  = std::make_unique<Function>(kernel->generate_device_function());
+            if(scheme == CS_KERNEL_STOCKHAM)
+                device->qualifier += " __forceinline__";
             break;
         }
         case PPT_SBRR:
