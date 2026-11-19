@@ -1,0 +1,487 @@
+{
+  "smoke_count": 2,
+  "validation": [
+    {
+      "N": 131072,
+      "precision": "fp16",
+      "direction": "inverse",
+      "cc": [
+        256,
+        256
+      ],
+      "roles": [
+        4,
+        5
+      ],
+      "check_register": true
+    },
+    {
+      "N": 159720,
+      "precision": "fp32",
+      "direction": "inverse",
+      "cc": [
+        60,
+        1331
+      ],
+      "roles": [
+        4,
+        11
+      ],
+      "check_register": false
+    },
+    {
+      "N": 131072,
+      "precision": "fp32",
+      "direction": "inverse",
+      "cc": [
+        256,
+        256
+      ],
+      "roles": [
+        4,
+        5
+      ],
+      "check_register": true
+    },
+    {
+      "N": 131072,
+      "precision": "fp64",
+      "direction": "inverse",
+      "cc": [
+        256,
+        256
+      ],
+      "roles": [
+        4,
+        5
+      ],
+      "check_register": true
+    },
+    {
+      "N": 131072,
+      "precision": "fp16",
+      "direction": "forward",
+      "cc": [
+        256,
+        256
+      ],
+      "roles": [
+        6,
+        7
+      ],
+      "check_register": false
+    },
+    {
+      "N": 131072,
+      "precision": "fp32",
+      "direction": "forward",
+      "cc": [
+        256,
+        256
+      ],
+      "roles": [
+        6,
+        7
+      ],
+      "check_register": false
+    },
+    {
+      "N": 131072,
+      "precision": "fp64",
+      "direction": "forward",
+      "cc": [
+        256,
+        256
+      ],
+      "roles": [
+        6,
+        7
+      ],
+      "check_register": false
+    },
+    {
+      "N": 159720,
+      "precision": "fp16",
+      "direction": "inverse",
+      "cc": [
+        60,
+        1331
+      ],
+      "roles": [
+        4,
+        11
+      ],
+      "check_register": false
+    },
+    {
+      "N": 159720,
+      "precision": "fp64",
+      "direction": "inverse",
+      "cc": [
+        60,
+        1331
+      ],
+      "roles": [
+        4,
+        11
+      ],
+      "check_register": false
+    },
+    {
+      "N": 159720,
+      "precision": "fp16",
+      "direction": "forward",
+      "cc": [
+        60,
+        1331
+      ],
+      "roles": [
+        6,
+        7
+      ],
+      "check_register": false
+    },
+    {
+      "N": 159720,
+      "precision": "fp32",
+      "direction": "forward",
+      "cc": [
+        60,
+        1331
+      ],
+      "roles": [
+        6,
+        7
+      ],
+      "check_register": false
+    },
+    {
+      "N": 159720,
+      "precision": "fp64",
+      "direction": "forward",
+      "cc": [
+        60,
+        1331
+      ],
+      "roles": [
+        6,
+        7
+      ],
+      "check_register": false
+    },
+    {
+      "N": 191664,
+      "precision": "fp16",
+      "direction": "inverse",
+      "cc": [
+        72,
+        1331
+      ],
+      "roles": [
+        4,
+        11
+      ],
+      "check_register": false
+    },
+    {
+      "N": 191664,
+      "precision": "fp32",
+      "direction": "inverse",
+      "cc": [
+        72,
+        1331
+      ],
+      "roles": [
+        4,
+        11
+      ],
+      "check_register": false
+    },
+    {
+      "N": 191664,
+      "precision": "fp64",
+      "direction": "inverse",
+      "cc": [
+        72,
+        1331
+      ],
+      "roles": [
+        4,
+        11
+      ],
+      "check_register": false
+    },
+    {
+      "N": 191664,
+      "precision": "fp16",
+      "direction": "forward",
+      "cc": [
+        72,
+        1331
+      ],
+      "roles": [
+        6,
+        7
+      ],
+      "check_register": false
+    },
+    {
+      "N": 191664,
+      "precision": "fp32",
+      "direction": "forward",
+      "cc": [
+        72,
+        1331
+      ],
+      "roles": [
+        6,
+        7
+      ],
+      "check_register": false
+    },
+    {
+      "N": 191664,
+      "precision": "fp64",
+      "direction": "forward",
+      "cc": [
+        72,
+        1331
+      ],
+      "roles": [
+        6,
+        7
+      ],
+      "check_register": false
+    },
+    {
+      "N": 82944,
+      "precision": "fp16",
+      "direction": "inverse",
+      "cc": null,
+      "roles": [],
+      "check_register": false
+    },
+    {
+      "N": 82944,
+      "precision": "fp32",
+      "direction": "inverse",
+      "cc": null,
+      "roles": [],
+      "check_register": false
+    },
+    {
+      "N": 82944,
+      "precision": "fp64",
+      "direction": "inverse",
+      "cc": [
+        81,
+        512
+      ],
+      "roles": [
+        4,
+        5
+      ],
+      "check_register": false
+    },
+    {
+      "N": 82944,
+      "precision": "fp16",
+      "direction": "forward",
+      "cc": null,
+      "roles": [],
+      "check_register": false
+    },
+    {
+      "N": 82944,
+      "precision": "fp32",
+      "direction": "forward",
+      "cc": null,
+      "roles": [],
+      "check_register": false
+    },
+    {
+      "N": 82944,
+      "precision": "fp64",
+      "direction": "forward",
+      "cc": [
+        81,
+        512
+      ],
+      "roles": [
+        6,
+        7
+      ],
+      "check_register": false
+    },
+    {
+      "N": 1280000,
+      "precision": "fp16",
+      "direction": "inverse",
+      "cc": null,
+      "roles": [],
+      "check_register": false
+    },
+    {
+      "N": 1280000,
+      "precision": "fp32",
+      "direction": "inverse",
+      "cc": null,
+      "roles": [],
+      "check_register": false
+    },
+    {
+      "N": 1280000,
+      "precision": "fp64",
+      "direction": "inverse",
+      "cc": [
+        1024,
+        625
+      ],
+      "roles": [
+        4,
+        11
+      ],
+      "check_register": false
+    },
+    {
+      "N": 1280000,
+      "precision": "fp16",
+      "direction": "forward",
+      "cc": null,
+      "roles": [],
+      "check_register": false
+    },
+    {
+      "N": 1280000,
+      "precision": "fp32",
+      "direction": "forward",
+      "cc": null,
+      "roles": [],
+      "check_register": false
+    },
+    {
+      "N": 1280000,
+      "precision": "fp64",
+      "direction": "forward",
+      "cc": [
+        1024,
+        625
+      ],
+      "roles": [
+        6,
+        7
+      ],
+      "check_register": false
+    },
+    {
+      "N": 2725888,
+      "precision": "fp16",
+      "direction": "inverse",
+      "cc": null,
+      "roles": [],
+      "check_register": false
+    },
+    {
+      "N": 2725888,
+      "precision": "fp32",
+      "direction": "inverse",
+      "cc": null,
+      "roles": [],
+      "check_register": false
+    },
+    {
+      "N": 2725888,
+      "precision": "fp64",
+      "direction": "inverse",
+      "cc": [
+        1024,
+        1331
+      ],
+      "roles": [
+        4,
+        11
+      ],
+      "check_register": false
+    },
+    {
+      "N": 2725888,
+      "precision": "fp16",
+      "direction": "forward",
+      "cc": null,
+      "roles": [],
+      "check_register": false
+    },
+    {
+      "N": 2725888,
+      "precision": "fp32",
+      "direction": "forward",
+      "cc": null,
+      "roles": [],
+      "check_register": false
+    },
+    {
+      "N": 2725888,
+      "precision": "fp64",
+      "direction": "forward",
+      "cc": [
+        1024,
+        1331
+      ],
+      "roles": [
+        6,
+        7
+      ],
+      "check_register": false
+    }
+  ],
+  "cases": [
+    {
+      "N": 131072,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 131072,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 159720,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 159720,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 191664,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 191664,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 82944,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 82944,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1280000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1280000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2725888,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2725888,
+      "func": "d2z_1d"
+    }
+  ]
+}
