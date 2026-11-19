@@ -15,6 +15,7 @@ BUILD_JOB = '1166840'
 
 
 def path(stage):
+    stage = {'validate':'validate-built', 'performance':'performance-built'}.get(stage,stage)
     return CFG/('EXP-139-cc-precision-'+stage+'-20261119.json')
 
 
@@ -99,12 +100,10 @@ def register():
     v=copy.deepcopy(build)
     script=SCRIPTS/'validate_precision.py'
     v.update(run_id=path('validate').stem,
-        resources=dict(old('validate')['resources'],dependency='afterok:'+BUILD_JOB,time_limit='01:15:00'),
+        resources=dict({k:v for k,v in old('validate')['resources'].items() if k != 'dependency'},time_limit='01:15:00'),
         existing_build_validation=dict(build_record=str(run('build')/'build-provenance.json'),
                                         evidence_record='precision-validation.json'),
-        pending_build_validation=dict(build_config=str(run('build')/'submit-manifest.json'),
-          build_config_sha256=entry(run('build')/'submit-manifest.json')['sha256'],build_job_id=BUILD_JOB),
-        precision_study=study,acceptance='Check finite analytical error and actual default HIP dispatch for every preregistered case.',
+        precision_study=dict(study,build_job_id=BUILD_JOB,build_record=entry(run('build')/'build-provenance.json')),acceptance='Check finite analytical error and actual default HIP dispatch for every preregistered case.',
         post_build_validation=dict(script=str(script),sha256=entry(script)['sha256'],
             inputs=[entry(SCRIPTS/'precision_study.py'),entry(SCRIPTS/'real_precision_gpu.cpp'),study['matrix'],study['probe']]))
     save(path('validate'),v)
@@ -119,7 +118,7 @@ def register():
         cases=matrix['cases'],case_scope='Six selected lengths, both real directions, 1D batch one.',
         coverage_path=study['matrix']['path'],coverage_sha256=study['matrix']['sha256'],
         comparison_kind='cross_precision_cc_selected',comparison_description='Matched EXP136, EXP138 and EXP139 on one GPU.',
-        arms=dict(baseline=perf['arms']['baseline'],previous=prev,candidate=dict(build_record=str(run('build')/'build-provenance.json'))),
+        arms=dict(baseline=perf['arms']['baseline'],previous=prev,candidate=built['arm']),
         arm_labels=dict(baseline='EXP136',previous='EXP138',candidate='EXP139'),
         acceptance='Inspect every case and both comparisons; flag a clear >=10% increase, retain overlapping or drifting cases as inconclusive.')
     perf['measurement_conditions'].update(reference='EXP136 and measured EXP138',geometry='Default plan, no path forcing')

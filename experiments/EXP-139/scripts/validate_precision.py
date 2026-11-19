@@ -67,8 +67,9 @@ def main():
         checked(dict(path=item.get('path',item.get('script')), sha256=item['sha256']))
     settings = cfg['precision_study']
     checked(settings['trace_helper'])
+    mgr.require(checked(settings['build_record']) == args.build_record.resolve(), 'wrong build record')
     mgr.require(built['complete'] and built['experiment'] == cfg['experiment'] and
-                built['job_id'] == cfg['pending_build_validation']['build_job_id'], 'wrong build')
+                built['job_id'] == settings['build_job_id'], 'wrong build')
     arm = built['arm']
     probe, env, gpu, matrix = setup(settings, arm, args.cache)
     record = dict(complete=False, gpu=gpu, source_commit=arm['source_commit'],
