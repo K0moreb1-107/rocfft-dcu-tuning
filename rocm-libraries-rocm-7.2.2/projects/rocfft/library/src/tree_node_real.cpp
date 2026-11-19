@@ -219,8 +219,7 @@ void RealTransCmplxNode::AssignParams_internal()
 
 bool RealTransEvenNode::CanFuseLocalReal(size_t n) const
 {
-    if(dimension != 1 || length.size() != 1 || batch != 1
-       || precision != rocfft_precision_double || placement != rocfft_placement_notinplace)
+    if(dimension != 1 || length.size() != 1 || batch != 1 || placement != rocfft_placement_notinplace)
         return false;
 
     if(inStride.size() != 1 || outStride.size() != 1 || inStride.front() != 1
@@ -247,20 +246,30 @@ bool RealTransEvenNode::CCRealKernelsAvailable(size_t columns, size_t rows) cons
         return false;
 
     const auto cc = pool.get_kernel(cc_key);
-    const auto rc = pool.get_kernel(rc_key);
-    if(columns % rc.transforms_per_block
-       && !pool.has_function(FMKey(rows, precision, CS_KERNEL_STOCKHAM_BLOCK_RC, TILE_UNALIGNED)))
-        return false;
+    size_t rc_width = pool.get_kernel(rc_key).transforms_per_block;
+    if(columns % rc_width)
+    {
+        const FMKey unaligned(rows, precision, CS_KERNEL_STOCKHAM_BLOCK_RC, TILE_UNALIGNED);
+        if(!pool.has_function(unaligned))
+            return false;
+        rc_width = pool.get_kernel(unaligned).transforms_per_block;
+    }
 
     const size_t lds_divisor = cc.half_lds ? 2 : 1;
     if(!cc.direct_to_from_reg || rows < cc.transforms_per_block
        || cc.transforms_per_block < lds_divisor)
         return false;
 
-    const size_t complex_bytes = 2 * sizeof(double);
-    const size_t cc_bytes      = columns * cc.transforms_per_block * complex_bytes / lds_divisor;
-    const size_t rc_bytes      = rows * rc.transforms_per_block * complex_bytes;
-    return cc_bytes <= deviceProp.sharedMemPerBlock && rc_bytes <= deviceProp.sharedMemPerBlock;
+    size_t       cc_elements = columns * cc.transforms_per_block / lds_divisor;
+    const size_t n           = 2 * columns * rows;
+    if(direction == 1 && cc.use_3steps_for_length(n))
+    {
+        size_t base, steps;
+        get_large_twd_base_steps(n, true, base, steps);
+        cc_elements += (size_t(1) << base) * steps;
+    }
+    const size_t capacity = deviceProp.sharedMemPerBlock / complex_type_size(precision);
+    return cc_elements <= capacity && rows * rc_width <= capacity;
 }
 
 bool RealTransEvenNode::TryBuildCCLocalTree(const TreeNode& cfft, size_t n)
@@ -322,7 +331,8 @@ bool RealTransEvenNode::TryBuildCCLocalTree(const TreeNode& cfft, size_t n)
 
 bool RealTransEvenNode::TryBuildTRTRTRealTree(std::unique_ptr<TreeNode>& cfft, size_t n)
 {
-    if(cfft->scheme != CS_L1D_TRTRT || cfft->childNodes.size() != 5
+    if(cfft->scheme != CS_L1D_TRTRT || precision != rocfft_precision_double
+       || cfft->childNodes.size() != 5
        || deviceProp.sharedMemPerBlock < 2 * 32 * 33 * 2 * sizeof(double))
         return false;
 

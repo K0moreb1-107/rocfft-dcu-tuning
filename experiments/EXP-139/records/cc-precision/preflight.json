@@ -1,0 +1,599 @@
+{
+  "host_units": [
+    "tree_node_real.cpp",
+    "tree_node_1D.cpp",
+    "rtc_stockham_gen.cpp",
+    "rtc_transpose_gen.cpp"
+  ],
+  "typed_arithmetic": [
+    "fp16 2050 0.00143896088",
+    "fp32 2050 2.03195973e-07",
+    "fp64 2050 3.23637908e-16"
+  ],
+  "compiled": {
+    "fp16": 48,
+    "fp32": 48,
+    "fp64": 48
+  },
+  "checks": [
+    {
+      "case": "fp16-118098-role4",
+      "assembly_sha256": "1148f8250c91fe7cbaabdc29bfeed9d2b6bcdbe6533310303378a9d8c5416a41"
+    },
+    {
+      "case": "fp16-118098-role4-callback",
+      "assembly_sha256": "f6365a785308aaa8d00bbf1af3da4a3f3aadf758b7682f0dbdab3299bea16f85"
+    },
+    {
+      "case": "fp16-118098-role5",
+      "assembly_sha256": "fe5790624ebcdd96350a61bfb300a5ccc708494e544018f7c1bd755bfaa12403"
+    },
+    {
+      "case": "fp16-118098-role5-callback",
+      "assembly_sha256": "abb105c6c63766b4b3af59198c15fd08101f947cbd11992e834eec29a4032dac"
+    },
+    {
+      "case": "fp16-118098-role6",
+      "assembly_sha256": "7bb66826ade394c0f8405b16d74edfff510362e9c6639dfeb8676afb3c54c47d"
+    },
+    {
+      "case": "fp16-118098-role6-callback",
+      "assembly_sha256": "9ce6556b9e7371bbc9d2c5299209355097fd76469cecd0d1e438c92544984d60"
+    },
+    {
+      "case": "fp16-118098-role7",
+      "assembly_sha256": "03194cd97b0b2e1f9b1c53cadd9ca7b007edaee5c9f1ff2b81d88605bae06f96"
+    },
+    {
+      "case": "fp16-118098-role7-callback",
+      "assembly_sha256": "02f65bfa70156605ad8f1e15b5be71d213ee7df30035d6f36220edc932664ce9"
+    },
+    {
+      "case": "fp16-1280000-role11",
+      "assembly_sha256": "1fbf672936090208b34e26c076b3790d040caf5e93283835031212932d6c1e1e"
+    },
+    {
+      "case": "fp16-1280000-role11-callback",
+      "assembly_sha256": "9440d6a274981e0c2f6879aecc7255dbd239931a8e1e6af9a4ad3a2b693fe717"
+    },
+    {
+      "case": "fp16-1280000-role4",
+      "assembly_sha256": "abad89718a947d405d1e111373a12cc1fa59968e1e372960742dff2e49c78aa2"
+    },
+    {
+      "case": "fp16-1280000-role4-callback",
+      "assembly_sha256": "4f27d180238828b66ae74df02c2ff110e30b2d31f0744951a42f800face25581"
+    },
+    {
+      "case": "fp16-1280000-role6",
+      "assembly_sha256": "f169682769c4f6f4cbce06c250a4a9f40b9e9a526d8138892994e2a68e5dfd77"
+    },
+    {
+      "case": "fp16-1280000-role6-callback",
+      "assembly_sha256": "b09d32e359732c32294282b9e6ba2f683a36b8c1fa13e1dee1615aa8b632c783"
+    },
+    {
+      "case": "fp16-1280000-role7",
+      "assembly_sha256": "1323f31068f866d2df0db7709eb140be39b708142091623c0f6b0d5355111ef8"
+    },
+    {
+      "case": "fp16-1280000-role7-callback",
+      "assembly_sha256": "e05cc92e114bedcd16992d921f16637fa3cd37309f6a5da2a1fe1f95adc9b2bc"
+    },
+    {
+      "case": "fp16-159720-role11",
+      "assembly_sha256": "8c97af93c44909eea49cbb0307a029c1dacee54a15cf42a86b994cb1399b9f2e"
+    },
+    {
+      "case": "fp16-159720-role11-callback",
+      "assembly_sha256": "d09daba9762eedd20c2423fc8ca111dd3139be4544bf4140e04868563e521017"
+    },
+    {
+      "case": "fp16-159720-role4",
+      "assembly_sha256": "fa621d5e4c1df0997da443f9768d4bb27ae44bfe1fd0cf2382c0db8dace2bde7"
+    },
+    {
+      "case": "fp16-159720-role4-callback",
+      "assembly_sha256": "9985f1d69c806db6ef4b9873a58580a3e86365c0919560a34ceed2b37c06751b"
+    },
+    {
+      "case": "fp16-159720-role6",
+      "assembly_sha256": "cc306dbe9e1c82bf5a3380c35170b24d153daea13121303dbf55202b775d0614"
+    },
+    {
+      "case": "fp16-159720-role6-callback",
+      "assembly_sha256": "f961aa9d55a4e8239227a378044352a22cdbea05d002e635b89f07bcb7f02570"
+    },
+    {
+      "case": "fp16-159720-role7",
+      "assembly_sha256": "e66a589e273161da9807dbba47efff098eb4186f8765ed2f2deda6ad406e1452"
+    },
+    {
+      "case": "fp16-159720-role7-callback",
+      "assembly_sha256": "795566206be0582b5c6bf38d77e81cac4b03e2654c5b3435ec29f0acc7c01fc6"
+    },
+    {
+      "case": "fp16-191664-role11",
+      "assembly_sha256": "4491f45e87bb304ca64c122520a1074ea723feef10c05374a710397017c07825"
+    },
+    {
+      "case": "fp16-191664-role11-callback",
+      "assembly_sha256": "9a0fd7ee0d85053ddd094259bafd7db7b5ef11baf61bc98559d462d34515cd48"
+    },
+    {
+      "case": "fp16-191664-role4",
+      "assembly_sha256": "6407f1a968e85248a040774028f11aa99f3feefc4e6e0a0b326a5461e59b2352"
+    },
+    {
+      "case": "fp16-191664-role4-callback",
+      "assembly_sha256": "bf92bcfc3e6d4d56132109cfd43faaa5f865daebb3f0c71fd9ae1f30c640186f"
+    },
+    {
+      "case": "fp16-191664-role6",
+      "assembly_sha256": "b5e5732c6a1b9261f7a4234ad99a39489b0cb531467adbf7067a82f8e641cb91"
+    },
+    {
+      "case": "fp16-191664-role6-callback",
+      "assembly_sha256": "75d5103c60d03c2c40c68a54d8cab9b84d82ff0a28d9a2ab45d28ed4bd5884a4"
+    },
+    {
+      "case": "fp16-191664-role7",
+      "assembly_sha256": "c14d9f1dcd876b66b8509de6a81888e85cf69fdd601fa1222635b532a6a39950"
+    },
+    {
+      "case": "fp16-191664-role7-callback",
+      "assembly_sha256": "1ed01683046f49d1a3c93483b4c5b71d1a1eb6784cfdd6222a68c9149f71c701"
+    },
+    {
+      "case": "fp16-2725888-role11",
+      "assembly_sha256": "a2b79cb84f1b74ca402362b475f732d885ef9cdaab4ce90223630c922cd394f1"
+    },
+    {
+      "case": "fp16-2725888-role11-callback",
+      "assembly_sha256": "57faa0955643ec4956f58224475ad5b3986c598b8200c3f4aa131d9dd1dda375"
+    },
+    {
+      "case": "fp16-2725888-role4",
+      "assembly_sha256": "471fc126b146d935b0b693b4a0ff698f1f53feb7e906697b5e41f29bdc543ba3"
+    },
+    {
+      "case": "fp16-2725888-role4-callback",
+      "assembly_sha256": "aee9ba3e4dd34e2673e6689ddcd912b93420ec28da744cbbb6d9bd48309eb7ab"
+    },
+    {
+      "case": "fp16-2725888-role6",
+      "assembly_sha256": "f7d31c38aa96fa921f46b151aa1f778659dc0ab1371706beff6b6211dd9e4807"
+    },
+    {
+      "case": "fp16-2725888-role6-callback",
+      "assembly_sha256": "6f43293de6f0325a50b7903439ab3a7fb098d4cc559016fff8580aaef056695e"
+    },
+    {
+      "case": "fp16-2725888-role7",
+      "assembly_sha256": "d242457649095d23396066174a8c505359b3247ed8fea390c23f8099dbd2fa14"
+    },
+    {
+      "case": "fp16-2725888-role7-callback",
+      "assembly_sha256": "25404aeda577dc50ad9036bdcec8ea2d39d2fcea318fb83e666ce1b62c4d3c74"
+    },
+    {
+      "case": "fp16-82944-role4",
+      "assembly_sha256": "3647eb54f1e5205ac42f21f756c6a891f48b014acd9f7b606abcc0040a297b01"
+    },
+    {
+      "case": "fp16-82944-role4-callback",
+      "assembly_sha256": "67a5250e5aa23cd7d83c7e1132064e71359f8411f1f4c1a6f1dba89568a98c66"
+    },
+    {
+      "case": "fp16-82944-role5",
+      "assembly_sha256": "f3467112d24bca67fab3fb799e497ea5445d5721545040f108e9d937f0f5dc44"
+    },
+    {
+      "case": "fp16-82944-role5-callback",
+      "assembly_sha256": "b237b3253829c516c4feb4bc103a4d6e3b596caeb1fabcc997c8437e42222910"
+    },
+    {
+      "case": "fp16-82944-role6",
+      "assembly_sha256": "08a8aeee6243dc83d8e59c118b46dcfec569b4bb5c0774cd50302eec3dd182da"
+    },
+    {
+      "case": "fp16-82944-role6-callback",
+      "assembly_sha256": "67400b4f3782dd4f59af6c8ab5a500d658826a76c295e6f58cff100541f6e4d8"
+    },
+    {
+      "case": "fp16-82944-role7",
+      "assembly_sha256": "1f3a87048630edddeff4f9c9adbe8f61afa92fe603d03d50e34c26b4cbe5a04a"
+    },
+    {
+      "case": "fp16-82944-role7-callback",
+      "assembly_sha256": "2dc8c7375f01ec7995f90b1acdd33e04f75b2353011a0d7d1626830b7e5f35d3"
+    },
+    {
+      "case": "fp32-118098-role4",
+      "assembly_sha256": "6f541a0aa5baf04813b156405e6a413d6e670e9e0242c1e5326120511887b32a"
+    },
+    {
+      "case": "fp32-118098-role4-callback",
+      "assembly_sha256": "01de8d0dc597208df1034941e16fd72b7c116840d420b053f6b3802e04986676"
+    },
+    {
+      "case": "fp32-118098-role5",
+      "assembly_sha256": "0c3fc33fae4b993856304e606b245a9b14b73fea6d37e7efcebe1f5cd9539d36"
+    },
+    {
+      "case": "fp32-118098-role5-callback",
+      "assembly_sha256": "aa995e4677dc516ddcda675e0f554e579fdf2f8a5414f43516c1a13162fd0580"
+    },
+    {
+      "case": "fp32-118098-role6",
+      "assembly_sha256": "0101959c4f5e0a7fa8184eb394a293af41dc42db2e2093559fb3f49d7e98522d"
+    },
+    {
+      "case": "fp32-118098-role6-callback",
+      "assembly_sha256": "67d576955ff72542dd96846cf9a81fce07bd1a86ec1d135b361fac3d16b58e9c"
+    },
+    {
+      "case": "fp32-118098-role7",
+      "assembly_sha256": "5aa26d1fd6e174592e5a1392aa252040a5496557fdda9007ea433e01d7b41775"
+    },
+    {
+      "case": "fp32-118098-role7-callback",
+      "assembly_sha256": "e3e42fa572555f1dd0fe7ef3591fcefc8f28d9f5e854c4efdb3232a4289a58ea"
+    },
+    {
+      "case": "fp32-1280000-role11",
+      "assembly_sha256": "4828e80f45e6fcc5c19f1a7f295c487af3bb063fe2fdc5a80a744052bb7d058d"
+    },
+    {
+      "case": "fp32-1280000-role11-callback",
+      "assembly_sha256": "d8a75d2fa28db32ac692916ad0f631c296373f16ae71265073b05d1f4e953a1b"
+    },
+    {
+      "case": "fp32-1280000-role4",
+      "assembly_sha256": "43dc1dcd408c97687f2a0d8f979c5fdb62625b5ffd845934a801fc54ca57544a"
+    },
+    {
+      "case": "fp32-1280000-role4-callback",
+      "assembly_sha256": "c7148e654559ec5a20171873c29a3ec6f1cf75a1f2e20ad036218bde2187bdd6"
+    },
+    {
+      "case": "fp32-1280000-role6",
+      "assembly_sha256": "a18322f16d3960d06308069f7bfac54a04fa9e2561fd0fe03a58355fa23786f9"
+    },
+    {
+      "case": "fp32-1280000-role6-callback",
+      "assembly_sha256": "33f42198eefa5d9f5197ece945a2204cb8cc127584f8b355b0fd15f86379d450"
+    },
+    {
+      "case": "fp32-1280000-role7",
+      "assembly_sha256": "94dd786aeb970def9a43f83e8822cf281423eca4500fd9dc9ee60e6135dde539"
+    },
+    {
+      "case": "fp32-1280000-role7-callback",
+      "assembly_sha256": "0be8e674cee768acaac1be9189ee30330e9c7d0cd8626c57c4d24e36a5649599"
+    },
+    {
+      "case": "fp32-159720-role11",
+      "assembly_sha256": "025db8a49fcbee8c9142ed623107bfaf291f6154f2e9d098886a2ea59433c464"
+    },
+    {
+      "case": "fp32-159720-role11-callback",
+      "assembly_sha256": "58f715bbdaab5bd2d217c7b57a4ae7d26fb61b2e23bb5a5b21a657437f24a722"
+    },
+    {
+      "case": "fp32-159720-role4",
+      "assembly_sha256": "46ba3b55864d07c5d36452a6133ed6c551b10710bc2a93c94d1377a8d91dd1e3"
+    },
+    {
+      "case": "fp32-159720-role4-callback",
+      "assembly_sha256": "5e9827bb6e96d6cf44f91d3294d936c3e054e8188d7dc0cfc8fadaf53434c53c"
+    },
+    {
+      "case": "fp32-159720-role6",
+      "assembly_sha256": "cdb762579937f5c2a7451c25139453ac94f2ad32742de63c06affe26f59c1252"
+    },
+    {
+      "case": "fp32-159720-role6-callback",
+      "assembly_sha256": "cc4f638e81aac85d3cde2521bf411a6222bcd9d8d3424c575bf60a6b8aafc69c"
+    },
+    {
+      "case": "fp32-159720-role7",
+      "assembly_sha256": "bdf93e562bbf617d59467c6787d6ac083548cfd8979c29dca6457eb2f70529b8"
+    },
+    {
+      "case": "fp32-159720-role7-callback",
+      "assembly_sha256": "82a963afa9b0a3da0ccd14005bd295978765c261f1919d0324178ef74a5df370"
+    },
+    {
+      "case": "fp32-191664-role11",
+      "assembly_sha256": "1a0b1ed73ec97b37e21fec192485f7e2566b6d0b38d35530b6517a70a12d12b6"
+    },
+    {
+      "case": "fp32-191664-role11-callback",
+      "assembly_sha256": "edee0dab84fd2124e1743db7141b8152202762377eade253f8d3a224fda10063"
+    },
+    {
+      "case": "fp32-191664-role4",
+      "assembly_sha256": "81bf0d4bd1e1b9e174b0ad502a8a284aa2ebbe97c661e6b14bb83d16e8d822ae"
+    },
+    {
+      "case": "fp32-191664-role4-callback",
+      "assembly_sha256": "1779c99d37edfcce4909b631789c759547778878150889037b23ad04be44a1ab"
+    },
+    {
+      "case": "fp32-191664-role6",
+      "assembly_sha256": "8b60577f9ed6ec01f6e54a015d5a2b92effa99a0c4f178b9d5cd203012bba3fe"
+    },
+    {
+      "case": "fp32-191664-role6-callback",
+      "assembly_sha256": "57f999c383270adf89a7460d7a7d2a597c0723c3a31a09e305ee85de679b1c3e"
+    },
+    {
+      "case": "fp32-191664-role7",
+      "assembly_sha256": "4ea4fd3bb1bddf292afe08871f50b386600fb783c8c62e7cf2f0946efad7efa7"
+    },
+    {
+      "case": "fp32-191664-role7-callback",
+      "assembly_sha256": "47c898a961b7aea5f6d2508a10b53cd17f5640a67fc902f6e55dff31ffb0b6e3"
+    },
+    {
+      "case": "fp32-2725888-role11",
+      "assembly_sha256": "34e6d2ceb546e310c88fa55d3170596bba78ff160dec84fb4b30d4066b1a63c5"
+    },
+    {
+      "case": "fp32-2725888-role11-callback",
+      "assembly_sha256": "ebffe8d266280aa91782f4c870ef150afa2c1400b3f39228bdae245b2600b0a6"
+    },
+    {
+      "case": "fp32-2725888-role4",
+      "assembly_sha256": "0c8da909815d5ba8e0729eef7f7ae977aeac6f51d288d7cd42b718f726840a9d"
+    },
+    {
+      "case": "fp32-2725888-role4-callback",
+      "assembly_sha256": "fa692a925454cc65a392c9a296016018a8ec5fe31f92ab36755ea913fe23c259"
+    },
+    {
+      "case": "fp32-2725888-role6",
+      "assembly_sha256": "35b8501f2fb6293a8d72e8ba09a643237dfd842faecfee41b07fcfb750f119fe"
+    },
+    {
+      "case": "fp32-2725888-role6-callback",
+      "assembly_sha256": "256a31d0065070f3de098f5fb2f12fa9aadfa6dbcfc91320a31d7db187484273"
+    },
+    {
+      "case": "fp32-2725888-role7",
+      "assembly_sha256": "6c823f007393b8e8eff79bc67b16969c297b35052dfdbaaa65f37a50539ed8e5"
+    },
+    {
+      "case": "fp32-2725888-role7-callback",
+      "assembly_sha256": "9f1b93be9e8bae9ce82e5510564c127dd8e37523349d2907ed2522e6e1d28ad7"
+    },
+    {
+      "case": "fp32-82944-role4",
+      "assembly_sha256": "4a7b3b6f0722dc0197f4ce1840560a9f25e77c7d4b8ff42e946c8aa274eca939"
+    },
+    {
+      "case": "fp32-82944-role4-callback",
+      "assembly_sha256": "8c0af80d8eea996ce852ac66578bcd99400d9655b342f9eefe51353c54852612"
+    },
+    {
+      "case": "fp32-82944-role5",
+      "assembly_sha256": "4477b210ca919d7d1f144a18fb0dbf7146c73e7dc5f3869d7597d009b34c06b8"
+    },
+    {
+      "case": "fp32-82944-role5-callback",
+      "assembly_sha256": "68667ade8dbc7cfc98b077f3cec51340dcf465e948ff7cb80e160f5b7f8c030b"
+    },
+    {
+      "case": "fp32-82944-role6",
+      "assembly_sha256": "d4110a833c5aaf8439ea7b5adea6d3c462139c353b2c084b03658e651461a887"
+    },
+    {
+      "case": "fp32-82944-role6-callback",
+      "assembly_sha256": "72164c179f138bfd072e189717c9f9784d5b028bf7b3177b85f1ac2b2b25eaac"
+    },
+    {
+      "case": "fp32-82944-role7",
+      "assembly_sha256": "ff70fbe6fb17fc4d9d771f97fbfecceb649ed1aa232378e8d5a898e026e82cf5"
+    },
+    {
+      "case": "fp32-82944-role7-callback",
+      "assembly_sha256": "827c235130b658e3cb50fbec11f9293838b25f828bca1f69f435d31b9ba0686a"
+    },
+    {
+      "case": "fp64-118098-role4",
+      "assembly_sha256": "609b09258a5801e1c95941cb27187ccd8dcec098c7e79e3ddddc0890a95e7d39"
+    },
+    {
+      "case": "fp64-118098-role4-callback",
+      "assembly_sha256": "bb427c0675b34d8e1501d144edac47f41322df2461bf138dc40a6633703a2fcd"
+    },
+    {
+      "case": "fp64-118098-role5",
+      "assembly_sha256": "550fc07b9706bc7211b01919a0080b2a20f1d663a8c97ea46660cec5ec37c591"
+    },
+    {
+      "case": "fp64-118098-role5-callback",
+      "assembly_sha256": "766de0dc794475ca45092792857ca928ff5c4ab54eab242dd50518c69cd57e6d"
+    },
+    {
+      "case": "fp64-118098-role6",
+      "assembly_sha256": "7a729fe062a1b2a106c0dcac63d2663b2ba46b0ce59f84601acd80f4a0089dbe"
+    },
+    {
+      "case": "fp64-118098-role6-callback",
+      "assembly_sha256": "1332741793d2d9c4de7014b7dc4dd6e89a02a8e00e704b97f971779e25b7b1e0"
+    },
+    {
+      "case": "fp64-118098-role7",
+      "assembly_sha256": "502028d8188ef209c15a3da9ceaec55208565ae1de46df368d5b0180be975fde"
+    },
+    {
+      "case": "fp64-118098-role7-callback",
+      "assembly_sha256": "f59e99cf5f488725fd5d0ee7018e40b79f9312f952be8e6a68aaa9be9cbbc86b"
+    },
+    {
+      "case": "fp64-1280000-role11",
+      "assembly_sha256": "2d6122df79ae1a7ab204fb3521e1f7fcb46b0c1928f0fb6420093f74d387cfcb"
+    },
+    {
+      "case": "fp64-1280000-role11-callback",
+      "assembly_sha256": "70f85192455bab2806e9a725cd14b0a20ad22db0a175dd320a481cbebe7cb45e"
+    },
+    {
+      "case": "fp64-1280000-role4",
+      "assembly_sha256": "ea829943cda36a3d4a37fc28b59bce325255e0c65e4f15cee31276ae47b0e6f4"
+    },
+    {
+      "case": "fp64-1280000-role4-callback",
+      "assembly_sha256": "c9a50c6fb5d9c11a09e420360cc72954e1e368a2de9f039260127f90405b2565"
+    },
+    {
+      "case": "fp64-1280000-role6",
+      "assembly_sha256": "c9f5c33e3537ca07f70a19ef946fc88a972728e055ea1aba2d55b29341ee630d"
+    },
+    {
+      "case": "fp64-1280000-role6-callback",
+      "assembly_sha256": "6286edfa836af554071c32a50f1a47554df7bf4e92de62a7b011aab359d19fa0"
+    },
+    {
+      "case": "fp64-1280000-role7",
+      "assembly_sha256": "b760a797643d5d1c2f8aee893820f07deef672ad7da2a36f352c4f0d39e8c991"
+    },
+    {
+      "case": "fp64-1280000-role7-callback",
+      "assembly_sha256": "a7cf7fe2306e12b018758cb7352f905f660f9eb415b3a21946f10f070cdc6e00"
+    },
+    {
+      "case": "fp64-159720-role11",
+      "assembly_sha256": "84e6ff528ddee4bb1cf87a0b294e4131a98469f079d13d35d4557ec2f0f0977c"
+    },
+    {
+      "case": "fp64-159720-role11-callback",
+      "assembly_sha256": "22d37637a25c9b172cc1b5412f1d3513b1723f26cb65bb0b1901f6233bb50159"
+    },
+    {
+      "case": "fp64-159720-role4",
+      "assembly_sha256": "a659a35e98cc6f569347c7953de46f41505b418c208be62fce810aa7845d250c"
+    },
+    {
+      "case": "fp64-159720-role4-callback",
+      "assembly_sha256": "b565c5b3e0c4b6d4cdb6f8a87cb81aedc74b6042213b2df686cd9649e9150e99"
+    },
+    {
+      "case": "fp64-159720-role6",
+      "assembly_sha256": "9d8c8e3860618014567305386e40dd0836109fccd9a205e444fbc52749686d5b"
+    },
+    {
+      "case": "fp64-159720-role6-callback",
+      "assembly_sha256": "545541529161cb52f86e80ceb4a05350fe6cb520537e5f819befa1d316eef272"
+    },
+    {
+      "case": "fp64-159720-role7",
+      "assembly_sha256": "142d7e8c1de28be877ca07dd416489f097a79d6fe4ec3bedd1f13e07967b7b41"
+    },
+    {
+      "case": "fp64-159720-role7-callback",
+      "assembly_sha256": "dcedf3ff5ffead54071ae14a329ff0b1e177d4029fd637810585afb49473a32e"
+    },
+    {
+      "case": "fp64-191664-role11",
+      "assembly_sha256": "b8038a8bc764ce7a138d3648272f99766e88a29d4b0dfd63c4817068a3f7b4ee"
+    },
+    {
+      "case": "fp64-191664-role11-callback",
+      "assembly_sha256": "9e96c41368ece40ce6fe260dc580cf60877fd979d6fa2cae46e587f3bfb8c58e"
+    },
+    {
+      "case": "fp64-191664-role4",
+      "assembly_sha256": "dfacbc78f7eda2be2cfe84d8cd8a219176416a88ee35d94c0d42d2f9bef1608b"
+    },
+    {
+      "case": "fp64-191664-role4-callback",
+      "assembly_sha256": "19a3f6917d43341606e77c3c2160aae419ef72b56d5cb7ea91a23ccbe5547c57"
+    },
+    {
+      "case": "fp64-191664-role6",
+      "assembly_sha256": "ce337aed380ae52c8cd709ecff0d7449a696d05c4550edb5a737cb851b81fde6"
+    },
+    {
+      "case": "fp64-191664-role6-callback",
+      "assembly_sha256": "5d098d660247b681136dbf99118df49b0791755de86611fa00dd7a1f66c074c6"
+    },
+    {
+      "case": "fp64-191664-role7",
+      "assembly_sha256": "e91153212330f37577f1aacd5f3ff137347be193f4edc2bcb3236d0ef9190986"
+    },
+    {
+      "case": "fp64-191664-role7-callback",
+      "assembly_sha256": "3f353551755a62f6afbee7ddfdba5f81aa44984d2a8c9bf63636ddbed3d41f75"
+    },
+    {
+      "case": "fp64-2725888-role11",
+      "assembly_sha256": "42d67364d007c8a64ac3d45953a80026159a59d4db08c9f51ac80b59ad7dcb10"
+    },
+    {
+      "case": "fp64-2725888-role11-callback",
+      "assembly_sha256": "74cabc5f92ad5f6e4fa3e11053e8307c6da30086b4b86154df12aa5fd65a5412"
+    },
+    {
+      "case": "fp64-2725888-role4",
+      "assembly_sha256": "a51446dcb2c6ef5436d346e23f4672ad784e3ab0126596406336a44b417931e3"
+    },
+    {
+      "case": "fp64-2725888-role4-callback",
+      "assembly_sha256": "90d5f497fd0cb36fa1c9c948e622635ff7a028a25d6321a8f58f9c7465fdc2c5"
+    },
+    {
+      "case": "fp64-2725888-role6",
+      "assembly_sha256": "5d5fe03500634fc5b7b6d6f6e6f24c2732033fd46322e42e1803620f6d07b40d"
+    },
+    {
+      "case": "fp64-2725888-role6-callback",
+      "assembly_sha256": "ae30c6e4365e1927ba3f11226a63f04e7123f1bf7622c121e2649d5b64460206"
+    },
+    {
+      "case": "fp64-2725888-role7",
+      "assembly_sha256": "07418fe3393eed2d0040e36204990defff111b84d8abac165615a60946165f7e"
+    },
+    {
+      "case": "fp64-2725888-role7-callback",
+      "assembly_sha256": "a0972930139fc3aa27b7b3f0a90b20cbef163b3ccd4ea2b0a7daad6960e83b47"
+    },
+    {
+      "case": "fp64-82944-role4",
+      "assembly_sha256": "99a7f1e89df7b292587248ed70ca59154e5a0f77c8ed9c0285389daa950c0035"
+    },
+    {
+      "case": "fp64-82944-role4-callback",
+      "assembly_sha256": "5577903c8cc1330a1fd6de8a395e9ae548a556b46d1079e20b366486dc6dca3e"
+    },
+    {
+      "case": "fp64-82944-role5",
+      "assembly_sha256": "cdad5785de281e197b376561344525e88d8156a7e65428ce31de66a0d32a2ed0"
+    },
+    {
+      "case": "fp64-82944-role5-callback",
+      "assembly_sha256": "d4b1849d9cb8e87521d87f6caedee06750cb395c7fb604c48098ef5dd46ade99"
+    },
+    {
+      "case": "fp64-82944-role6",
+      "assembly_sha256": "c9f2c184976cd6957fa66836777febe7d551e7c8dbc6d30a5d91f6a05de929f5"
+    },
+    {
+      "case": "fp64-82944-role6-callback",
+      "assembly_sha256": "99330bfdd88b91b91139f4138754e268ffa8ac429d5f05dc26ca71720bb6aede"
+    },
+    {
+      "case": "fp64-82944-role7",
+      "assembly_sha256": "8e8cdba015ce0c8dcdf62cf4e8b89eeab825b7e6551ce0e00438150c7cc240c5"
+    },
+    {
+      "case": "fp64-82944-role7-callback",
+      "assembly_sha256": "74495abfda73a62b3a88751440c3bb7f22d724f0eff4b4b479e05f7d87fe73f9"
+    }
+  ],
+  "errors": [],
+  "host_math_compiler": "/opt/rh/gcc-toolset-12/root/usr/bin/g++",
+  "device_compiler": "/public/software/compiler/dtk-26.04/bin/hipcc"
+}

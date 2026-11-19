@@ -132,10 +132,25 @@ template <typename T> __device__ __forceinline__ T real_folded_value(T v, size_t
         v.y = -v.y;
     return v;
 }
+template <typename T> __device__ __forceinline__ T real_shuffle_pair(T value, int lane, int width)
+{
+    if constexpr(sizeof(T) == sizeof(unsigned int))
+    {
+        // A complex half fits in one shuffle word.
+        unsigned int word;
+        __builtin_memcpy(&word, &value, sizeof(word));
+        word = __shfl(word, lane, width);
+        __builtin_memcpy(&value, &word, sizeof(word));
+        return value;
+    }
+    else
+        return T { __shfl(value.x, lane, width), __shfl(value.y, lane, width) };
+}
 template <typename T> __device__ __forceinline__ void real_post_pair(T p, T q, T w, T& own, T& other)
 {
-    const auto ux = (p.x + q.x) * 0.5, uy = (p.y + q.y) * 0.5;
-    const auto vx = (p.x - q.x) * 0.5, vy = (p.y - q.y) * 0.5;
+    const auto half = real_type_t<T>{0.5};
+    const auto ux = (p.x + q.x) * half, uy = (p.y + q.y) * half;
+    const auto vx = (p.x - q.x) * half, vy = (p.y - q.y) * half;
     const auto a = vx * w.y + uy * w.x, b = uy * w.y - vx * w.x;
     own = T { ux + a, vy + b };
     other = T { ux - a, b - vy };
@@ -154,7 +169,7 @@ template <typename T> __device__ __forceinline__ T real_inverse_endpoints(T p)
 }
 template <typename T> __device__ __forceinline__ T real_inverse_middle(T p)
 {
-    return T { 2 * p.x, -2 * p.y };
+    return T { p.x + p.x, -(p.y + p.y) };
 }
 )src";
 }
@@ -162,23 +177,14 @@ template <typename T> __device__ __forceinline__ T real_inverse_middle(T p)
 inline std::string real_odd_inverse_device_helpers()
 {
     return R"src(
-__device__ __forceinline__ double real_xor_sign(double value, unsigned long long mask)
-{
-    unsigned long long bits;
-    __builtin_memcpy(&bits, &value, sizeof(bits));
-    bits ^= mask;
-    __builtin_memcpy(&value, &bits, sizeof(value));
-    return value;
-}
-
 template <typename T>
 __device__ __forceinline__ void real_pre_pair_odd(T p, T q, unsigned int index, T& own, T& other)
 {
     // The sum of the even and odd spectra does not depend on their order.
     // For the difference, odd indices exchange the two spectra.
-    const auto sign = static_cast<unsigned long long>(index & 1u) << 63;
     const auto sx = p.x + q.x, sy = p.y - q.y;
-    const auto dx = real_xor_sign(p.x - q.x, sign), dy = real_xor_sign(p.y + q.y, sign);
+    const auto rx = p.x - q.x, ry = p.y + q.y;
+    const auto dx = (index & 1u) ? -rx : rx, dy = (index & 1u) ? -ry : ry;
     own = T { sx - dy, sy + dx };
     other = T { sx + dy, dx - sy };
 }

@@ -139,10 +139,8 @@ struct StockhamKernelPackedInverseRows : StockhamKernelCCRealRows
                     Call { "real_pre_pair", { scalar_type }, { p, q, phase, own, other } } } };
                 a += Assign { R[h * f + w], own };
                 Expression source = (Literal { lanes } - lane) % lanes;
-                a += Assign { exchanged.x(),
-                    CallExpr { "__shfl", { other.x(), source, Literal { lanes } } } };
-                a += Assign { exchanged.y(),
-                    CallExpr { "__shfl", { other.y(), source, Literal { lanes } } } };
+                a += Assign { exchanged,
+                    CallExpr { "real_shuffle_pair", { other, source, Literal { lanes } } } };
                 a += If { lane != 0,
                     { Assign { R[(butterflies - 1 - h) * f + f - 1 - w], exchanged } } };
                 if (h == 0 && w > 0)
