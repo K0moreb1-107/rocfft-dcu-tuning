@@ -75,16 +75,18 @@ def main():
             print('validation failed', report['failures'][-1], flush=True)
             dump(path, report)
 
-    for index, case in enumerate([hot, cool, *(c for c in cases if c is not hot)]):
+    def validate_parent(case):
         result = check(dict(N=case['N'], func=case['func']), 'numerical and dispatch',
                        lambda: check_case(case, binary, env, out, cache, catalogue))
         if result:
             report['cases'].append(result)
-        if index < 2 and report['failures']:
+
+    for case in (hot, cool):
+        validate_parent(case)
+        if report['failures']:
             raise ValueError(f'Smoke validation failed: {report["failures"][-1]}')
-        if index % 15 == 0:
-            dump(path, report)
-            print('validation', index + 1, len(cases)+1, 'failures', len(report['failures']), flush=True)
+    dump(path, report)
+    print('validated native abnormal and normal smoke cases', flush=True)
 
     layout = out/'check-layout'
     install = Path(built['arm']['install'])
@@ -95,13 +97,26 @@ def main():
     layout_probes = [(mode, [layout, mode]) for mode in ('inplace', 'strided', 'callback')]
     precision_probes = [(f'{n}-{p}-{d}', [precision, n, p, d, 'check']) for n in (2754, 4802)
                         for p in ('fp16', 'fp32') for d in ('forward', 'inverse')]
+
+    def validate_extra(command, tag):
+        result = profile_extra(command, env, out, cache, tag)
+        require(result['numerical']['pass'], f'Numerical validation failed for {tag}')
+        result['objects'] = [obj['sha256'] for obj in catalogue.observe(cache, result)]
+        return result
+
     for tag, command in [*layout_probes, *precision_probes]:
-        result = check(tag, 'layout/precision', lambda: profile_extra(command, env, out, cache, tag))
+        result = check(tag, 'layout/precision', lambda: validate_extra(command, tag))
         if result:
-            require(result['numerical']['pass'], f'Numerical validation failed for {tag}')
-            result['objects'] = [obj['sha256'] for obj in catalogue.observe(cache, result)]
             report['extras'].append(result)
-        dump(path, report)
+    dump(path, report)
+    require(not report['failures'], f'Layout or precision checks failed: {report["failures"]}')
+    print('validated', len(report['extras']), 'layout and precision probes', flush=True)
+
+    for index, case in enumerate((c for c in cases if c is not hot), 3):
+        validate_parent(case)
+        if index % 15 == 0:
+            dump(path, report)
+            print('validation', index, len(cases)+1, 'failures', len(report['failures']), flush=True)
 
     report['catalogue'] = catalogue.entries
     report['complete'] = not report['failures'] and len(report['cases']) == len(cases)+1

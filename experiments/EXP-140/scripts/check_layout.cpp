@@ -14,6 +14,7 @@ using Complex = rocfft_complex<double>;
 __device__ void scaled_store(Complex* buffer, size_t offset, Complex value, void*, void*)
 {
     buffer[offset] = {2 * value.x, 2 * value.y};
+    return;
 }
 
 __device__ auto store_pointer = scaled_store;
