@@ -361,18 +361,19 @@ struct StockhamKernel : public StockhamGeneratorSpecs
                && std::equal(factors.begin(), factors.end(), expected_factors.begin());
     }
 
-    Expression lds_address(const Expression& index) const
+    Expression lds_address(const Expression& index, Component component) const
     {
-        if(half_lds && precisions.size() == 1
-           && precisions.front() == rocfft_precision_double)
+        if(component != Component::BOTH && half_lds && ebtype == EmbeddedType::NONE
+           && !interleave_last_pass && !packed_tr_input && IsPo2(transforms_per_block)
+           && precisions.size() == 1 && precisions.front() == rocfft_precision_double)
         {
             const auto addr = vrender(index);
             // Match the folded bit to the Stockham group stride.
             if(length == 256 && factors == std::vector<unsigned int>{8, 4, 8})
                 return Literal{"((" + addr + ") ^ ((" + addr + ") >> 3))"};
-            if(length == 512)
+            if(length == 512 && factors == std::vector<unsigned int>{8, 8, 8})
                 return Literal{"((" + addr + ") ^ ((" + addr + ") >> 4))"};
-            if(length == 1024)
+            if(length == 1024 && factors == std::vector<unsigned int>{8, 8, 4, 4})
                 return Literal{"((" + addr + ") ^ ((" + addr + ") >> 6))"};
         }
         return index;
@@ -441,7 +442,7 @@ struct StockhamKernel : public StockhamGeneratorSpecs
         {
             const auto tid = Parens{thread + dt + h * threads_per_transform};
             const auto idx = offset_lds + (tid + w * length / width) * lstride;
-            work += Assign(l_offset, lds_address(idx));
+            work += Assign(l_offset, lds_address(idx, component));
 
             switch(component)
             {
@@ -479,7 +480,7 @@ struct StockhamKernel : public StockhamGeneratorSpecs
                              + (Parens{tid / cumheight} * (width * cumheight) + tid % cumheight
                                 + w * cumheight)
                                    * lstride;
-            work += Assign(l_offset, lds_address(idx));
+            work += Assign(l_offset, lds_address(idx, component));
 
             switch(component)
             {
