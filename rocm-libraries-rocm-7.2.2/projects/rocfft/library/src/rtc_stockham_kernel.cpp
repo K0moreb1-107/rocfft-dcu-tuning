@@ -41,11 +41,9 @@ static bool sbrc_static_load_available(const StockhamGeneratorSpecs& specs)
 
 static bool packed_tr_input_available(const LeafNode&               node,
                                       const StockhamGeneratorSpecs& specs,
-                                      const std::string&            gpu_arch,
                                       CallbackType                  cbtype)
 {
-    if((gpu_arch != "gfx936" && gpu_arch.rfind("gfx936:", 0) != 0)
-       || node.scheme != CS_KERNEL_STOCKHAM || node.precision != rocfft_precision_double
+    if(node.scheme != CS_KERNEL_STOCKHAM || node.precision != rocfft_precision_double
        || node.batch != 1 || node.placement != rocfft_placement_notinplace
        || node.inArrayType != rocfft_array_type_complex_interleaved
        || node.outArrayType != rocfft_array_type_complex_interleaved
@@ -77,7 +75,7 @@ static bool packed_tr_input_available(const LeafNode&               node,
 }
 
 RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&    node,
-                                                              const std::string& gpu_arch,
+                                                              const std::string&,
                                                               bool               enable_callbacks)
 {
     RTCStockhamGenerator generator;
@@ -139,8 +137,7 @@ RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&   
               && callback_type == CallbackType::NONE && specs->direct_to_from_reg;
 
         specs->real_io         = node.real_io;
-        specs->packed_tr_input
-            = packed_tr_input_available(node, *specs, gpu_arch, callback_type);
+        specs->packed_tr_input = packed_tr_input_available(node, *specs, callback_type);
         switch(node.real_io.role)
         {
         case RealBlockRole::FoldedPackedColumns:

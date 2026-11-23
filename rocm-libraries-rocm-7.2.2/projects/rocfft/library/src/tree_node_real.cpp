@@ -226,8 +226,7 @@ bool RealTransEvenNode::CanFuseLocalReal(size_t n) const
        || outStride.front() != 1 || iOffset || oOffset)
         return false;
 
-    if(n < 65536 || n > (size_t(1) << 24) || deviceProp.warpSize != 64
-       || !is_device_gcn_arch(deviceProp, "gfx936"))
+    if(n < 65536 || n > (size_t(1) << 24) || deviceProp.warpSize != 64)
         return false;
 
     if(direction == 1)
