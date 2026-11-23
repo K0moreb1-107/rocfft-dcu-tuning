@@ -100,12 +100,12 @@ struct RealBlockIO
     {
         return threads && workgroup && workgroup % threads == 0;
     }
-    static bool CanRegisterPre(size_t length, size_t first_factor, size_t threads)
+    static bool CanRegisterPre(size_t length, size_t first_factor, size_t threads, size_t wave_size)
     {
         if(!first_factor || !threads)
             return false;
         const auto k = length / first_factor, lanes = std::min(k, threads);
-        return first_factor % 2 == 0 && lanes && lanes <= 64 && (lanes & (lanes - 1)) == 0
+        return first_factor % 2 == 0 && lanes && lanes <= wave_size && (lanes & (lanes - 1)) == 0
                && k % lanes == 0 && threads % lanes == 0;
     }
 };

@@ -151,7 +151,8 @@ RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&   
             specs->real_io.load                   = RealBlockLoad::Registers;
             if(node.real_io.IsPackedInverseRows()
                && !RealBlockIO::CanRegisterPre(
-                   specs->length, specs->factors.front(), specs->threads_per_transform))
+                   specs->length, specs->factors.front(), specs->threads_per_transform,
+                   node.deviceProp.warpSize))
                 specs->real_io.load = RealBlockLoad::LDS;
             if(node.real_io.role == RealBlockRole::FoldedSpectrumRows
                && !RealBlockIO::CanRegisterInput(specs->threads_per_transform,

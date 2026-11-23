@@ -18,11 +18,14 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+#include <limits>
+
 #include "tree_node_real.h"
 #include "../../shared/arithmetic.h"
 #include "function_pool.h"
 #include "node_factory.h"
 #include "real2complex.h"
+#include "twiddles.h"
 
 // work out the real and complex lengths on a real-complex plan, and
 // return pointers to those lengths
@@ -217,16 +220,13 @@ void RealTransCmplxNode::AssignParams_internal()
 #define ROCFFT_TRTRT_REAL_FUSION 1
 #endif
 
-bool RealTransEvenNode::CanFuseLocalReal(size_t n) const
+bool RealTransEvenNode::CanFuseLocalReal() const
 {
     if(dimension != 1 || length.size() != 1 || batch != 1 || placement != rocfft_placement_notinplace)
         return false;
 
     if(inStride.size() != 1 || outStride.size() != 1 || inStride.front() != 1
        || outStride.front() != 1 || iOffset || oOffset)
-        return false;
-
-    if(n < 65536 || n > (size_t(1) << 24) || deviceProp.warpSize != 64)
         return false;
 
     if(direction == 1)
@@ -239,6 +239,11 @@ bool RealTransEvenNode::CanFuseLocalReal(size_t n) const
 
 bool RealTransEvenNode::CCRealKernelsAvailable(size_t columns, size_t rows) const
 {
+    // The Stockham large-twiddle lookup supports at most three segments.
+    const size_t n = 2 * columns * rows;
+    if(n > (size_t{1} << (3 * LTWD_BASE_DEFAULT)))
+        return false;
+
     const FMKey cc_key(columns, precision, CS_KERNEL_STOCKHAM_BLOCK_CC);
     const FMKey rc_key(rows, precision, CS_KERNEL_STOCKHAM_BLOCK_RC, TILE_ALIGNED);
     if(!pool.has_function(cc_key) || !pool.has_function(rc_key))
@@ -259,8 +264,7 @@ bool RealTransEvenNode::CCRealKernelsAvailable(size_t columns, size_t rows) cons
        || cc.transforms_per_block < lds_divisor)
         return false;
 
-    size_t       cc_elements = columns * cc.transforms_per_block / lds_divisor;
-    const size_t n           = 2 * columns * rows;
+    size_t cc_elements = columns * cc.transforms_per_block / lds_divisor;
     if(direction == 1 && cc.use_3steps_for_length(n))
     {
         size_t base, steps;
@@ -276,9 +280,9 @@ bool RealTransEvenNode::TryBuildCCLocalTree(const TreeNode& cfft, size_t n)
     if(cfft.scheme != CS_L1D_CC)
         return false;
 
-    // CC construction has already established the two factors and leaf schemes.
-    const auto& col = *cfft.childNodes.front();
-    const size_t c = col.length[0], q = col.length[1];
+    // NodeFactory appends the column length before the CC node is expanded.
+    const size_t c = cfft.length.back();
+    const size_t q = cfft.length.front() / c;
     if(!CCRealKernelsAvailable(c, q))
         return false;
 
@@ -330,13 +334,23 @@ bool RealTransEvenNode::TryBuildCCLocalTree(const TreeNode& cfft, size_t n)
 
 bool RealTransEvenNode::TryBuildTRTRTRealTree(std::unique_ptr<TreeNode>& cfft, size_t n)
 {
+    constexpr int tile = 32;
+    // The real transpose uses unsigned-int lengths and up to four twiddle segments.
     if(cfft->scheme != CS_L1D_TRTRT || precision != rocfft_precision_double
-       || cfft->childNodes.size() != 5
-       || deviceProp.sharedMemPerBlock < 2 * 32 * 33 * 2 * sizeof(double))
+       || n > std::numeric_limits<unsigned int>::max()
+       || deviceProp.maxThreadsPerBlock < tile * tile || deviceProp.maxThreadsDim[0] < tile
+       || deviceProp.maxThreadsDim[1] < tile
+       || deviceProp.sharedMemPerBlock < 2 * tile * (tile + 1) * 2 * sizeof(double))
         return false;
 
-    const size_t l = cfft->childNodes[1]->length[0];
-    const size_t r = cfft->childNodes[3]->length[0];
+    const size_t l = cfft->length.back();
+    const size_t r = cfft->length.front() / l;
+    // The middle transpose's paired domain fits in the first and last stages' grid.
+    const size_t grid = DivRoundingUp<size_t>(l, tile) * DivRoundingUp<size_t>(r, tile);
+    if(grid > static_cast<size_t>(deviceProp.maxGridSize[0]))
+        return false;
+
+    cfft->RecursiveBuildTree();
     RealBlockIO io{RealBlockRole::TransposeInput, RealBlockLoad::Registers, n, l, r};
     cfft->childNodes[0]->real_io = io;
     io.role = RealBlockRole::TransposeMiddle;
@@ -427,16 +441,15 @@ void RealTransEvenNode::BuildTree_internal(SchemeTreeVec& child_scheme_trees)
     cfftPlanData.length    = *realLength;
     cfftPlanData.length[0] = cfftPlanData.length[0] / 2;
     auto cfftPlan          = NodeFactory::CreateExplicitNode(cfftPlanData, this, determined_scheme);
-    // NB: the buffer is real, but we treat it as complex
-    cfftPlan->RecursiveBuildTree((noSolution) ? nullptr : child_scheme_trees[fft_node_id].get());
-
-    if(noSolution && cfftPlan->fuseBlue == BFT_NONE && CanFuseLocalReal(n))
+    if(noSolution && cfftPlan->fuseBlue == BFT_NONE && CanFuseLocalReal())
     {
         if(ROCFFT_CC_REAL_FUSION && TryBuildCCLocalTree(*cfftPlan, n))
             return;
         if(ROCFFT_TRTRT_REAL_FUSION && TryBuildTRTRTRealTree(cfftPlan, n))
             return;
     }
+
+    cfftPlan->RecursiveBuildTree(noSolution ? nullptr : child_scheme_trees[fft_node_id].get());
 
     if(noSolution)
     {
