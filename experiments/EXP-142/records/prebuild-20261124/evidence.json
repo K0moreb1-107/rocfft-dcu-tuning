@@ -1,0 +1,54 @@
+{
+  "experiment": "EXP-142",
+  "source_commit": "34f807f36af3ff693d90edff4c68abd42964655b",
+  "rocfft_tree": "ac7f1e96d80c08f08bd3dee41365bd0eb8cea5f8",
+  "starting_experiment_commit": "42f776897da1bca32beb8e8e493fd6a2ccbf3c32",
+  "build_config": {
+    "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-sbrr-streaming-build-20261124.json",
+    "sha256": "2b963238a1604a6d662c9e59a2b04d75b80edf6cf5322f7a37e226bfe1fa008d"
+  },
+  "build_preview": {
+    "path": "/public/home/zhangkewei/zr/experiments/EXP-142/records/prebuild-20261124/build-preview.json",
+    "sha256": "f87f5b8d19f8daa26117b0b408175f8cd189efe0a20c4b37c95fb94466ea6167"
+  },
+  "reference_compile_job": "1194554",
+  "reference_compile_source": "9e0da98ca8a9d0eb104690abd53beb0955d4e3e2",
+  "preflight": {
+    "complete": true,
+    "report": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-142/artifacts/preflight/repro-34f807f3-20261124-r3/preflight.json",
+      "sha256": "9fee643fba22c0092650e114d373e694187dec7816c27eb0bc22c9f18a1d71b3"
+    },
+    "source_inputs_matched_to_git": 79,
+    "recorded_inputs": 85,
+    "host_compile_units": [
+      "rtc_stockham_gen.cpp",
+      "rtc_stockham_kernel.cpp",
+      "tree_node.cpp",
+      "tree_node_1D.cpp"
+    ],
+    "resolver_cases": 17,
+    "rtc_kernels": 18,
+    "passing_code_objects": 18,
+    "passing_assembly": 18,
+    "zero_private_segment": 18,
+    "zero_vgpr_spill": 18,
+    "zero_sgpr_spill": 14,
+    "examples": {
+      "real_2401_dp_c343_fwd_op": {
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 30,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 65,
+        "vgpr_spill_count": 0
+      },
+      "real_595_dp_fwd_op": {
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 100,
+        "sgpr_spill_count": 2,
+        "vgpr_count": 171,
+        "vgpr_spill_count": 0
+      }
+    }
+  }
+}
