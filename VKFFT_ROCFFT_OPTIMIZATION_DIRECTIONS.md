@@ -7900,3 +7900,5 @@ z2d 在合并末段的半容量共享存储路径中，复用末轮前已有的�
 目标是减少普通 SBRR 的寄存器溢出及私有段。能在 LDS 预算内承载分段状态时，分段执行按当前 radix 使用寄存器并在 LDS 中交换数据。双缓冲超出 LDS 容量且寄存器压力较高时，提高每个 FFT 的线程数。改动集中在 `sbrr_streaming_plan.h`、`stockham_gen.h`、`stockham_gen_base.h`、`stockham_gen_rr.h`、`rtc_stockham_gen.cpp`、`rtc_stockham_kernel.cpp`、`tree_node.cpp` 与 `tree_node_1D.cpp`。
 
 按独立 `gfx936` Release 构建验收，CC 与 TRTRT 实数融合按既有参数启用。正式构建成功后单独验证设备数值和实际路径，优先覆盖 595 点叶核的双缓冲分段和 2401 点叶核的 TPT 提升。数值采用严格 `<1e-9`。通过后按 v3 同卡独占、10 次预热和 30 次正式样本比较整次 FFT 中位数，保留未命中对照与回退结果。配置、离线预检与只读构建预览见 `experiments/EXP-142/records/prebuild-20261124/`。
+
+正式任务已提交。EXP142 构建 1206469，验证 1206471。EXP141 父提交 `42f77689` 从 Git 导出独立构建 1206470，验证 1206472。性能任务 1206473 依赖两项验证成功，在同一张独占 gfx936 上对照 EXP142、父版本和官方 rocFFT。计时清单有 30 个长度、42 个方向用例。提交回执与依赖见 `experiments/EXP-142/records/submission-20261124/submitted-jobs.json`。

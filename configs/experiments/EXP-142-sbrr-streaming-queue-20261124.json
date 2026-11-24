@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-142",
+  "gpu_arch": "gfx936",
+  "run_id": "EXP-142-sbrr-streaming-queue-20261124",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "01:30:00",
+    "dependency": "afterok:1206471:1206472"
+  },
+  "revalidated_measurement": {
+    "validation_config": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-sbrr-streaming-validate-20261124/submit-manifest.json",
+    "validation_job_id": "1206471",
+    "validation_arm": "candidate",
+    "measurement_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-sbrr-streaming-performance-20261124.json",
+    "measurement_config_sha256": "09f329c2f3dacbe4d6a4836ca0708a5ea427bde88e49dbccdad19a63c1320ee1",
+    "reference_validations": {
+      "previous": {
+        "validation_config": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-parent-validate-20261124/submit-manifest.json",
+        "validation_job_id": "1206472"
+      }
+    }
+  }
+}
