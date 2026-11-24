@@ -72,7 +72,9 @@ struct StockhamKernel : public StockhamGeneratorSpecs
             workgroup_size = threads_per_transform * transforms_per_block;
         }
 
-        nregisters                = compute_nregisters(length, factors, threads_per_transform);
+        nregisters                = ping_pong_streaming
+                                        ? *std::max_element(factors.begin(), factors.end())
+                                        : compute_nregisters(length, factors, threads_per_transform);
         R.size                    = Expression{nregisters};
         lds_reg_sync.decl_default = Literal{"true"};
     }

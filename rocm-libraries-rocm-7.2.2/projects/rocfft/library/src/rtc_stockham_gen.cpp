@@ -134,6 +134,8 @@ std::string stockham_rtc_kernel_name(const StockhamGeneratorSpecs&    specs,
 
     if(specs.half_lds && ppType == PPT_NONE)
         kernel_name += "_halfLds";
+    if(specs.ping_pong_streaming && ppType == PPT_NONE)
+        kernel_name += "_pingpong";
 
     if(specs.static_dim)
     {
@@ -406,11 +408,14 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
         {
         case PPT_NONE:
         {
-            lds2reg = std::make_unique<Function>(kernel->generate_lds_to_reg_input_function());
-            reg2lds = std::make_unique<Function>(kernel->generate_lds_from_reg_output_function());
-            device  = std::make_unique<Function>(kernel->generate_device_function());
-            if(scheme == CS_KERNEL_STOCKHAM)
-                device->qualifier += " __forceinline__";
+            if(!(scheme == CS_KERNEL_STOCKHAM && specs.ping_pong_streaming))
+            {
+                lds2reg = std::make_unique<Function>(kernel->generate_lds_to_reg_input_function());
+                reg2lds = std::make_unique<Function>(kernel->generate_lds_from_reg_output_function());
+                device  = std::make_unique<Function>(kernel->generate_device_function());
+                if(scheme == CS_KERNEL_STOCKHAM)
+                    device->qualifier += " __forceinline__";
+            }
             break;
         }
         case PPT_SBRR:
@@ -482,7 +487,8 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
     // adjust for direction, placement, format.
     if(direction == 1)
     {
-        *device = make_inverse(*device);
+        if(device)
+            *device = make_inverse(*device);
         if(device1)
             *device1 = make_inverse(*device1);
         *global = make_inverse(*global);
@@ -531,9 +537,12 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
     if(specs.real_io.role == RealBlockRole::PackedOddInverseRows)
         src += real_odd_inverse_device_helpers();
 
-    src += lds2reg->render();
-    src += reg2lds->render();
-    src += device->render();
+    if(lds2reg)
+        src += lds2reg->render();
+    if(reg2lds)
+        src += reg2lds->render();
+    if(device)
+        src += device->render();
 
     if(ppType != PPT_NONE)
     {

@@ -228,4 +228,173 @@ struct StockhamKernelRR : public StockhamKernel
         stmts += real2cmplx_pre_post(length, threads_per_transform, twd_offset);
         return stmts;
     }
+
+    StatementList emit_streaming_group(unsigned int      npass,
+                                       unsigned int      width,
+                                       unsigned int      cumheight,
+                                       const Expression& tid_expr,
+                                       const Variable&   ping_stride) const
+    {
+        const unsigned int nbfly        = length / width;
+        const unsigned int first_factor = factors.front();
+        const bool         is_first     = (npass == 0);
+        const bool         is_last      = (npass + 1 == factors.size());
+        const bool         use_ping     = (factors.size() >= 3);
+        const Expression   src_base     = (use_ping && (npass % 2 == 0))
+                                              ? Expression{ping_stride + offset_lds}
+                                              : Expression{offset_lds};
+        const Expression   dst_base     = (use_ping && (npass % 2 == 1))
+                                              ? Expression{ping_stride + offset_lds}
+                                              : Expression{offset_lds};
+
+        StatementList work;
+        for(unsigned int w = 0; w < width; ++w)
+        {
+            const auto idx = Parens{tid_expr + w * nbfly};
+            if(is_first)
+                work += Assign{R[w], LoadGlobal{buf, offset + idx * stride0}};
+            else
+                work += Assign{R[w], lds_complex[src_base + idx]};
+        }
+
+        if(!is_first)
+        {
+            for(unsigned int w = 1; w < width; ++w)
+            {
+                const auto tidx = cumheight - first_factor + (w - 1)
+                                  + (width - 1) * (Parens{Expression{tid_expr}} % cumheight);
+                work += Assign{W, twiddles[tidx]};
+                work += Assign{t, TwiddleMultiply{R[w], W}};
+                work += Assign{R[w], t};
+            }
+        }
+
+        std::vector<Expression> bfly_args;
+        bfly_args.reserve(width);
+        for(unsigned int w = 0; w < width; ++w)
+            bfly_args.push_back(R + w);
+        work += Butterfly{true, bfly_args};
+
+        for(unsigned int w = 0; w < width; ++w)
+        {
+            const Expression dst_idx
+                = (cumheight == 1)
+                      ? Expression{Parens{Expression{tid_expr}} * width + w}
+                      : Expression{Parens{Parens{Expression{tid_expr}} / cumheight}
+                                       * (width * cumheight)
+                                   + Parens{Expression{tid_expr}} % cumheight + w * cumheight};
+            if(is_last)
+                work += StoreGlobal{buf, offset + Parens{Expression{dst_idx}} * stride0, R[w]};
+            else
+                work += Assign{lds_complex[dst_base + dst_idx], R[w]};
+        }
+
+        return work;
+    }
+
+    Function generate_ping_pong_global_function()
+    {
+        Function f("forward_length" + std::to_string(length) + "_" + tiling_name());
+        f.qualifier     = "__global__";
+        f.launch_bounds = workgroup_size;
+
+        StatementList& body = f.body;
+        body += CommentLines{
+            "radix-width streaming Ping-Pong LDS kernel:",
+            "  uses " + std::to_string(threads_per_transform) + " threads per transform",
+            "  does " + std::to_string(transforms_per_block) + " transforms per thread block"};
+        body += Declaration{R};
+        body += LDSDeclaration{scalar_type.name};
+        body += Declaration{offset, 0};
+        body += Declaration{offset_lds};
+        body += Declaration{stride_lds};
+        body += Declaration{batch};
+        body += Declaration{transform};
+        body += Declaration{W};
+        body += Declaration{t};
+
+        body += CallbackLoadDeclaration{scalar_type.name, callback_type.name};
+        body += CallbackStoreDeclaration{scalar_type.name, callback_type.name};
+
+        body += LineBreak{};
+        body += CommentLines{"offsets"};
+        collect_length_stride(body);
+        body += calculate_offsets();
+        body += Assign{thread, thread_id % threads_per_transform};
+
+        Variable ping_stride{"ping_stride", "const unsigned int"};
+        if(factors.size() >= 3)
+            body += Declaration{ping_stride, transforms_per_block * stride_lds};
+
+        Variable h_var{"h", "unsigned int"};
+        for(unsigned int npass = 0; npass < factors.size(); ++npass)
+        {
+            const unsigned int width     = factors[npass];
+            const unsigned int cumheight = product(factors.begin(), factors.begin() + npass);
+            const unsigned int nbfly     = length / width;
+            const unsigned int iheight   = nbfly / threads_per_transform;
+            const unsigned int rem       = nbfly % threads_per_transform;
+            const bool         io_pass   = (npass == 0) || (npass + 1 == factors.size());
+
+            body += LineBreak{};
+            body += CommentLines{"streaming pass " + std::to_string(npass) + ", radix "
+                                 + std::to_string(width)};
+            if(npass > 0)
+                body += sync_threads();
+
+            StatementList pass_body;
+            if(threads_per_transform > nbfly)
+            {
+                pass_body += If{
+                    thread < nbfly,
+                    emit_streaming_group(npass, width, cumheight, thread, ping_stride)};
+            }
+            else
+            {
+                if(iheight == 1)
+                {
+                    pass_body
+                        += emit_streaming_group(npass, width, cumheight, thread, ping_stride);
+                }
+                else if(iheight > 1)
+                {
+                    pass_body += For{
+                        h_var,
+                        0u,
+                        h_var < iheight,
+                        1u,
+                        emit_streaming_group(npass,
+                                             width,
+                                             cumheight,
+                                             Parens{thread + h_var * threads_per_transform},
+                                             ping_stride),
+                        false};
+                }
+                if(rem > 0)
+                {
+                    const unsigned int dt = iheight * threads_per_transform;
+                    pass_body += If{
+                        thread + dt < nbfly,
+                        emit_streaming_group(
+                            npass, width, cumheight, Parens{thread + dt}, ping_stride)};
+                }
+            }
+
+            if(io_pass)
+                body += If{inbound, pass_body};
+            else
+                body += pass_body;
+        }
+
+        f.templates = global_templates();
+        f.arguments = global_arguments();
+        return f;
+    }
+
+    Function generate_global_function() override
+    {
+        if(ping_pong_streaming)
+            return generate_ping_pong_global_function();
+        return StockhamKernel::generate_global_function();
+    }
 };

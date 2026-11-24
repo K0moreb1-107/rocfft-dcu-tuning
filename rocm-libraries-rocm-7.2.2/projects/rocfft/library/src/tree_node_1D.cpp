@@ -18,6 +18,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+#include "sbrr_streaming_plan.h"
 #include "tree_node_1D.h"
 #include "../../shared/arithmetic.h"
 #include "../../shared/precision_type.h"
@@ -900,17 +901,18 @@ void Stockham1DNode::SetupGridParam_internal(GridParam& gp)
     for(size_t j = 1; j < length.size(); j++)
         batch_accum *= length[j];
 
-    auto kernel = GetKernel();
+    auto       kernel = GetKernel();
+    const auto plan   = ResolveSbrrExecutionPlan(*this, kernel);
 
-    bwd      = kernel.transforms_per_block;
-    wgs      = kernel.workgroup_size;
+    bwd      = plan.transforms_per_block;
+    wgs      = plan.workgroup_size;
     gp.b_x   = (batch_accum + bwd - 1) / bwd;
     gp.wgs_x = wgs;
 
     // we don't even need lds (kernel_1,2,3,4,5,6,7,10,11,13,17) since we don't use them at all
     // TODO: we can even use swizzle to do the butterfly shuffle if threads_per_transform[0] <= warpSize
     //       such as kernel_8 = [4, 2] can probably gain some perf.
-    if(kernel.threads_per_transform[0] <= deviceProp.warpSize && ebtype == EmbeddedType::NONE
+    if(plan.threads_per_transform <= deviceProp.warpSize && ebtype == EmbeddedType::NONE
        && kernel.factors.size() == 1)
         lds = 0;
     else
