@@ -1,0 +1,187 @@
+{
+  "smoke": [
+    {
+      "N": 505750,
+      "func": "z2z_1d",
+      "expected": {
+        "candidate": {
+          "length": 595,
+          "tpt": 17,
+          "block": [
+            17,
+            1,
+            1
+          ],
+          "grid": [
+            850,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 19040,
+          "pingpong": true
+        },
+        "previous": {
+          "length": 595,
+          "tpt": 17,
+          "block": [
+            51,
+            1,
+            1
+          ],
+          "grid": [
+            284,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 14280,
+          "pingpong": false
+        }
+      }
+    },
+    {
+      "N": 4321800,
+      "func": "z2z_1d",
+      "expected": {
+        "candidate": {
+          "length": 2401,
+          "tpt": 343,
+          "block": [
+            343,
+            1,
+            1
+          ],
+          "grid": [
+            1800,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 19208,
+          "pingpong": false
+        },
+        "previous": {
+          "length": 2401,
+          "tpt": 49,
+          "block": [
+            49,
+            1,
+            1
+          ],
+          "grid": [
+            1800,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 19208,
+          "pingpong": false
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "N": 4542720,
+      "func": "z2z_1d",
+      "expected": {
+        "candidate": {
+          "length": 3840,
+          "tpt": 384,
+          "block": [
+            384,
+            1,
+            1
+          ],
+          "grid": [
+            1183,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 30720,
+          "pingpong": false
+        },
+        "previous": {
+          "length": 3840,
+          "tpt": 128,
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "grid": [
+            1183,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 30720,
+          "pingpong": false
+        }
+      }
+    },
+    {
+      "N": 1024,
+      "func": "z2z_1d",
+      "expected": {
+        "candidate": {
+          "length": 1024,
+          "tpt": 128,
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 8192,
+          "pingpong": false
+        },
+        "previous": {
+          "length": 1024,
+          "tpt": 128,
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 8192,
+          "pingpong": false
+        }
+      }
+    },
+    {
+      "N": 252875,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 505750,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 505750,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 705894,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 705894,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2097152,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2097152,
+      "func": "z2d_1d"
+    }
+  ],
+  "notes": "Use each case once on each build. Smoke requires actual named 595 ping-pong and 2401 promoted-TPT launches. The remaining checks cover a second promoted leaf, a known unchanged 1024 leaf, historical 252875 and real-direction routes with their actual dispatch evidence."
+}
