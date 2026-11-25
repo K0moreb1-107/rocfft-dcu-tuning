@@ -56,7 +56,6 @@ struct StockhamGeneratorSpecs
     unsigned int threads_per_transform = 0;
     bool         half_lds              = false;
     bool         direct_to_from_reg    = false;
-    bool         ping_pong_streaming   = false;
     bool         static_initial_reg_load = false;
     bool         static_initial_reg_load_linear = false;
     bool         packed_tr_input = false;

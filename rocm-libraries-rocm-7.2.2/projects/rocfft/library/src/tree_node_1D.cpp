@@ -18,7 +18,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
-#include "sbrr_streaming_plan.h"
+#include "sbrr_tpt_plan.h"
 #include "tree_node_1D.h"
 #include "../../shared/arithmetic.h"
 #include "../../shared/precision_type.h"
@@ -902,7 +902,7 @@ void Stockham1DNode::SetupGridParam_internal(GridParam& gp)
         batch_accum *= length[j];
 
     auto       kernel = GetKernel();
-    const auto plan   = ResolveSbrrExecutionPlan(*this, kernel);
+    const auto plan   = ResolveSbrrTptPlan(*this, kernel);
 
     bwd      = plan.transforms_per_block;
     wgs      = plan.workgroup_size;

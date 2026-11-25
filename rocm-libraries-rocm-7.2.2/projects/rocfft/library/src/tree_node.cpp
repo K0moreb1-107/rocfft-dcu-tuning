@@ -18,7 +18,6 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
-#include "sbrr_streaming_plan.h"
 #include "tree_node.h"
 #include "../../shared/precision_type.h"
 #include "function_pool.h"
@@ -332,11 +331,8 @@ void LeafNode::SetupGridParam(GridParam& gp)
                 double_half_lds_alloc = true;
             }
 
-            auto       kernel = pool.get_kernel(key);
-            const auto plan   = ResolveSbrrExecutionPlan(*this, kernel);
-            if(plan.ping_pong_streaming)
-                gp.lds_bytes *= plan.lds_buffers;
-            else if(plan.half_lds && (!double_half_lds_alloc))
+            auto kernel = pool.get_kernel(key);
+            if(kernel.half_lds && (!double_half_lds_alloc))
                 gp.lds_bytes /= 2;
         }
     }
