@@ -18,7 +18,6 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
-#include "sbrr_tpt_plan.h"
 #include "tree_node_1D.h"
 #include "../../shared/arithmetic.h"
 #include "../../shared/precision_type.h"
@@ -26,6 +25,8 @@
 #include "fuse_shim.h"
 #include "node_factory.h"
 #include "repo.h"
+#include "rtc_stockham_kernel.h"
+#include "solution_map.h"
 #include "tuning_helper.h"
 #include <numeric>
 
@@ -894,6 +895,49 @@ void CRT1DNode::AssignParams_internal()
 /*****************************************************
  * CS_KERNEL_STOCKHAM  *
  *****************************************************/
+FFTKernel Stockham1DNode::GetKernel() const
+{
+    return tuned_kernel ? *tuned_kernel : LeafNode::GetKernel();
+}
+
+void Stockham1DNode::ApplyTunedKernel()
+{
+    // Fused layouts can depend on block geometry while building the tree.
+    if(specified_key || ebtype != EmbeddedType::NONE || real_io.role != RealBlockRole::None
+       || fuseBlue != BFT_NONE || large1D)
+        return;
+
+    auto generator = RTCKernelStockham::generate_from_node(*this, deviceProp.gcnArchName, false);
+    if(!generator.valid())
+        return;
+
+    const ProblemKey problem(get_arch_name(deviceProp), generator.generate_name());
+    auto&            solutions = solution_map::get_solution_map();
+    if(!solutions.has_solution_node(problem))
+        return;
+
+    const auto& solution = solutions.get_solution_node(problem);
+    const auto& key      = solution.kernel_key;
+    if(solution.sol_node_type != SOL_KERNEL_ONLY || key.scheme != scheme
+       || key.precision != precision || key.lengths[0] != length[0])
+        return;
+
+    const auto& config = key.kernel_config;
+    const auto  tpt    = config.threads_per_transform[0];
+    const auto  wgs    = config.workgroup_size;
+    if(tpt <= 0 || config.threads_per_transform[1] != 0 || wgs <= 0
+       || wgs > deviceProp.maxThreadsPerBlock || wgs % tpt != 0
+       || static_cast<unsigned int>(wgs / tpt) != config.transforms_per_block)
+        return;
+
+    auto kernel                  = LeafNode::GetKernel();
+    kernel.threads_per_transform = config.threads_per_transform;
+    kernel.transforms_per_block  = config.transforms_per_block;
+    kernel.workgroup_size        = config.workgroup_size;
+    if(kernel.get_kernel_config() == config)
+        tuned_kernel = std::move(kernel);
+}
+
 void Stockham1DNode::SetupGridParam_internal(GridParam& gp)
 {
     // get working group size and number of transforms
@@ -901,18 +945,17 @@ void Stockham1DNode::SetupGridParam_internal(GridParam& gp)
     for(size_t j = 1; j < length.size(); j++)
         batch_accum *= length[j];
 
-    auto       kernel = GetKernel();
-    const auto plan   = ResolveSbrrTptPlan(*this, kernel);
+    auto kernel = GetKernel();
 
-    bwd      = plan.transforms_per_block;
-    wgs      = plan.workgroup_size;
+    bwd      = kernel.transforms_per_block;
+    wgs      = kernel.workgroup_size;
     gp.b_x   = (batch_accum + bwd - 1) / bwd;
     gp.wgs_x = wgs;
 
     // we don't even need lds (kernel_1,2,3,4,5,6,7,10,11,13,17) since we don't use them at all
     // TODO: we can even use swizzle to do the butterfly shuffle if threads_per_transform[0] <= warpSize
     //       such as kernel_8 = [4, 2] can probably gain some perf.
-    if(plan.threads_per_transform <= deviceProp.warpSize && ebtype == EmbeddedType::NONE
+    if(kernel.threads_per_transform[0] <= deviceProp.warpSize && ebtype == EmbeddedType::NONE
        && kernel.factors.size() == 1)
         lds = 0;
     else

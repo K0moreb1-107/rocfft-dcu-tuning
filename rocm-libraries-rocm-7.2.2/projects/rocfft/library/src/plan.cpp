@@ -39,6 +39,7 @@
 #include "rocfft_ostream.hpp"
 #include "rtc_kernel.h"
 #include "solution_map.h"
+#include "tree_node_1D.h"
 #include "tuning_helper.h"
 #include "tuning_plan_tuner.h"
 
@@ -4566,8 +4567,12 @@ void RuntimeCompilePlan(ExecPlan& execPlan)
 
         // If this isn't for the local rank, don't compile.
 
-        node->compiledKernel = RTCKernel::runtime_compile(
-            node->getLeafNode(), execPlan.deviceProp.gcnArchName, kernel_name);
+        auto& leaf = node->getLeafNode();
+        if(!is_tuning && leaf.scheme == CS_KERNEL_STOCKHAM)
+            static_cast<Stockham1DNode&>(leaf).ApplyTunedKernel();
+
+        node->compiledKernel
+            = RTCKernel::runtime_compile(leaf, execPlan.deviceProp.gcnArchName, kernel_name);
 
         // Log kernel name when tuning
         if(is_tuning)

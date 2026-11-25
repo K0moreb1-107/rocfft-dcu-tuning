@@ -28,7 +28,6 @@
 #include "kernel_launch.h"
 #include "rtc_stockham_gen.h"
 #include "rtc_stockham_kernel.h"
-#include "sbrr_tpt_plan.h"
 #include "tree_node.h"
 
 #include "device/kernel-generator-embed.h"
@@ -121,13 +120,12 @@ RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&   
         std::copy(kernel->factors.begin(), kernel->factors.end(), std::back_inserter(factors));
         std::vector<unsigned int> precisions = {static_cast<unsigned int>(node.precision)};
 
-        const auto sbrr_plan = ResolveSbrrTptPlan(node, *kernel);
         specs.emplace(factors,
                       std::vector<unsigned int>(),
                       precisions,
-                      sbrr_plan.workgroup_size,
+                      static_cast<unsigned int>(kernel->workgroup_size),
                       PrintScheme(node.scheme));
-        specs->threads_per_transform = sbrr_plan.threads_per_transform;
+        specs->threads_per_transform = kernel->threads_per_transform[0];
         specs->half_lds              = kernel->half_lds;
         specs->direct_to_from_reg    = kernel->direct_to_from_reg;
         specs->ebtype                = node.ebtype;
