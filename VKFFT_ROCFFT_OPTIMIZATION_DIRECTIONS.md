@@ -7913,3 +7913,12 @@ z2d 在合并末段的半容量共享存储路径中，复用末轮前已有的�
 - **守卫项稳定**：`512/1024 z2z`、`131072 d2z/z2d`（A100 `104.2%/104.8%`）、`2097152 z2z/d2z/z2d` 均 `0.994×–1.021×`；`408 z2z` 中位数 `0.807×` 但父版与候选 `[min,p25,p75,max]` 完全重合，属未触发路径的小核时钟抖动。
 
 据此决定在 `exp-142-pingpong-streaming` 分支上**彻底停用并清理层 B（全部还原 `stockham_gen*.h` / `rtc_stockham_gen.cpp`），统一开放占用率优先的层 C（`sbrr_tpt_plan.h`）**，覆盖 `595/1925/1960` 及 `2160–4050`（含 `2401` FP32），并聚焦 `N >= 64K` 大尺寸 TRTRT 矩阵验收。
+
+### 第二轮（v2 统一层 C、彻底清理层 B，2026-11-25）
+
+实现提交 `ff222ca0`：彻底还原 `stockham_gen.h`、`stockham_gen_base.h`、`stockham_gen_rr.h`、`rtc_stockham_gen.cpp`、`tree_node.cpp` 并移除 `sbrr_streaming_plan.h`，以干净的 `sbrr_tpt_plan.h` + `rtc_stockham_kernel.cpp` + `tree_node_1D.cpp`（对 `42f77689` 共 3 文件净改动）实现占用率优先的统一层 C 高 `TPT` 提升：
+- 重度溢出档（DP `R_vgpr >= 144`，或 FP32 `nR >= 48 && R_vgpr >= 96 && max_factor <= 12`）不限 `orig_tpb`，保留原 `TPB` 预算（`595 → t35/tpb3/wgs105`、`1925 → t385`、`1960 → t490`、`2160 → t360`、`2401 DP/SP → t343`）；
+- 单块高压档（`orig_tpb == 1 && R_vgpr >= 120`）要求候选跨入 `cand_rv <= 48` 档位（覆盖 `1375 → t275` 与 `2250–4050`，保护 `150/357/408/425/480/1377/1683` 等零溢出核）。
+- 离线预检：两处调用单元编译通过；30/30 单测通过；全部 20 个真实生产核通过 `libhiprtc + gfx936 .s` 双检且 **0 spill**（`1960` 压至 62–63 VGPR、`1925` 85–88 VGPR、`1375` 79 VGPR、`595` 188–195 VGPR）。
+
+正式任务链已提交（复用已验证父版 `42f77689` 构建 `1206470` / 验证 `1206472`）：候选构建 **`1212015`** → 14 例 `N >= 64K` GPU 验证 **`1212016`**（`afterok:1212015`，含 `595/1925/1960/2401/3840` 核级派发与 `pingpong=False` 断言）→ 26 例 `N >= 64K` 独占单卡 v3 三臂计时 **`1212046`**（`afterok:1212016`）。回执位于 `experiments/EXP-142/records/submission-20261125-v2/submitted-jobs.json`。

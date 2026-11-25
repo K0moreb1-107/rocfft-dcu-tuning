@@ -1,0 +1,53 @@
+{
+  "experiment": "EXP-142",
+  "round": "v2-unified-layer-c",
+  "branch": "exp-142-pingpong-streaming",
+  "source_commit": "ff222ca09d07e479fc5ff9ac198cb3e431a2a79e",
+  "submitted_utc": "2026-11-25T10:42:36.017983+00:00",
+  "builds": {
+    "candidate": {
+      "job_id": "1212015",
+      "dependency": null,
+      "config": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-sbrr-tpt-build-20261125.json",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-sbrr-tpt-build-20261125",
+      "submit_manifest_sha256": "fe8937d52c821e6ec23bf0ec539217928858c91d6c7c6d514831667d11f33ecf",
+      "receipt": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-sbrr-tpt-build-20261125/submission.json"
+    },
+    "previous_reused": {
+      "job_id": "1206470",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-parent-42f77689-20261124",
+      "library_sha256": "c85db48397698dfc711125b6772074b10a97120a754455fecfee3f9c70e52443"
+    }
+  },
+  "validations": {
+    "candidate": {
+      "job_id": "1212016",
+      "dependency": "afterok:1212015",
+      "config": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-sbrr-tpt-validate-20261125.json",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-sbrr-tpt-validate-20261125",
+      "submit_manifest_sha256": "d0a387f504408fd048349d22001529e19d10721655a288495569077ebf125aed",
+      "receipt": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-sbrr-tpt-validate-20261125/submission.json"
+    },
+    "previous_reused": {
+      "job_id": "1206472",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-parent-validate-20261124"
+    }
+  },
+  "performance": {
+    "job_id": "1212046",
+    "dependency": "afterok:1212016",
+    "config": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-sbrr-tpt-queue-20261125.json",
+    "run": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-sbrr-tpt-queue-20261125",
+    "submit_manifest_sha256": "4dd64af3fbd58a344d8571a854410bb8df1905ea0ef923ce1d4c3b8d0a3c8f12",
+    "receipt": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-sbrr-tpt-queue-20261125/submission.json"
+  },
+  "performance_cases": 26,
+  "performance_lengths": 16,
+  "performance_arms": [
+    "official",
+    "candidate",
+    "previous"
+  ],
+  "performance_samples_per_arm_case": 30,
+  "validation_cases_per_build": 14
+}

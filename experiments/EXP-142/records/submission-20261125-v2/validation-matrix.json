@@ -1,0 +1,187 @@
+{
+  "smoke": [
+    {
+      "N": 505750,
+      "func": "z2z_1d",
+      "expected": {
+        "candidate": {
+          "length": 595,
+          "tpt": 35,
+          "block": [
+            105,
+            1,
+            1
+          ],
+          "grid": [
+            284,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 14280,
+          "pingpong": false
+        }
+      }
+    },
+    {
+      "N": 4321800,
+      "func": "z2z_1d",
+      "expected": {
+        "candidate": {
+          "length": 2401,
+          "tpt": 343,
+          "block": [
+            343,
+            1,
+            1
+          ],
+          "grid": [
+            1800,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 19208,
+          "pingpong": false
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "N": 6548850,
+      "func": "d2z_1d",
+      "expected": {
+        "candidate": {
+          "length": 1925,
+          "tpt": 385,
+          "block": [
+            385,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 15400,
+          "pingpong": false
+        }
+      }
+    },
+    {
+      "N": 6548850,
+      "func": "z2d_1d",
+      "expected": {
+        "candidate": {
+          "length": 1925,
+          "tpt": 385,
+          "block": [
+            385,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 15400,
+          "pingpong": false
+        }
+      }
+    },
+    {
+      "N": 7683200,
+      "func": "d2z_1d",
+      "expected": {
+        "candidate": {
+          "length": 1960,
+          "tpt": 490,
+          "block": [
+            490,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 15680,
+          "pingpong": false
+        }
+      }
+    },
+    {
+      "N": 7683200,
+      "func": "z2d_1d",
+      "expected": {
+        "candidate": {
+          "length": 1960,
+          "tpt": 490,
+          "block": [
+            490,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 15680,
+          "pingpong": false
+        }
+      }
+    },
+    {
+      "N": 4542720,
+      "func": "z2z_1d",
+      "expected": {
+        "candidate": {
+          "length": 3840,
+          "tpt": 384,
+          "block": [
+            384,
+            1,
+            1
+          ],
+          "grid": [
+            1183,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 30720,
+          "pingpong": false
+        }
+      }
+    },
+    {
+      "N": 252875,
+      "func": "z2z_1d",
+      "expected": {
+        "candidate": {
+          "length": 595,
+          "tpt": 35,
+          "block": [
+            105,
+            1,
+            1
+          ],
+          "grid": [
+            142,
+            1,
+            1
+          ],
+          "dynamic_lds_bytes": 14280,
+          "pingpong": false
+        }
+      }
+    },
+    {
+      "N": 505750,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 505750,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 705894,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 705894,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2097152,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2097152,
+      "func": "z2d_1d"
+    }
+  ],
+  "notes": "EXP142-v2 N>=64K GPU validation: verifies strict <1e-9 accuracy and actual promoted-TPT launches for 595(t35/w105), 1925(t385), 1960(t490), 2401(t343), 3840(t384) with pingpong=False, plus 2097152 real-fusion guards."
+}
