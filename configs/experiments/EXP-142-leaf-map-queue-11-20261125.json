@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-142",
+  "gpu_arch": "gfx936",
+  "run_id": "EXP-142-leaf-map-queue-11-20261125",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "02:00:00",
+    "dependency": "afterok:1213588"
+  },
+  "revalidated_measurement": {
+    "validation_config": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-validate-20261125/submit-manifest.json",
+    "validation_job_id": "1213588",
+    "validation_arm": "candidate",
+    "measurement_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-11-20261125.json",
+    "measurement_config_sha256": "c270fa8a87cdff4a7a0654c9187e297f9d17a8638e12b96d62c177631d0b62f3"
+  }
+}

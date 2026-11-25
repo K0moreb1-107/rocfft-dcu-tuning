@@ -1,0 +1,41 @@
+{
+  "config": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-supplement-20261126.json",
+  "config_sha256": "5fae9c7b5fec53b622f9c572b4e84d58fc011a910adace1a418b121b4a610b83",
+  "pinned_validation": {
+    "run": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-validate-20261125",
+    "job_id": "1213588",
+    "record_sha256": "7a557da8421a9803a298b1d52c70e0eb689ae7609f49bf603df11415c425c19e",
+    "evidence_record": "sbrr-validation.json",
+    "evidence_sha256": "bd74c8d38377ba0c964a353813d47f58d3391a9b6a37ee25925261add89b65a5",
+    "source_commit": "31657aab432851be22a4f9379d101f69d1ea3ef7",
+    "library_sha256": "28203b9c17ad17e0f70d39b2e222109705caee4a92a1c693c49f606f234f14ec"
+  },
+  "replaced_unsubmitted_batches": [
+    "EXP-142-leaf-map-queue-10-20261125",
+    "EXP-142-leaf-map-queue-11-20261125",
+    "EXP-142-leaf-map-queue-12-20261125",
+    "EXP-142-leaf-map-queue-13-20261125",
+    "EXP-142-leaf-map-queue-14-20261125",
+    "EXP-142-leaf-map-queue-15-20261125",
+    "EXP-142-leaf-map-queue-16-20261125"
+  ],
+  "replaced_rejected_submission": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-queue-10-20261125/submission-failed.json",
+  "unsubmitted_cases": 1386,
+  "unstarted_cases_from_batch_01": 56,
+  "already_completed_in_batch_01": 142,
+  "planned_cases": 1442,
+  "incomplete_batch": {
+    "job_id": "1213592",
+    "run": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-perf-01-20261125",
+    "processes_record": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-perf-01-20261125/processes.json",
+    "processes_sha256": "80f6ee343d5a6401275de0996abdf8e8a81fb739d582855d13eda1458523e570",
+    "failure": {
+      "N": 11796113,
+      "func": "z2d_1d",
+      "arm": "official",
+      "returncode": -11,
+      "stderr": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-perf-01-20261125/processes/0426_11796113_z2d_1d_r1_s1_official/stderr.txt",
+      "sha256": "8570fe2355a49e14017474c1ee0514b8414d5cee507ad19ba79f851900686d31"
+    }
+  }
+}
