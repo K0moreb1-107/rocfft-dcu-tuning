@@ -1,0 +1,859 @@
+{
+  "schema_version": 1,
+  "policy": "FFT-event-cufft261012-single-v3",
+  "timing_source_sha256": "b28fe276cf55c917c621820da9d0686289936434edbbb8bb25c40f89d28af771",
+  "timing_support_sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6",
+  "timing_warmups": 10,
+  "event_iterations": 30,
+  "gpu_arch": "gfx936",
+  "experiment": "EXP-142",
+  "candidate_branch": "exp-142-pingpong-streaming",
+  "case_scope": "DP 1D batch=1 out-of-place, default planning. Exact 200 stratified 17-smooth cases (100 z2z_1d 64K-1M, 50 d2z_1d 64K-16M, 50 z2d_1d 64K-16M) matching A800_17smooth_200pts_roofline.csv for BW vs A800 Roofline comparison.",
+  "a100_reference": {
+    "dataset": "test_fft_261012",
+    "manifest": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/manifest.json",
+    "manifest_sha256": "9ff261260c8b8a3f96baff9746c962e7a10a07bbed3b417e8176a8564d208c5c",
+    "median_table": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/medians.csv",
+    "median_table_sha256": "4153c23ffd6c59328a813360180ea77c3594f62d7489ecc60d193ad117e645b6",
+    "source": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/test_fft/src/fft_test_1d.cu",
+    "source_sha256": "f48f52127a94e682da854cb4036ffbbaf150bd2de18753c3f0c8f426916e6f35",
+    "warmups": 10,
+    "event_iterations": 30,
+    "input_pattern": "linear_index_real_imaginary_zero",
+    "comparison": "cross_device_reference",
+    "source_binary_correspondence_verified": false
+  },
+  "run_id": "EXP-142-bw-roofline-200pts-20261129",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "04:00:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05"
+  },
+  "arms": {
+    "official": {
+      "registry_id": "install-exp096-official"
+    },
+    "candidate": {
+      "build_record": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-v4-build-20261126/build-provenance.json"
+    },
+    "previous": {
+      "install": "/public/home/zhangkewei/zr/experiments/EXP-142/artifacts/install/EXP-142-parent-42f77689-20261124",
+      "source_repo": "/public/home/zhangkewei/zr",
+      "source_commit": "b08276e89869e44e8606d689a01efa62e579414a",
+      "source_state": "{\"commit\": \"b08276e89869e44e8606d689a01efa62e579414a\", \"repo\": \"/public/home/zhangkewei/zr\", \"requested_commit\": \"42f776897da1bca32beb8e8e493fd6a2ccbf3c32\", \"source\": \"/public/home/zhangkewei/zr/experiments/EXP-142/artifacts/source/EXP-142-parent-42f77689-20261124\", \"source_status\": \"not checked by user policy\", \"task_input_sha256\": {\"/public/home/zhangkewei/zr/jobs/workspace_task.slurm\": \"a96f676dc98502aafe3d78f0f4533833d195e6e7aafe0bd797491489d9c2009d\", \"/public/home/zhangkewei/zr/manage.py\": \"e45dea313a931a10575d57684568a5ee0629c95da1272442274674b04457a223\", \"/public/home/zhangkewei/zr/tools/fft_measurement/common.py\": \"9364629fa1672d923f0f542e0f4a3b54d0845b2a4923ab00fc3b4ecd8e2c9978\", \"/public/home/zhangkewei/zr/tools/workspace_manager/__init__.py\": \"2159044b06526336a64fcc63c6f2e2a45336f1915fef1468d2949d7a3e243430\", \"/public/home/zhangkewei/zr/tools/workspace_manager/deferred.py\": \"ed8f26b32f78a49144468eb9f62759f4fe4e18ae8df5ebf0723a41924f8dd19f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/diagnostics.py\": \"dff3fd98e889b5ce426a6b931b3297b902f8019630ee197871fa3b6319bea77a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/manager.py\": \"c16a83799c21bc5008588e072513dad87761bdb767f34734473332ec2fb4bde4\", \"/public/home/zhangkewei/zr/tools/workspace_manager/pending_build_validation.py\": \"116d6ef1fce5ac06490e299dc8391015150ba79ad7c2083445d37012aa296a0a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/revalidate.py\": \"8eb32c869950833637bce01bac1567e041e1df3af9f5a195e4147c5f697508f2\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_cc_diagnostic_runner.py\": \"5d3585c63d5b6e3b240c1f6be473cc80edd21d21f341c38b73395981bdfbb9a3\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_diagnostics.py\": \"dd95d3dcf71e0cc7518d6ccc16068e68af4e946d6ac3c59c4bcb66b330385fed\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_dual_revalidate.py\": \"1c9b60a2bec2ac7b6571a33fc1b0b1969dcb8274ec2a49036bc01a164b89229c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_job_gpu_step.py\": \"db176605f6bfa59f4b2d6bbda8df870ac89c29338ca4b006352b32827b884781\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_manager.py\": \"1686cd8b530bdf6d953d33ec8f0cc4e699483ba4f8d69784346f14d8c7252c1c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_build_validation.py\": \"922169d078998501318319560221c2821dfb8016f0a83e85578838d1b46cb812\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_reference.py\": \"e3eaa683910c69db878755633aeae5670da3c1f6bcd23bf21a87dede83125274\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_reference_only_revalidate.py\": \"32a7c928f95abacd506ba21bca926bb8da83a9076fecf92745e3ea750ddd1359\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_revalidate.py\": \"a70264119ccd7b0c96d8167913954b37175ddce887030f9d092ccb79f6475e77\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_source_identity.py\": \"b2785a1750c03e2fd9ef72797e7de89cd32df5f1f9322696d03e3d0adff1863f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_validation_resume.py\": \"94a5097a6178fc9f50e1910b1f1097658ced1ce0d538fe3c713004ed3e2b1460\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_finish.py\": \"2f16de0901d8f5a132516de07d46d50311b3424e4817d03edd7f2cc92b3c71f0\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_resume.py\": \"764768d342bbd1b342f789e4585273ef69a3df55879652e3cdd32e50c4bcc6f5\"}, \"tracked_state\": \"not checked by user policy\"}",
+      "library_sha256": "c85db48397698dfc711125b6772074b10a97120a754455fecfee3f9c70e52443",
+      "build_provenance": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-parent-42f77689-20261124/build-provenance.json"
+    }
+  },
+  "arm_labels": {
+    "official": "官方 rocFFT",
+    "previous": "EXP141 父版本 42f77689",
+    "candidate": "EXP142 v4 630965db"
+  },
+  "source_reference_archive": "/public/home/zhangkewei/zr/experiments/EXP-142/records/prebuild-20261124/EXP-142-parent-42f77689-20261124-source.json",
+  "acceptance": "Keep all 200 17-smooth cases and all 30 synchronized event samples per arm (official, EXP141 parent 42f77689, EXP142 v4 630965db) with strict <1e-9 accuracy on one exclusive gfx936 node.",
+  "cases": [
+    {
+      "N": 65610,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 65625,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 67600,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 69498,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 69938,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 72030,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 74360,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 75803,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 76800,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 79092,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 79233,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 81648,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 84240,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 86515,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 86528,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 87750,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 89100,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 91800,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 94500,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 97461,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 98098,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 99372,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 100100,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 102960,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 105644,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 108416,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 110250,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 111537,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 112896,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 114444,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 117912,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 121000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 123760,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 123981,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 127500,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 130438,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 131040,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 131220,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 132600,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 135200,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 139776,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 139876,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 144060,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 148720,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 149940,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 153664,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 157300,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 158184,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 163296,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 168168,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 172872,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 176800,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 178360,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 179200,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 183872,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 189280,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 195000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 199920,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 200277,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 205335,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 205920,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 211750,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 217600,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 223125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 223587,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 229500,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 235950,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 235950,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 242242,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 248832,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 253125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 255255,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 261443,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 262080,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 262395,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 263250,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 270400,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 279888,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 284592,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 288684,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 297440,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 307200,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 316368,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 316368,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 322959,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 326144,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 336140,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 345744,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 356400,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 366080,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 367416,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 368186,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 378125,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 388800,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 399854,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 400950,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 403200,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 411642,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 422500,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 433664,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 447083,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 447083,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 458150,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 459000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 471744,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 484000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 494802,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 496860,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 510510,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 514080,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 524160,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 524535,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 526500,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 540672,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 557568,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 559104,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 576576,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 594762,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 597584,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 612612,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 621075,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 632043,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 652288,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 668525,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 672000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 686664,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 692224,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 713097,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 734400,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 741125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 741125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 754677,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 776832,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 798336,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 811008,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 821678,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 826540,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 844800,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 867000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 892320,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 917504,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 924000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 934362,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 942513,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 967680,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 989604,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 992250,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 1020000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 1033175,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1048320,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 1060800,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1118040,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1249500,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1310904,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1449981,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1453452,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1611753,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1625000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1775616,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1812608,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1953640,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2088960,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2114112,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2275416,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2380000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2419032,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2829888,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2845920,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 3145728,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 3179000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 3557763,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 3665574,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 3969000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 4188800,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 4235364,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 4412928,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 4613700,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 4752000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 5348200,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 5460000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 6380088,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 6426225,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 7155456,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7393750,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8000000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8363520,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8398080,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8828820,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 9281250,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 9604000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10663488,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 10752000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 11897280,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 11897280,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 12965400,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 13005000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14031528,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 14332500,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 15597568,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 16638930,
+      "func": "d2z_1d"
+    }
+  ]
+}

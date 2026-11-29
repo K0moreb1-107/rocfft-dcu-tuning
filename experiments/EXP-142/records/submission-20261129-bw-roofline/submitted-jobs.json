@@ -1,0 +1,52 @@
+{
+  "submitted_at": "2026-11-29",
+  "branch": "exp-142-pingpong-streaming",
+  "tool_commit": "5dbac49ccdc885bafb31cc4ff1615f87be9b886d",
+  "diagnose": {
+    "config": "configs/experiments/EXP-142-bw-roofline-ceilings-diagnose-20261129.json",
+    "run_id": "EXP-142-bw-roofline-ceilings-diagnose-20261129",
+    "job_id": "1277734",
+    "submission": {
+      "job": "1277734",
+      "argv": [
+        "sbatch",
+        "--parsable",
+        "--chdir=/public/home/zhangkewei/zr",
+        "--output=/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-bw-roofline-ceilings-diagnose-20261129/logs/slurm_%j.out",
+        "--error=/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-bw-roofline-ceilings-diagnose-20261129/logs/slurm_%j.err",
+        "--cpus-per-task=8",
+        "--partition=hx1hdnormal01",
+        "--time=00:15:00",
+        "--exclusive",
+        "--exclude=a01r4n05",
+        "/public/home/zhangkewei/zr/jobs/workspace_task.slurm",
+        "diagnose",
+        "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-bw-roofline-ceilings-diagnose-20261129/submit-manifest.json"
+      ]
+    }
+  },
+  "measure": {
+    "config": "configs/experiments/EXP-142-bw-roofline-200pts-20261129.json",
+    "run_id": "EXP-142-bw-roofline-200pts-20261129",
+    "job_id": "1277735",
+    "cases": 200,
+    "submission": {
+      "job": "1277735",
+      "argv": [
+        "sbatch",
+        "--parsable",
+        "--chdir=/public/home/zhangkewei/zr",
+        "--output=/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-bw-roofline-200pts-20261129/logs/slurm_%j.out",
+        "--error=/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-bw-roofline-200pts-20261129/logs/slurm_%j.err",
+        "--cpus-per-task=8",
+        "--partition=hx1hdnormal01",
+        "--time=04:00:00",
+        "--exclusive",
+        "--exclude=a01r4n05",
+        "/public/home/zhangkewei/zr/jobs/workspace_task.slurm",
+        "measure",
+        "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-bw-roofline-200pts-20261129/submit-manifest.json"
+      ]
+    }
+  }
+}
