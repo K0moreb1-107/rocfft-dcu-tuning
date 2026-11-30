@@ -110,7 +110,7 @@ struct StockhamKernelTRTRTReal : StockhamKernelRR
                   ? Expression{input_row < Literal{static_cast<unsigned int>(real_io.rows)}}
                   : Expression{inbound};
 
-        StatementList s{Assign{thread, lane}};
+        StatementList s{Assign{thread, thread_id % threads_per_transform}};
         if(interleaved)
         {
             s += Declaration{
