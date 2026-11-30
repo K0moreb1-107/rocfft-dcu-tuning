@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-143",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "812615d2f3f7cf5691a839f82513b550eeac87d7",
+  "starting_experiment_commit": "2d93f92c",
+  "candidate_branch": "exp-143-real-even-fusion-refine",
+  "reference_policy": "Compare with the EXP142 v4 baseline (EXP-142-leaf-map-v4-build-20261126) and official ROCm 7.2.2.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-143-real-even-refine-build-20261130",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "718ca2f417a4931b0303a803b69bfc96cd645d81",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-143-real-even-refine-validate-20261130",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "01:00:00",
+    "dependency": "afterok:1284645"
+  },
+  "acceptance": "Strict <1e-9 GPU validation covering all EXP143 role8 tpb buckets (aligned and tail rows), wgs<=64 negative controls, all cc_local_v6 variants, and trtrt _aligned.",
+  "existing_build_validation": {
+    "build_record": "/public/home/zhangkewei/zr/experiments/EXP-143/runs/EXP-143-real-even-refine-build-20261130/build-provenance.json",
+    "evidence_record": "sbrr-validation.json"
+  },
+  "pending_build_validation": {
+    "build_config": "/public/home/zhangkewei/zr/experiments/EXP-143/runs/EXP-143-real-even-refine-build-20261130/submit-manifest.json",
+    "build_config_sha256": "d19083b5799b53c73a384a71fa014fb19399d2ab574ef3226c9edc8024aea832",
+    "build_job_id": "1284645"
+  },
+  "post_build_validation": {
+    "script": "/public/home/zhangkewei/zr/experiments/EXP-142/scripts/validate_leaf_map.py",
+    "sha256": "ec2bde55aa8361a9a511019a4be6fbad7de49ae2ee44c24ddf7918c940fb724c",
+    "inputs": [
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-142/scripts/validate_device.cpp",
+        "sha256": "14c5e1b29d4574a4c36709124daf3ec390f70725de70da27214f769e11e48a06"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-142/scripts/validate_device.py",
+        "sha256": "39a8e5cf600e41fc54d61665a88c8f302e9d54e7562c4b5444bef1eaa6d47193"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-143/records/validation-matrix.json",
+        "sha256": "39d1af31700adea1d134a563593ffe9459dc8545bcb1d840be50bb91da334c63"
+      }
+    ]
+  },
+  "sbrr_validation": {
+    "arm": "candidate",
+    "source": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-142/scripts/validate_device.cpp",
+      "sha256": "14c5e1b29d4574a4c36709124daf3ec390f70725de70da27214f769e11e48a06"
+    },
+    "support": {
+      "path": "/public/home/zhangkewei/zr/tools/fft_measurement/rocfft_measurement_support_v3.h",
+      "sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6"
+    },
+    "dispatch_parser": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-129/scripts/cc_dispatch.py",
+      "sha256": "45760678dd782e4cd8325936b811945211cd1830d3120608bb00a7e6c131fbd3"
+    },
+    "identity": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-139/artifacts/build/measurement/EXP-139-cc-precision-performance-built-20261119/device_identity",
+      "sha256": "c210e3db10d95706ffd328bdbfbbfc5e74d7beb8dad92716d86df6c6991e9a08"
+    },
+    "matrix": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-143/records/validation-matrix.json",
+      "sha256": "39d1af31700adea1d134a563593ffe9459dc8545bcb1d840be50bb91da334c63"
+    }
+  }
+}
