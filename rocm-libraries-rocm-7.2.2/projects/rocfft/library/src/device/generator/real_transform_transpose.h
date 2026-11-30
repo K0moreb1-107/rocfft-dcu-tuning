@@ -194,31 +194,32 @@ inline Function real_transform_transpose(const std::string& name, const Transpos
     f.body += SyncThreads{};
     f.body += Declaration{ox, bx * specs.tileX + ty};
     f.body += Declaration{oy, by * specs.tileX + tx};
-    StatementList write{Declaration{own, first.at(tx, ty)}};
+    Variable out_own{"tr_out_own", "scalar_type"}, out_peer{"tr_out_peer", "scalar_type"};
+    StatementList write{Declaration{out_own, first.at(tx, ty)}};
     if(middle)
     {
-        write += StoreGlobal{out, ox * os0 + oy * os1, own};
+        write += StoreGlobal{out, ox * os0 + oy * os1, out_own};
         write += If{pair_owner(ox, oy),
-                     {Declaration{peer, second.at(tx, ty)},
+                     {Declaration{out_peer, second.at(tx, ty)},
                       StoreGlobal{out,
                                   inverse ? Expression{ox * os0 + (r - oy) * os1}
                                           : Expression{(l - ox) * os0 + oy * os1},
-                                  peer}}};
+                                  out_peer}}};
     }
     else if(input)
-        write += StoreGlobal{out, ox * os0 + oy * os1, own};
+        write += StoreGlobal{out, ox * os0 + oy * os1, out_own};
     else if(inverse)
     {
         Expression index = 2 * l * ox + oy;
-        write += StoreGlobal{real_pointer(out), index, own.x()};
-        write += StoreGlobal{real_pointer(out), index + l, own.y()};
+        write += StoreGlobal{real_pointer(out), index, out_own.x()};
+        write += StoreGlobal{real_pointer(out), index + l, out_own.y()};
     }
     else
     {
         Variable k{"tr_k", "const size_t"};
         write += Declaration{k, 2 * l * ox + oy};
         write += StoreGlobal{out, Ternary{k <= n / 2, k, n - k},
-                             CallExpr{"real_folded_value", {own, k, Literal{n}}}};
+                             CallExpr{"real_folded_value", {out_own, k, Literal{n}}}};
     }
     const bool has_ordinary = (input && inverse) || (!input && !middle && !inverse);
     if(specs.tileAligned)
