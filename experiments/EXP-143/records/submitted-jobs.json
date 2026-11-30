@@ -1,0 +1,27 @@
+{
+  "experiment": "EXP-143",
+  "branch": "exp-143-real-even-fusion-refine",
+  "source_commit": "718ca2f417a4931b0303a803b69bfc96cd645d81",
+  "builds": {
+    "candidate": {
+      "job_id": "1284645",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-143/runs/EXP-143-real-even-refine-build-20261130",
+      "config": "/public/home/zhangkewei/zr/configs/experiments/EXP-143-real-even-refine-build-20261130.json"
+    }
+  },
+  "validations": {
+    "candidate": {
+      "job_id": "1284693",
+      "dependency": "afterok:1284645",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-143/runs/EXP-143-real-even-refine-validate-20261130",
+      "config": "/public/home/zhangkewei/zr/configs/experiments/EXP-143-real-even-refine-validate-20261130.json"
+    }
+  },
+  "performance": {
+    "job_id": "1284753",
+    "dependency": "afterok:1284693",
+    "run": "/public/home/zhangkewei/zr/experiments/EXP-143/runs/EXP-143-real-even-refine-queue-20261130",
+    "config": "/public/home/zhangkewei/zr/configs/experiments/EXP-143-real-even-refine-queue-20261130.json",
+    "measurement_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-143-real-even-refine-perf-20261130.json"
+  }
+}
