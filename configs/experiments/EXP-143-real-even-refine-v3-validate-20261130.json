@@ -12,7 +12,7 @@
     "build_id": "EXP-143-real-even-refine-v3-build-20261130",
     "source_repo": "/public/home/zhangkewei/zr",
     "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
-    "source_commit": "a060b378137547f758d485d62d7e3470e00c04b7",
+    "source_commit": "8c6e41eb8a69fbd073dc494299f88dca1ff4bf28",
     "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
     "cmake": {
       "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
@@ -27,22 +27,17 @@
     "node_exclusive": true,
     "exclude": "a01r4n05",
     "time_limit": "01:00:00",
-    "dependency": "afterok:1287811"
+    "dependency": "afterok:1288000"
   },
   "acceptance": "Strict <1e-9 GPU validation for EXP143 v3 covering all role8 tpb buckets (aligned and tail rows), wgs<=64 negative controls, all cc_local_v6 variants, and trtrt _aligned.",
   "existing_build_validation": {
     "build_record": "/public/home/zhangkewei/zr/experiments/EXP-143/runs/EXP-143-real-even-refine-v3-build-20261130/build-provenance.json",
-    "evidence_record": "sbrr-validation.json",
-    "build_submit_manifest": "experiments/EXP-143/runs/EXP-143-real-even-refine-v3-build-20261130/submit-manifest.json",
-    "build_submit_manifest_sha256": "4da62cb48895e4d8811f376ec62c64c9d0453f933f3663116aa3d49f78bf1ab9",
-    "build_job_id": "1288000"
+    "evidence_record": "sbrr-validation.json"
   },
   "pending_build_validation": {
     "build_config": "/public/home/zhangkewei/zr/experiments/EXP-143/runs/EXP-143-real-even-refine-v3-build-20261130/submit-manifest.json",
-    "build_config_sha256": "654e340e6fc41db598529e34b25c6394816d428d488852a33455c9c3b5b3b407",
-    "build_job_id": "1288000",
-    "build_submit_manifest": "experiments/EXP-143/runs/EXP-143-real-even-refine-v3-build-20261130/submit-manifest.json",
-    "build_submit_manifest_sha256": "4da62cb48895e4d8811f376ec62c64c9d0453f933f3663116aa3d49f78bf1ab9"
+    "build_config_sha256": "4da62cb48895e4d8811f376ec62c64c9d0453f933f3663116aa3d49f78bf1ab9",
+    "build_job_id": "1288000"
   },
   "post_build_validation": {
     "script": "/public/home/zhangkewei/zr/experiments/EXP-143/scripts/validate_leaf_map.py",
@@ -58,7 +53,7 @@
       },
       {
         "path": "/public/home/zhangkewei/zr/experiments/EXP-143/records/validation-matrix.json",
-        "sha256": "39d1af31700adea1d134a563593ffe9459dc8545bcb1d840be50bb91da334c63"
+        "sha256": "95c66a26dde22607eba540a4e2affce739f76631d05f92ab46290314db374639"
       }
     ]
   },
@@ -82,8 +77,7 @@
     },
     "matrix": {
       "path": "/public/home/zhangkewei/zr/experiments/EXP-143/records/validation-matrix.json",
-      "sha256": "39d1af31700adea1d134a563593ffe9459dc8545bcb1d840be50bb91da334c63"
+      "sha256": "95c66a26dde22607eba540a4e2affce739f76631d05f92ab46290314db374639"
     }
-  },
-  "dependency": "afterok:1288000"
+  }
 }
