@@ -114,29 +114,24 @@ struct StockhamKernelPackedInverseRows : StockhamKernelCCRealRows
         Variable j { "cc_pre_j", "unsigned int" }, p { "cc_pre_p", "scalar_type" },
             q { "cc_pre_q", "scalar_type" };
         Variable own { "cc_pre_own", "scalar_type" }, other { "cc_pre_other", "scalar_type" };
-        Variable phase { "cc_pre_phase", "scalar_type" },
-            exchanged { "cc_pre_exchange", "scalar_type" };
+        Variable exchanged { "cc_pre_exchange", "scalar_type" };
         StatementList s = initialize_registers();
         s += Declaration { lane, thread_id % threads_per_transform };
         s += Declaration { row,
             tile_index_in_plane * transforms_per_block + thread_id / threads_per_transform };
         StatementList a { Declaration { j }, Declaration { p }, Declaration { q },
-            Declaration { own }, Declaration { other }, Declaration { phase },
-            Declaration { exchanged } };
+            Declaration { own }, Declaration { other }, Declaration { exchanged } };
         Expression base = row * length;
         for (unsigned int h = 0; h < butterflies; ++h)
             for (unsigned int w = 0; w < f / 2; ++w)
             {
                 a += Assign { j, lane + h * threads_per_transform + w * k };
-                a += Assign { phase,
-                    Ternary { Expression { j == 0 }, Expression { Literal { "scalar_type{0,0}" } },
-                        Expression { phases[j] } } };
                 a += Assign { p, LoadGlobal { buf, base + j } };
                 a += If { j == 0,
                     { Assign { own, CallExpr { "real_inverse_endpoints", { p } } },
                         Assign { other, ComplexLiteral { 0, 0 } } } };
                 a += Else { { Assign { q, LoadGlobal { buf, base + length - j } },
-                    Call { "real_pre_pair", { scalar_type }, { p, q, phase, own, other } } } };
+                    Call { "real_pre_pair", { scalar_type }, { p, q, phases[j], own, other } } } };
                 a += Assign { R[h * f + w], own };
                 Expression source = (Literal { lanes } - lane) % lanes;
                 a += Assign { exchanged,

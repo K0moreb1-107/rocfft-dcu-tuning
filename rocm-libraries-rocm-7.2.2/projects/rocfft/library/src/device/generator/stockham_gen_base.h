@@ -84,7 +84,13 @@ struct StockhamKernel : public StockhamGeneratorSpecs
     // data that may be overridden by subclasses (different tiling types)
     unsigned int n_device_calls      = 1;
     bool         writeGuard          = false;
+    bool         interleave_first_pass = false;
     bool         interleave_last_pass = false;
+
+    bool uses_interleaved_first_pass() const
+    {
+        return packed_tr_input || interleave_first_pass;
+    }
 
     static unsigned int compute_nregisters(unsigned int                     length,
                                            const std::vector<unsigned int>& factors,
@@ -364,7 +370,7 @@ struct StockhamKernel : public StockhamGeneratorSpecs
     Expression lds_address(const Expression& index, Component component) const
     {
         if(component != Component::BOTH && half_lds && ebtype == EmbeddedType::NONE
-           && !interleave_last_pass && !packed_tr_input && IsPo2(transforms_per_block)
+           && !interleave_last_pass && !uses_interleaved_first_pass() && IsPo2(transforms_per_block)
            && precisions.size() == 1 && precisions.front() == rocfft_precision_double)
         {
             const auto addr = vrender(index);
@@ -856,7 +862,7 @@ struct StockhamKernel : public StockhamGeneratorSpecs
                 StatementList reg2lds_full;
                 StatementList reg2lds_half;
                 // Reuse the final half-LDS exchange to put adjacent rows in adjacent lanes.
-                const bool interleave_first = packed_tr_input && npass == 0;
+                const bool interleave_first = uses_interleaved_first_pass() && npass == 0;
                 const bool interleave = interleave_last_pass && npass + 2 == factors.size();
                 Variable    input_lane{"last_exchange_input_lane", "const unsigned int"};
                 if(interleave)
@@ -1014,7 +1020,7 @@ struct StockhamKernel : public StockhamGeneratorSpecs
         body += LineBreak{};
         body += CommentLines{"calc the thread_in_device value once and for all device funcs"};
         body += Declaration{thread_in_device,
-                            packed_tr_input
+                            uses_interleaved_first_pass()
                                 ? Expression{thread_id / transforms_per_block}
                                 : Expression{Ternary{lds_linear,
                                                      thread_id % threads_per_transform,

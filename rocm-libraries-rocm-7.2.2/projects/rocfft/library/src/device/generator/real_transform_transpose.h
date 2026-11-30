@@ -187,7 +187,10 @@ inline Function real_transform_transpose(const std::string& name, const Transpos
         }
     }
 
-    f.body += If{And{x < width, y < height}, read};
+    if(specs.tileAligned)
+        f.body += read;
+    else
+        f.body += If{And{x < width, y < height}, read};
     f.body += SyncThreads{};
     f.body += Declaration{ox, bx * specs.tileX + ty};
     f.body += Declaration{oy, by * specs.tileX + tx};
@@ -217,6 +220,15 @@ inline Function real_transform_transpose(const std::string& name, const Transpos
         write += StoreGlobal{out, Ternary{k <= n / 2, k, n - k},
                              CallExpr{"real_folded_value", {own, k, Literal{n}}}};
     }
-    f.body += If{And{And{ox < width, oy < height}, ordinary(ox, oy)}, write};
+    const bool has_ordinary = (input && inverse) || (!input && !middle && !inverse);
+    if(specs.tileAligned)
+    {
+        if(has_ordinary)
+            f.body += If{ordinary(ox, oy), write};
+        else
+            f.body += write;
+    }
+    else
+        f.body += If{And{And{ox < width, oy < height}, ordinary(ox, oy)}, write};
     return f;
 }

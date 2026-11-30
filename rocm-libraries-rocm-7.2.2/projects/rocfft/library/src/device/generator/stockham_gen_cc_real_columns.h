@@ -167,15 +167,15 @@ struct StockhamKernelLocalPostColumns : StockhamKernelCC
                 col, tile_index * transforms_per_block + thread_id % transforms_per_block } };
         for (unsigned int i = 0; i < nregisters; ++i)
             s += Assign { R[i], ComplexLiteral { 0, 0 } };
-        s += pass_io(true, lane,
+        auto loads = pass_io(true, lane,
             [&](Expression a, unsigned int reg)
             {
                 Expression p = a * static_cast<unsigned int>(2 * io.rows) + col;
                 Expression packed = ComplexLiteral { LoadGlobal { real_pointer(buf), p },
                     LoadGlobal { real_pointer(buf), p + static_cast<unsigned int>(io.rows) } };
-                StatementList load { Assign { R[reg], packed } };
-                return StatementList { If { col < static_cast<unsigned int>(io.rows), load } };
+                return StatementList { Assign { R[reg], packed } };
             });
+        s += If { col < static_cast<unsigned int>(io.rows), loads };
         return s;
     }
     StatementList store_to_global(bool) override
@@ -247,7 +247,7 @@ struct StockhamKernelLocalPostColumns : StockhamKernelCC
                         StoreGlobal { buf, peer * static_cast<unsigned int>(io.rows) + b, other } }
                 };
             }
-            a += If { And { task < tasks, b < static_cast<unsigned int>(io.rows) }, active };
+            a += If { b < static_cast<unsigned int>(io.rows), active };
             return StatementList { If { thread_id + i * workgroup_size < tasks, a } };
         };
         if (half_lds)

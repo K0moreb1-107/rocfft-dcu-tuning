@@ -46,6 +46,19 @@ using namespace std::placeholders;
 
 #include "device/kernel-generator-embed.h"
 
+static bool trtrt_interleave_first_pass(const StockhamGeneratorSpecs& specs,
+                                        ComputeScheme                 scheme,
+                                        DirectRegType                 dir2regMode)
+{
+    const auto threads = specs.threads_per_transform;
+    return scheme == CS_KERNEL_STOCKHAM && specs.real_io.role == RealBlockRole::TransposeInput
+           && specs.half_lds && specs.ebtype == EmbeddedType::NONE
+           && specs.direct_to_from_reg && dir2regMode == DirectRegType::TRY_ENABLE_IF_SUPPORT
+           && specs.wgs_is_derived && specs.workgroup_size > 64 && threads > 1
+           && specs.workgroup_size % threads == 0 && specs.workgroup_size / threads > 1
+           && specs.factors.size() > 1;
+}
+
 static bool trtrt_interleave_last_pass(const StockhamGeneratorSpecs& specs,
                                       ComputeScheme                 scheme,
                                       int                           direction,
@@ -274,6 +287,8 @@ std::string stockham_rtc_kernel_name(const StockhamGeneratorSpecs&    specs,
         kernel_name += "_packed_tr";
     if(specs.real_io.IsTRTRT())
     {
+        if(trtrt_interleave_first_pass(specs, scheme, dir2regMode))
+            kernel_name += "_interleaved_first_pass";
         if(trtrt_interleave_last_pass(specs, scheme, direction, dir2regMode))
             kernel_name += "_interleaved_last_pass";
         kernel_name += real_transpose_name(specs.real_io, direction);
@@ -359,6 +374,8 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
             if(specs.real_io.IsTRTRT())
             {
                 kernel = std::make_unique<StockhamKernelTRTRTReal>(specs, direction);
+                kernel->interleave_first_pass
+                    = trtrt_interleave_first_pass(specs, scheme, dir2regMode);
                 kernel->interleave_last_pass
                     = trtrt_interleave_last_pass(specs, scheme, direction, dir2regMode);
             }
