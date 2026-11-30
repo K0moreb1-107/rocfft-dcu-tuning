@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-143",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "812615d2f3f7cf5691a839f82513b550eeac87d7",
+  "starting_experiment_commit": "2d93f92c",
+  "candidate_branch": "exp-143-real-even-fusion-refine",
+  "reference_policy": "Compare with the EXP142 v4 baseline (EXP-142-leaf-map-v4-build-20261126) and official ROCm 7.2.2.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-143-real-even-refine-build-20261130",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "718ca2f417a4931b0303a803b69bfc96cd645d81",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-143-real-even-refine-build-20261130",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 16,
+    "time_limit": "02:00:00",
+    "exclude": "a01r4n05"
+  },
+  "acceptance": "Build EXP143 gfx936 library with role8 interleaved first pass and 4 verified real-even fusion cleanups."
+}
