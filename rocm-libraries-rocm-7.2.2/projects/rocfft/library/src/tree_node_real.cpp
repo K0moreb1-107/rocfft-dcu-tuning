@@ -212,11 +212,9 @@ bool RealTransCmplxNode::TryBuildTRTRTOddRealTree(const TreeNode& fftPlan, size_
     k4->allowInplace = false;
     k4->allowedOutBuf = OB_USER_OUT;
     if(inv)
-        k4->allowedOutArrayTypes
-            = {rocfft_array_type_real, rocfft_array_type_complex_interleaved};
+        k4->allowedOutArrayTypes = {rocfft_array_type_real};
     else
-        k4->allowedOutArrayTypes = {rocfft_array_type_hermitian_interleaved,
-                                    rocfft_array_type_complex_interleaved};
+        k4->allowedOutArrayTypes = {rocfft_array_type_hermitian_interleaved};
     k4->comments.push_back("EXP144 compact odd TRTRT half-spectrum K4");
 
     childNodes.emplace_back(std::move(k1));
@@ -293,14 +291,6 @@ void RealTransCmplxNode::BuildTree_internal(SchemeTreeVec& child_scheme_trees)
         determined_scheme = child_scheme_trees[1]->curScheme;
     }
 
-    auto copyHeadPlan = NodeFactory::CreateNodeFromScheme(copyHeadScheme, this);
-    // head copy plan
-    copyHeadPlan->dimension = dimension;
-    copyHeadPlan->length    = length;
-    if(!r2c)
-        copyHeadPlan->outputLength = *realLength;
-    childNodes.emplace_back(std::move(copyHeadPlan));
-
     // complex fft
     NodeMetaData fftPlanData(this);
     fftPlanData.dimension = dimension;
@@ -310,6 +300,14 @@ void RealTransCmplxNode::BuildTree_internal(SchemeTreeVec& child_scheme_trees)
     if(ROCFFT_TRTRT_ODD_REAL_FUSION && noSolution
        && TryBuildTRTRTOddRealTree(*fftPlan, realLength->front()))
         return;
+
+    auto copyHeadPlan = NodeFactory::CreateNodeFromScheme(copyHeadScheme, this);
+    // head copy plan
+    copyHeadPlan->dimension = dimension;
+    copyHeadPlan->length    = length;
+    if(!r2c)
+        copyHeadPlan->outputLength = *realLength;
+    childNodes.emplace_back(std::move(copyHeadPlan));
     fftPlan->RecursiveBuildTree((noSolution) ? nullptr : child_scheme_trees[1].get());
 
     // NB:

@@ -257,8 +257,8 @@ inline Function real_odd_transform_transpose(const std::string& name, const Tran
     Variable tx{"threadIdx.x", "unsigned int"}, ty{"threadIdx.y", "unsigned int"};
     Variable bx{"tr_bx", "const size_t"}, by{"tr_by", "const size_t"};
 
-    const bool     use_16x33 = !middle && inverse;
-    const size_t   lds_rows  = use_16x33 ? 16 : 32;
+    const bool         use_16x33 = !middle && inverse;
+    const unsigned int lds_rows  = use_16x33 ? 16 : 32;
     Variable       first{"tr_first", "__shared__ scalar_type", false, false, lds_rows};
     first.size2D = Literal{33};
 

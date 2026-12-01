@@ -573,9 +573,10 @@ RealBufferView GetInputBufferView() const
 {
     // These views use the leaf's complex-alias units, including the real
     // input/output boundaries (N doubles occupy M complex slots).
-    if(real_io.role == RealBlockRole::TransposeInput
-       || real_io.role == RealBlockRole::OddTransposeInput)
+    if(real_io.role == RealBlockRole::TransposeInput)
         return {{real_io.n / 2 + (direction == 1 ? 1 : 0)}, {1}, iDist};
+    if(real_io.role == RealBlockRole::OddTransposeInput)
+        return {{direction == -1 ? real_io.n : (real_io.n + 1) / 2}, {1}, iDist};
     if(real_io.role == RealBlockRole::FoldedPackedColumns)
         return { { real_io.n / 2 + 1 }, { 1 }, iDist };
     if(real_io.role == RealBlockRole::LocalPostColumns)
@@ -586,9 +587,10 @@ RealBufferView GetInputBufferView() const
 // The fused post-processing expands a virtual AxQ FFT to M+1 values.
 std::optional<RealBufferView> GetPhysicalOutputBufferView() const
 {
-    if(real_io.role == RealBlockRole::TransposeOutput
-       || real_io.role == RealBlockRole::OddTransposeOutput)
+    if(real_io.role == RealBlockRole::TransposeOutput)
         return RealBufferView{{real_io.n / 2 + (direction == -1 ? 1 : 0)}, {1}, oDist};
+    if(real_io.role == RealBlockRole::OddTransposeOutput)
+        return RealBufferView{{direction == 1 ? real_io.n : (real_io.n + 1) / 2}, {1}, oDist};
     if(real_io.role == RealBlockRole::FoldedPackedColumns)
         return RealBufferView { { real_io.columns, real_io.rows }, { real_io.rows, 1 }, oDist };
     if(real_io.IsPackedInverseRows())

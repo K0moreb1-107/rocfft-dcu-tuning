@@ -546,7 +546,7 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
     if(scheme != CS_KERNEL_STOCKHAM_BLOCK_CC && scheme != CS_KERNEL_STOCKHAM_PP_BLOCK_CC)
         src += real2complex_device_h;
 
-    if(specs.real_io.IsCCLocal() || specs.real_io.IsTRTRT())
+    if(specs.real_io.IsCCLocal() || specs.real_io.IsAnyTRTRT())
         src += real_transform_device_helpers();
     if(specs.real_io.role == RealBlockRole::PackedOddInverseRows)
         src += real_odd_inverse_device_helpers();
@@ -660,7 +660,7 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
     src += "static const size_t large_twiddle_steps = " + std::to_string(largeTwdSteps) + ";\n";
 
     *global = make_callback_realcomplex(*global, cbtype);
-    if(specs.real_io.IsCCLocal() || specs.real_io.IsTRTRT())
+    if(specs.real_io.IsCCLocal() || specs.real_io.IsAnyTRTRT())
     {
         RealTransformTypedIOVisitor typed(specs.real_io, direction);
         *global=typed(*global);
