@@ -27,6 +27,8 @@ option(ROCFFT_CC_REAL_FUSION "Enable CC real boundary fusion" ON)
 add_compile_definitions(ROCFFT_CC_REAL_FUSION=$<BOOL:${ROCFFT_CC_REAL_FUSION}>)
 option(ROCFFT_TRTRT_REAL_FUSION "Enable compact TRTRT real boundary fusion" ON)
 add_compile_definitions(ROCFFT_TRTRT_REAL_FUSION=$<BOOL:${ROCFFT_TRTRT_REAL_FUSION}>)
+option(ROCFFT_TRTRT_ODD_REAL_FUSION "Enable compact odd-length TRTRT half-spectrum real fusion" ON)
+add_compile_definitions(ROCFFT_TRTRT_ODD_REAL_FUSION=$<BOOL:${ROCFFT_TRTRT_ODD_REAL_FUSION}>)
 
 function( prepend_path prefix source_list_of_files return_list_of_files )
   foreach( file ${${source_list_of_files}} )

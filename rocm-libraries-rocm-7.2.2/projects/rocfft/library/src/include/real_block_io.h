@@ -14,8 +14,11 @@ enum class RealBlockRole
     FoldedSpectrumRows  = 7,
     TransposeInput      = 8,
     TransposeMiddle     = 9,
-    TransposeOutput     = 10,
+    TransposeOutput      = 10,
     PackedOddInverseRows = 11,
+    OddTransposeInput    = 12,
+    OddTransposeMiddle   = 13,
+    OddTransposeOutput   = 14,
 };
 
 enum class RealBlockLoad
@@ -51,16 +54,53 @@ struct RealBlockIO
                || role == RealBlockRole::TransposeMiddle
                || role == RealBlockRole::TransposeOutput;
     }
+    bool IsTRTRTOdd() const
+    {
+        return role == RealBlockRole::OddTransposeInput
+               || role == RealBlockRole::OddTransposeMiddle
+               || role == RealBlockRole::OddTransposeOutput;
+    }
+    bool IsAnyTRTRT() const
+    {
+        return IsTRTRT() || IsTRTRTOdd();
+    }
+    size_t OddHalfL() const
+    {
+        return (columns + 1) / 2;
+    }
+    size_t OddPairsR() const
+    {
+        return (rows + 1) / 2;
+    }
+    std::pair<size_t, size_t> OddTransposeGridDims(int direction) const
+    {
+        auto div_up = [](size_t a, size_t b) { return (a + b - 1) / b; };
+        if(role == RealBlockRole::OddTransposeMiddle)
+        {
+            if(direction == -1)
+                return {div_up(OddHalfL(), 32), div_up(OddPairsR(), 16)};
+            return {div_up(rows, 32), div_up(OddHalfL(), 32)};
+        }
+        if(role == RealBlockRole::OddTransposeOutput)
+        {
+            if(direction == -1)
+                return {div_up(rows, 32), div_up(OddHalfL(), 32)};
+            return {div_up(columns, 32), div_up(OddPairsR(), 16)};
+        }
+        return {1, 1};
+    }
     bool IsInputBoundary() const
     {
         return role == RealBlockRole::FoldedPackedColumns
                || role == RealBlockRole::LocalPostColumns
-               || role == RealBlockRole::TransposeInput;
+               || role == RealBlockRole::TransposeInput
+               || role == RealBlockRole::OddTransposeInput;
     }
     bool IsOutputBoundary() const
     {
         return IsPackedInverseRows() || role == RealBlockRole::FoldedSpectrumRows
-               || role == RealBlockRole::TransposeOutput;
+               || role == RealBlockRole::TransposeOutput
+               || role == RealBlockRole::OddTransposeOutput;
     }
     bool HasBoundaryLargePhase() const
     {

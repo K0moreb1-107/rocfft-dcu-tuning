@@ -233,3 +233,182 @@ inline Function real_transform_transpose(const std::string& name, const Transpos
         f.body += If{And{And{ox < width, oy < height}, ordinary(ox, oy)}, write};
     return f;
 }
+
+inline Function real_odd_transform_transpose(const std::string& name, const TransposeSpecs& specs)
+{
+    const auto&        io      = specs.real_io;
+    const unsigned int l       = io.columns;
+    const unsigned int r       = io.rows;
+    const unsigned int n       = io.n;
+    const unsigned int hl      = io.OddHalfL();
+    const unsigned int p_count = io.OddPairsR();
+    const unsigned int hr      = r / 2;
+    const bool         inverse = specs.largeTwdDirection == 1;
+    const bool         middle  = io.role == RealBlockRole::OddTransposeMiddle;
+    const auto         gdims   = io.OddTransposeGridDims(specs.largeTwdDirection);
+    const unsigned int grid_x  = static_cast<unsigned int>(gdims.first);
+
+    Variable scalar_type{"scalar_type", "typename"};
+    Variable in{"input", "scalar_type", true, true}, out{"output", "scalar_type", true, true};
+    Variable large{"twiddles_large", "const scalar_type", true, true};
+    Variable phases{"local_twiddles", "const scalar_type", true, true};
+    Variable is0{"stride_in0", "const size_t"}, is1{"stride_in1", "const size_t"};
+    Variable os0{"stride_out0", "const size_t"}, os1{"stride_out1", "const size_t"};
+    Variable tx{"threadIdx.x", "unsigned int"}, ty{"threadIdx.y", "unsigned int"};
+    Variable bx{"tr_bx", "const size_t"}, by{"tr_by", "const size_t"};
+
+    const bool     use_16x33 = !middle && inverse;
+    const size_t   lds_rows  = use_16x33 ? 16 : 32;
+    Variable       first{"tr_first", "__shared__ scalar_type", false, false, lds_rows};
+    first.size2D = Literal{33};
+
+    Function f(name);
+    f.qualifier     = "extern \"C\" __global__";
+    f.launch_bounds = specs.tileX * specs.tileY;
+    f.arguments     = {in, out, large, phases, is0, is1, os0, os1};
+    for(const auto& arg : get_callback_args().arguments)
+        f.arguments.append(arg);
+    f.body += Declaration{first};
+    f.body += CallbackLoadDeclaration{"scalar_type", "cbtype"};
+    f.body += CallbackStoreDeclaration{"scalar_type", "cbtype"};
+    f.body += Declaration{bx, Literal{"blockIdx.x"} % grid_x};
+    f.body += Declaration{by, Literal{"blockIdx.x"} / grid_x};
+
+    auto phase = [&](const Variable& value, Expression index) -> StatementList {
+        return {Call{inverse ? "TWIDDLE_STEP_MUL_INV" : "TWIDDLE_STEP_MUL_FWD",
+                     {Literal{"TWLstep" + std::to_string(specs.largeTwdSteps)}, large, index, value}}};
+    };
+
+    if(middle && !inverse)
+    {
+        // D2Z K2: Z[p, k1] (P x L) -> F_tilde[k1, n0] (H_L x R)
+        Variable k1{"tr_k1", "const size_t"}, p{"tr_p", "const size_t"};
+        Variable k1_conj{"tr_k1c", "const size_t"};
+        Variable u{"tr_u", "scalar_type"}, v{"tr_v", "scalar_type"};
+        Variable f0{"tr_f0", "scalar_type"}, f1{"tr_f1", "scalar_type"};
+        Variable half{"tr_half", "const real_type_t<scalar_type>"};
+
+        f.body += Declaration{k1, bx * Literal{32} + tx};
+        f.body += Declaration{p, by * Literal{16} + ty};
+        StatementList read;
+        read += Declaration{k1_conj, Ternary{k1 == Literal{0}, Literal{0}, Literal{l} - k1}};
+        read += Declaration{u, LoadGlobal{in, p * is1 + k1 * is0}};
+        read += Declaration{v, LoadGlobal{in, p * is1 + k1_conj * is0}};
+        read += Declaration{half, Literal{"0.5"}};
+        read += Declaration{f0, ComplexLiteral{(u.x() + v.x()) * half, (u.y() - v.y()) * half}};
+        read += Declaration{f1, ComplexLiteral{(u.y() + v.y()) * half, (v.x() - u.x()) * half}};
+        read += phase(f0, (Literal{2} * p) * k1);
+        read += Assign{first.at(Literal{2} * ty, tx), f0};
+        StatementList odd_col;
+        odd_col += phase(f1, (Literal{2} * p + Literal{1}) * k1);
+        odd_col += Assign{first.at(Literal{2} * ty + Literal{1}, tx), f1};
+        read += If{Literal{2} * p + Literal{1} < Literal{r}, odd_col};
+        f.body += If{And{k1 < Literal{hl}, p < Literal{p_count}}, read};
+
+        f.body += SyncThreads{};
+
+        Variable ox{"tr_ox", "const size_t"};
+        f.body += Declaration{ox, by * Literal{32} + tx};
+        for(unsigned int s = 0; s < 2; ++s)
+        {
+            Expression ty_out = ty + Literal{16 * s};
+            Expression oy     = bx * Literal{32} + ty_out;
+            f.body += If{And{ox < Literal{r}, oy < Literal{hl}},
+                         {StoreGlobal{out, oy * os1 + ox * os0, first.at(tx, ty_out)}}};
+        }
+        return f;
+    }
+
+    if(middle && inverse)
+    {
+        // Z2D K2: H[k1, n0] (H_L x R) -> Z[p, k1] (P x L)
+        Variable n0{"tr_n0", "const size_t"};
+        f.body += Declaration{n0, bx * Literal{32} + tx};
+        for(unsigned int s = 0; s < 2; ++s)
+        {
+            Expression ty_in = ty + Literal{16 * s};
+            Expression k1    = by * Literal{32} + ty_in;
+            Variable   val{"tr_h_" + std::to_string(s), "scalar_type"};
+            StatementList rd{Declaration{val, LoadGlobal{in, k1 * is1 + n0 * is0}}};
+            rd += phase(val, n0 * k1);
+            rd += Assign{first.at(ty_in, tx), val};
+            f.body += If{And{n0 < Literal{r}, k1 < Literal{hl}}, rd};
+        }
+
+        f.body += SyncThreads{};
+
+        Variable k1{"tr_k1", "const size_t"}, p{"tr_p", "const size_t"};
+        Variable a{"tr_a", "scalar_type"}, b{"tr_b", "scalar_type"};
+        f.body += Declaration{k1, by * Literal{32} + tx};
+        f.body += Declaration{p, bx * Literal{16} + ty};
+        StatementList wr;
+        wr += Declaration{a, first.at(tx, Literal{2} * ty)};
+        wr += Declaration{b, ComplexLiteral{Literal{0}, Literal{0}}};
+        wr += If{Literal{2} * p + Literal{1} < Literal{r},
+                 {Assign{b, first.at(tx, Literal{2} * ty + Literal{1})}}};
+        wr += StoreGlobal{out, p * os1 + k1 * os0, ComplexLiteral{a.x() - b.y(), a.y() + b.x()}};
+        wr += If{k1 > Literal{0},
+                 {StoreGlobal{out,
+                              p * os1 + (Literal{l} - k1) * os0,
+                              ComplexLiteral{a.x() + b.y(), b.x() - a.y()}}}};
+        f.body += If{And{k1 < Literal{hl}, p < Literal{p_count}}, wr};
+        return f;
+    }
+
+    if(!middle && !inverse)
+    {
+        // D2Z K4: Y[k1, k0] (H_L x R) -> X[0..(N-1)/2]
+        Variable k0{"tr_k0", "const size_t"};
+        f.body += Declaration{k0, bx * Literal{32} + tx};
+        for(unsigned int s = 0; s < 2; ++s)
+        {
+            Expression ty_in = ty + Literal{16 * s};
+            Expression k1    = by * Literal{32} + ty_in;
+            f.body += If{And{k0 < Literal{r}, k1 < Literal{hl}},
+                         {Assign{first.at(ty_in, tx), LoadGlobal{in, k1 * is1 + k0 * is0}}}};
+        }
+
+        f.body += SyncThreads{};
+
+        Variable ox{"tr_ox", "const size_t"};
+        f.body += Declaration{ox, by * Literal{32} + tx};
+        for(unsigned int s = 0; s < 2; ++s)
+        {
+            Expression ty_out = ty + Literal{16 * s};
+            Expression oy     = bx * Literal{32} + ty_out;
+            Variable   val{"tr_y_" + std::to_string(s), "scalar_type"};
+            Variable   kfull{"tr_kfull_" + std::to_string(s), "const size_t"};
+            StatementList wr{Declaration{val, first.at(tx, ty_out)},
+                             Declaration{kfull, oy * Literal{l} + ox}};
+            wr += If{oy <= Literal{hr}, {StoreGlobal{out, kfull, val}}};
+            wr += ElseIf{ox > Literal{0},
+                         {StoreGlobal{out, Literal{n} - kfull, CallExpr{"real_conjugate", {val}}}}};
+            f.body += If{And{ox < Literal{hl}, oy < Literal{r}}, wr};
+        }
+        return f;
+    }
+
+    // Z2D K4: z[p, n1] (P x L) -> real out[n1 * R + n0]
+    Variable n1{"tr_n1", "const size_t"}, p{"tr_p", "const size_t"};
+    f.body += Declaration{n1, bx * Literal{32} + tx};
+    f.body += Declaration{p, by * Literal{16} + ty};
+    f.body += If{And{n1 < Literal{l}, p < Literal{p_count}},
+                 {Assign{first.at(ty, tx), LoadGlobal{in, p * is1 + n1 * is0}}}};
+
+    f.body += SyncThreads{};
+
+    Variable n0{"tr_n0", "const size_t"};
+    f.body += Declaration{n0, by * Literal{32} + tx};
+    for(unsigned int s = 0; s < 2; ++s)
+    {
+        Expression ty_out = ty + Literal{16 * s};
+        Expression oy     = bx * Literal{32} + ty_out;
+        Variable   val{"tr_z_" + std::to_string(s), "scalar_type"};
+        StatementList wr{Declaration{val, first.at(tx / Literal{2}, ty_out)}};
+        wr += StoreGlobal{real_pointer(out),
+                          oy * Literal{r} + n0,
+                          Ternary{(tx % Literal{2}) != Literal{0}, val.y(), val.x()}};
+        f.body += If{And{n0 < Literal{r}, oy < Literal{l}}, wr};
+    }
+    return f;
+}

@@ -75,7 +75,7 @@ std::string transpose_rtc_kernel_name(const TransposeSpecs& specs)
     if(!specs.grid3D)
         kernel_name += "_grid1D";
 
-    if(specs.real_io.IsTRTRT())
+    if(specs.real_io.IsAnyTRTRT())
         kernel_name += real_transpose_name(specs.real_io, specs.largeTwdDirection);
     return kernel_name;
 }
@@ -85,7 +85,7 @@ std::string transpose_rtc(const std::string& kernel_name, const TransposeSpecs& 
 {
     std::string src;
 
-    if(specs.real_io.IsTRTRT())
+    if(specs.real_io.IsAnyTRTRT())
     {
         src += rocfft_complex_h;
         src += common_h;
@@ -97,7 +97,8 @@ std::string transpose_rtc(const std::string& kernel_name, const TransposeSpecs& 
         src += rtc_precision_type_decl(specs.precision, true);
         src += rtc_const_cbtype_decl(specs.cbtype);
         src += "typedef scalar_type T;\n";
-        auto func = real_transform_transpose(kernel_name, specs);
+        auto func = specs.real_io.IsTRTRTOdd() ? real_odd_transform_transpose(kernel_name, specs)
+                                               : real_transform_transpose(kernel_name, specs);
         make_load_store_ops(func, specs.loadOps, specs.storeOps);
         func = make_callback_realcomplex(func, specs.cbtype);
         RealTransformTypedIOVisitor typed(specs.real_io, specs.largeTwdDirection);

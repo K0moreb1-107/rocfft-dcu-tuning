@@ -38,8 +38,12 @@ protected:
     }
     void AssignParams_internal() override;
     void BuildTree_internal(SchemeTreeVec& child_scheme_trees = EmptySchemeTreeVec) override;
+    bool TryBuildTRTRTOddRealTree(const TreeNode& fftPlan, size_t n);
+    void AssignTRTRTOddRealParams();
 
 public:
+    bool trtrt_odd_real_pipeline = false;
+
     bool UseOutputLengthForPadding() override
     {
         return true;

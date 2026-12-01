@@ -58,10 +58,19 @@ RTCKernel::RTCGenerator RTCKernelTranspose::generate_from_node(const LeafNode&  
         gridY = DivRoundingUp<size_t>(domain.second, tileX);
         gridZ = 1;
     }
+    else if(node.real_io.IsTRTRTOdd())
+    {
+        tileX = 32;
+        tileY = 16;
+        const auto gdims = node.real_io.OddTransposeGridDims(node.direction);
+        gridX = static_cast<unsigned int>(gdims.first);
+        gridY = static_cast<unsigned int>(gdims.second);
+        gridZ = 1;
+    }
 
     // Compact real stages use a flat grid over their pair-owner domain.
     bool grid3D = false;
-    if(!node.real_io.IsTRTRT() && gridY < (1U << 16) && gridZ < (1U << 16))
+    if(!node.real_io.IsAnyTRTRT() && gridY < (1U << 16) && gridZ < (1U << 16))
     {
         // grid sizes are within limits to use a 3-D grid of GPUs
         generator.gridDim = {gridX, gridY, gridZ};
@@ -103,6 +112,11 @@ RTCKernel::RTCGenerator RTCKernelTranspose::generate_from_node(const LeafNode&  
         tileAligned = domain.first % tileX == 0 && domain.second % tileX == 0;
         diagonal = false;
     }
+    else if(node.real_io.IsTRTRTOdd())
+    {
+        tileAligned = false;
+        diagonal = false;
+    }
 
     TransposeSpecs specs{tileX,
                          tileY,
@@ -138,7 +152,7 @@ RTCKernel::RTCGenerator RTCKernelTranspose::generate_from_node(const LeafNode&  
 RTCKernelArgs RTCKernelTranspose::get_launch_args(DeviceCallIn& data)
 {
     RTCKernelArgs kargs;
-    if(data.node->real_io.IsTRTRT())
+    if(data.node->real_io.IsAnyTRTRT())
     {
         kargs.append_ptr(data.bufIn[0]);
         kargs.append_ptr(data.bufOut[0]);

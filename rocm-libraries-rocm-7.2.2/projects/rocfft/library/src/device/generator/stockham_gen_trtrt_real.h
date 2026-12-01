@@ -95,8 +95,63 @@ struct StockhamKernelTRTRTReal : StockhamKernelRR
         return s;
     }
 
+    StatementList load_odd_trtrt_from_global(bool registers)
+    {
+        const unsigned int n           = real_io.n;
+        const unsigned int l           = real_io.columns;
+        const unsigned int r           = real_io.rows;
+        const unsigned int active_rows = direction == -1 ? real_io.OddPairsR() : real_io.OddHalfL();
+        const unsigned int half_r      = r / 2;
+        const bool         interleaved = registers && interleave_first_pass;
+
+        const Variable   input_row{"input_row", "const size_t"};
+        const Expression row  = interleaved ? Expression{input_row} : Expression{transform};
+        const Expression lane = interleaved ? Expression{thread_id / transforms_per_block}
+                                            : Expression{thread_id % threads_per_transform};
+        const Expression active
+            = interleaved
+                  ? Expression{input_row < Literal{active_rows}}
+                  : Expression{inbound};
+
+        StatementList s{Assign{thread, thread_id % threads_per_transform}};
+        if(interleaved)
+        {
+            s += Declaration{
+                input_row, block_id * transforms_per_block + thread_id % transforms_per_block};
+            for(unsigned int i = 0; i < nregisters; ++i)
+                s += Assign{R[i], ComplexLiteral{0, 0}};
+        }
+
+        auto load = [&](Expression j, unsigned int reg) -> StatementList {
+            Variable target = registers ? R[reg] : lds_complex[offset_lds + j];
+            if(direction == -1)
+            {
+                Variable col2{"trtrt_odd_col2_" + std::to_string(reg), "const size_t"};
+                Variable re{"trtrt_odd_re_" + std::to_string(reg), "real_type_t<scalar_type>"};
+                Variable im{"trtrt_odd_im_" + std::to_string(reg), "real_type_t<scalar_type>"};
+                return {Declaration{col2, Literal{2} * row},
+                        Declaration{re, LoadGlobal{real_pointer(buf), j * Literal{r} + col2}},
+                        Declaration{im, Literal{"0.0"}},
+                        If{col2 + Literal{1} < Literal{r},
+                           {Assign{im, LoadGlobal{real_pointer(buf), j * Literal{r} + col2 + Literal{1}}}}},
+                        Assign{target, ComplexLiteral{re, im}}};
+            }
+            Variable k{"trtrt_odd_k_" + std::to_string(reg), "const size_t"};
+            Variable val{"trtrt_odd_v_" + std::to_string(reg), "scalar_type"};
+            return {Declaration{k, j * Literal{l} + row},
+                    Declaration{val, LoadGlobal{buf, Ternary{j <= Literal{half_r}, k, Literal{n} - k}}},
+                    If{j > Literal{half_r}, {Assign{val.y(), -val.y()}}},
+                    Assign{target, val}};
+        };
+
+        s += If{active, pass_io(true, lane, load)};
+        return s;
+    }
+
     StatementList load_from_global(bool registers) override
     {
+        if(real_io.role == RealBlockRole::OddTransposeInput)
+            return load_odd_trtrt_from_global(registers);
         if(real_io.role != RealBlockRole::TransposeInput)
             return StockhamKernelRR::load_from_global(registers);
 

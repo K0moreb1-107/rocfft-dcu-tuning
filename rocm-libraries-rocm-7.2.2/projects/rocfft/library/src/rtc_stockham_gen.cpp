@@ -52,12 +52,14 @@ static bool trtrt_interleave_first_pass(const StockhamGeneratorSpecs& specs,
                                         DirectRegType                 dir2regMode)
 {
     const auto threads = specs.threads_per_transform;
-    return scheme == CS_KERNEL_STOCKHAM && direction == -1
-           && specs.real_io.role == RealBlockRole::TransposeInput && specs.half_lds
+    const bool role_ok = (specs.real_io.role == RealBlockRole::TransposeInput && direction == -1)
+                         || specs.real_io.role == RealBlockRole::OddTransposeInput;
+    return scheme == CS_KERNEL_STOCKHAM && role_ok && specs.half_lds
            && specs.ebtype == EmbeddedType::NONE && specs.direct_to_from_reg
            && dir2regMode == DirectRegType::TRY_ENABLE_IF_SUPPORT && specs.wgs_is_derived
            && specs.workgroup_size > 64 && threads > 1 && specs.workgroup_size % threads == 0
-           && specs.workgroup_size / threads > 1 && specs.factors.size() > 1;
+           && specs.workgroup_size / threads > 1 && specs.factors.size() > 1
+           && (specs.length / specs.factors.front()) % threads != 0;
 }
 
 static bool trtrt_interleave_last_pass(const StockhamGeneratorSpecs& specs,
@@ -286,7 +288,7 @@ std::string stockham_rtc_kernel_name(const StockhamGeneratorSpecs&    specs,
     kernel_name += rtc_cbtype_name(cbtype);
     if(specs.packed_tr_input)
         kernel_name += "_packed_tr";
-    if(specs.real_io.IsTRTRT())
+    if(specs.real_io.IsAnyTRTRT())
     {
         if(trtrt_interleave_first_pass(specs, scheme, direction, dir2regMode))
             kernel_name += "_interleaved_first_pass";
@@ -372,7 +374,7 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
         std::unique_ptr<StockhamKernel> kernel;
         if(scheme == CS_KERNEL_STOCKHAM)
         {
-            if(specs.real_io.IsTRTRT())
+            if(specs.real_io.IsAnyTRTRT())
             {
                 kernel = std::make_unique<StockhamKernelTRTRTReal>(specs, direction);
                 kernel->interleave_first_pass

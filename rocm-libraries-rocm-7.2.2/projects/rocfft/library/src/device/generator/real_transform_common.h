@@ -18,7 +18,9 @@ struct RealTransformTypedIOVisitor : BaseVisitor
         y.typed_real_io = true;
         y.user_boundary = io.IsInputBoundary();
         y.real_boundary = io.role == RealBlockRole::LocalPostColumns
-                          || (io.role == RealBlockRole::TransposeInput && direction == -1);
+                          || ((io.role == RealBlockRole::TransposeInput
+                               || io.role == RealBlockRole::OddTransposeInput)
+                              && direction == -1);
         return { y };
     }
     StatementList visit_CallbackStoreDeclaration(const CallbackStoreDeclaration& x) override
@@ -27,7 +29,9 @@ struct RealTransformTypedIOVisitor : BaseVisitor
         y.typed_real_io = true;
         y.user_boundary = io.IsOutputBoundary();
         y.real_boundary = io.IsPackedInverseRows()
-                          || (io.role == RealBlockRole::TransposeOutput && direction == 1);
+                          || ((io.role == RealBlockRole::TransposeOutput
+                               || io.role == RealBlockRole::OddTransposeOutput)
+                              && direction == 1);
         return { y };
     }
 };
@@ -193,7 +197,8 @@ __device__ __forceinline__ void real_pre_pair_odd(T p, T q, unsigned int index, 
 
 inline std::string real_transpose_name(const RealBlockIO& io, int direction)
 {
-    return "_trtrt_real_v1_role" + std::to_string(static_cast<int>(io.role))
+    return std::string(io.IsTRTRTOdd() ? "_trtrt_real_odd_v1_role" : "_trtrt_real_v1_role")
+           + std::to_string(static_cast<int>(io.role))
            + (direction == -1 ? "_fwd" : "_back")
            + "_N" + std::to_string(io.n) + "_L" + std::to_string(io.columns)
            + "_R" + std::to_string(io.rows);
