@@ -100,33 +100,36 @@ struct StockhamKernelTRTRTReal : StockhamKernelRR
         if(real_io.role != RealBlockRole::TransposeInput)
             return StockhamKernelRR::load_from_global(registers);
 
-        const bool       interleaved = registers && interleave_first_pass;
-        const Variable   input_row{"input_row", "const size_t"};
-        const Expression row  = interleaved ? Expression{input_row} : Expression{transform};
-        const Expression lane = interleaved ? Expression{thread_id / transforms_per_block}
-                                            : Expression{thread_id % threads_per_transform};
-        const Expression active_row
-            = interleaved
-                  ? Expression{input_row < Literal{static_cast<unsigned int>(real_io.rows)}}
-                  : Expression{inbound};
-
         StatementList s{Assign{thread, thread_id % threads_per_transform}};
-        if(interleaved)
-        {
-            s += Declaration{
-                input_row, block_id * transforms_per_block + thread_id % transforms_per_block};
-            for(unsigned int i = 0; i < nregisters; ++i)
-                s += Assign{R[i], ComplexLiteral{0, 0}};
-        }
-        auto load = [&](Expression j, unsigned int reg) {
-            Variable target = registers ? R[reg] : lds_complex[offset_lds + j];
-            return input_value(j, row, target, reg);
-        };
         if(direction == -1)
         {
-            s += If{active_row, pass_io(true, lane, load)};
+            if(registers && interleave_first_pass)
+            {
+                const Variable input_row{"input_row", "const size_t"};
+                s += Declaration{
+                    input_row,
+                    block_id * transforms_per_block + thread_id % transforms_per_block};
+                for(unsigned int i = 0; i < nregisters; ++i)
+                    s += Assign{R[i], ComplexLiteral{0, 0}};
+                auto load = [&](Expression j, unsigned int reg) {
+                    return input_value(j, input_row, R[reg], reg);
+                };
+                s += If{input_row < Literal{static_cast<unsigned int>(real_io.rows)},
+                        pass_io(true, thread_id / transforms_per_block, load)};
+                return s;
+            }
+            auto load = [&](Expression j, unsigned int reg) {
+                Variable target = registers ? R[reg] : lds_complex[offset_lds + j];
+                return input_value(j, transform, target, reg);
+            };
+            s += If{inbound, pass_io(true, thread, load)};
             return s;
         }
+
+        auto load = [&](Expression j, unsigned int reg) {
+            Variable target = registers ? R[reg] : lds_complex[offset_lds + j];
+            return input_value(j, transform, target, reg);
+        };
 
         if(factors.size() == 1)
         {
@@ -151,15 +154,15 @@ struct StockhamKernelTRTRTReal : StockhamKernelRR
         StatementList rows;
         if(registers)
         {
-            auto endpoint = pass_io(true, lane, [&](Expression k, unsigned int reg) {
+            auto endpoint = pass_io(true, thread, [&](Expression k, unsigned int reg) {
                 return StatementList{Assign{R[reg], lds_complex[k]}};
             });
-            rows += If{row == 0, endpoint};
-            rows += Else{pass_io(true, lane, load)};
+            rows += If{transform == 0, endpoint};
+            rows += Else{pass_io(true, thread, load)};
         }
         else
-            rows += If{transform != 0, pass_io(true, lane, load)};
-        s += If{active_row, rows};
+            rows += If{transform != 0, pass_io(true, thread, load)};
+        s += If{inbound, rows};
         if(registers)
             s += If{block_id == 0, sync_threads()};
         return s;
