@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-144",
+  "gpu_arch": "gfx936",
+  "run_id": "EXP-144-trtrt-real-odd-v3-queue-20261201",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "04:00:00",
+    "dependency": "afterok:1295368"
+  },
+  "revalidated_measurement": {
+    "validation_config": "/public/home/zhangkewei/zr/experiments/EXP-144/runs/EXP-144-trtrt-real-odd-v3-validate-20261201/submit-manifest.json",
+    "validation_job_id": "1295368",
+    "validation_arm": "candidate",
+    "measurement_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-144-trtrt-real-odd-v3-perf-20261201.json",
+    "measurement_config_sha256": "b0b498cd8ab29f4efcc68900a79120f5d20a12d1f5d115543c6c2fe918d394fd"
+  }
+}
