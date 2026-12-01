@@ -268,7 +268,9 @@ bool AssignmentPolicy::ValidOutBuffer(ExecPlan&           execPlan,
         // if node's output is complex and buffer's format is real,
         // adjust output length to be 2x to make the units of
         // comparison match
-        bool kernelOutputIsReal = node.scheme == CS_KERNEL_COPY_CMPLX_TO_R;
+        bool kernelOutputIsReal
+            = node.scheme == CS_KERNEL_COPY_CMPLX_TO_R
+              || (node.real_io.role == RealBlockRole::OddTransposeOutput && node.direction == 1);
         bool outBufferIsReal
             = (buffer == OB_USER_OUT && execPlan.rootPlan->outArrayType == rocfft_array_type_real)
               || (buffer == OB_USER_IN && execPlan.rootPlan->inArrayType == rocfft_array_type_real);

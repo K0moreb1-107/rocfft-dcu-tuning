@@ -211,10 +211,7 @@ bool RealTransCmplxNode::TryBuildTRTRTOddRealTree(const TreeNode& fftPlan, size_
     k4->real_io    = io;
     k4->allowInplace = false;
     k4->allowedOutBuf = OB_USER_OUT;
-    if(inv)
-        k4->allowedOutArrayTypes = {rocfft_array_type_real};
-    else
-        k4->allowedOutArrayTypes = {rocfft_array_type_hermitian_interleaved};
+    k4->allowedOutArrayTypes = {rocfft_array_type_complex_interleaved};
     k4->comments.push_back("EXP144 compact odd TRTRT half-spectrum K4");
 
     childNodes.emplace_back(std::move(k1));
