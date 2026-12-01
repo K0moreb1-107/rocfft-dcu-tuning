@@ -1,0 +1,150 @@
+{
+  "experiment": "EXP-143",
+  "version": "v4",
+  "decision": "accepted",
+  "date": "2026-12-01",
+  "branch": "exp-143-real-even-fusion-refine",
+  "starting_commit": "2d93f92c",
+  "source_commit": "4d0fe6174b1b2a798d969f28c23d0e3422478623",
+  "build_commit": "7a66ee52094873840e45c9d729d73226532f989c",
+  "library_sha256": "3d7d3c9203c4812305d3f9dfe096bcc7046efa24396733fe0fb64158d8023913",
+  "build_provenance": "experiments/EXP-143/runs/EXP-143-real-even-refine-v4-build-20261201/build-provenance.json",
+  "baselines": {
+    "previous": {
+      "name": "EXP-142 v4",
+      "build_id": "EXP-142-leaf-map-v4-build-20261126",
+      "source_commit": "630965db",
+      "library_sha256": "e298943c23e9c58734d310317563101fa68545caf8fddf3016f1bf52364dd9d9"
+    },
+    "official": {
+      "name": "ROCm 7.2.2",
+      "registry_id": "install-exp096-official",
+      "library_sha256": "3a8f9b03c069b3ff6c3a2ff93d4a90028ad1c248c01c6db34f99a4d84038cea5"
+    }
+  },
+  "modified_source_files": [
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/rtc_stockham_gen.cpp",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/stockham_gen_base.h",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/stockham_gen_trtrt_real.h",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/real_transform_transpose.h",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/stockham_gen_cc_real_columns.h",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/stockham_gen_cc_real_rows.h"
+  ],
+  "jobs": {
+    "build": {
+      "job_id": "1293250",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:05:04"
+    },
+    "validate": {
+      "job_id": "1293273",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:05:29",
+      "gpu_uuid": "30303134633035323338383634303631"
+    },
+    "measure": {
+      "job_id": "1293280",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:10:06",
+      "host": "f13r4n12",
+      "gpu_uuid": "3030313463303532333666633231386331",
+      "protocol": "FFT-event-cufft261012-single-v3"
+    }
+  },
+  "prior_iterations": {
+    "v1": [
+      "1284645",
+      "1284693",
+      "1284753"
+    ],
+    "v2": [
+      "1287811",
+      "1287814",
+      "1287819"
+    ],
+    "v3": [
+      "1288000",
+      "1288004",
+      "1288006"
+    ]
+  },
+  "evidence": {
+    "validation_json": {
+      "path": "experiments/EXP-143/runs/EXP-143-real-even-refine-v4-validate-20261201/sbrr-validation.json",
+      "sha256": "c9ef0789d7a3fdb8508f12be49d7dd2375052dffb4091e7991b42a3b44f4a6f1",
+      "passed": 81,
+      "total": 81,
+      "max_err_a": 3.997e-15
+    },
+    "comparison_csv": {
+      "path": "experiments/EXP-143/runs/EXP-143-real-even-refine-v4-perf-20261201/comparison.csv",
+      "sha256": "f331c956aa27387a992c4b2e8d8f45ecb7059dab166cb5d9a83bb15c3fa47fda",
+      "passed": 68,
+      "total": 68
+    },
+    "summary_json": {
+      "path": "experiments/EXP-143/runs/EXP-143-real-even-refine-v4-perf-20261201/summary.json",
+      "sha256": "3de7b2e87b37dedbe36f24fba2287d93754deff98af2b4fa74719163c9c37cd0"
+    },
+    "submitted_jobs_receipt": "experiments/EXP-143/records/submitted-jobs-v4.json"
+  },
+  "summary_metrics": {
+    "all_68": {
+      "n": 68,
+      "vs_prev_geomean": 1.0094,
+      "vs_prev_median": 1.0027,
+      "wins_ties_losses_1pct": [
+        27,
+        27,
+        14
+      ],
+      "vs_official_geomean": 1.4862,
+      "a800_n27_cand_pct": 105.11,
+      "a800_n27_prev_pct": 103.79
+    },
+    "role8_interleaved_d2z": {
+      "n": 24,
+      "vs_prev_geomean": 1.0183,
+      "vs_prev_median": 1.0207,
+      "wins_ties_losses_1pct": [
+        13,
+        5,
+        6
+      ],
+      "vs_official_geomean": 1.6236,
+      "a800_n7_cand_pct": 101.38,
+      "a800_n7_prev_pct": 97.61
+    },
+    "role8_interleaved_z2d": {
+      "n": 24,
+      "vs_prev_geomean": 1.0083,
+      "vs_prev_median": 1.0031,
+      "wins_ties_losses_1pct": [
+        9,
+        11,
+        4
+      ],
+      "vs_official_geomean": 1.6503
+    },
+    "trtrt_aligned": {
+      "n": 6,
+      "vs_prev_geomean": 1.0123,
+      "vs_prev_d2z_geomean": 1.0246,
+      "vs_prev_z2d_geomean": 1.0001
+    },
+    "cc_local_v6": {
+      "n": 8,
+      "vs_prev_range": [
+        0.994,
+        1.0045
+      ]
+    },
+    "trtrt_ctrl": {
+      "n": 6,
+      "vs_prev_geomean": 0.9896
+    }
+  }
+}

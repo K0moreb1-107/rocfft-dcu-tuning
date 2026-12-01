@@ -7979,3 +7979,29 @@ z2d 在合并末段的半容量共享存储路径中，复用末轮前已有的�
    - 官方 ROCm 7.2.2：中位数 **`12.8%`**（IQR `9.9%–18.5%`）；
    - 父版 EXP-141（`42f77689`）：中位数 **`53.3%`**（IQR `46.8%–61.4%`，`>=80%` 共 4 例）；
    - 候选 EXP-142 v4（`630965db`）：中位数 **`64.6%`**（IQR `57.3%–72.8%`，净提升 **`+11.3 pp`**，`>=80%` 增至 **13 例**，`>=100%` 为 0 例）。
+
+## EXP-143 偶数实数融合精调：TRTRT role8 D2Z 首级合并加载与 4 项结构清理（2026-12-01）
+
+- **分支与提交**：实验分支 `exp-143-real-even-fusion-refine`，起始提交 `2d93f92c`，源码定版提交 `4d0fe6174b1b2a798d969f28c23d0e3422478623`，构建提交 `7a66ee52094873840e45c9d729d73226532f989c`。
+- **上一有效结果与固定基线**：
+  - 上一有效版本（`previous`）：`EXP-142 v4`（`EXP-142-leaf-map-v4-build-20261126`，源码提交 `630965db`，`librocfft.so.0.1` SHA256 `e298943c23e9c58734d310317563101fa68545caf8fddf3016f1bf52364dd9d9`）；
+  - 固定基线（`official`）：ROCm 7.2.2（`install-exp096-official`，`librocfft.so.0.1` SHA256 `3a8f9b03c069b3ff6c3a2ff93d4a90028ad1c248c01c6db34f99a4d84038cea5`）。
+- **目标条件与修改文件**：面向 `gfx936` 双精度偶数实数融合路径，改动 6 个源码文件（`+100/-32`）：`rtc_stockham_gen.cpp`、`stockham_gen_base.h`、`stockham_gen_trtrt_real.h`、`real_transform_transpose.h`、`stockham_gen_cc_real_columns.h`、`stockham_gen_cc_real_rows.h`。核心优化为对 `TRTRT_RR` `role8`（`RealBlockRole::TransposeInput`）在 `direction == -1`（`d2z`）且 `wgs > 64` 条件下启用 `interleave_first_pass` 首级合并加载；同步落地 4 项实数融合结构清理（`real_transform_transpose.h` 消费 `specs.tileAligned`、合并 `stockham_gen_cc_real_columns.h` 分支与去除冗余 `task < tasks` 检查、去除 `stockham_gen_cc_real_rows.h` 冗余 `phase`）。
+- **迭代记录与任务号**：
+  - `v1`（`1284645`/`1284693`/`1284753`）：修复 `load_from_global` 中未同步外层 `thread` 变量的问题；
+  - `v2`（`1287811`/`1287814`/`1287819`）：修复 `real_transform_transpose.h` 在 `specs.tileAligned && middle` 下的 `tr_own` 作用域重定义并更新 `validation-matrix.json` 中 4 处 `len_2401` 预期核名；
+  - `v3`（`1288000`/`1288004`/`1288006`）：`81/81` 验证全过（`max_err_a = 3.997e-15`），68 用例测速证实 `role8 d2z` 提速 `1.0183×`，同时暴露中小尺寸 `role8 z2d` 存在稳定轻微回退，遂在 `v4` 收窄门控仅对 `d2z` 启用；
+  - **`v4` 定版**：Build `1293250`（`COMPLETED 0:0`，`00:05:04`，`librocfft.so.0.1` SHA256 `3d7d3c9203c4812305d3f9dfe096bcc7046efa24396733fe0fb64158d8023913`）；Validate `1293273`（`COMPLETED 0:0`，`00:05:29`，`gfx936` UUID `30303134633035323338383634303631`）；Measure `1293280`（`COMPLETED 0:0`，`00:10:06`，独占节点 `f13r4n12`，`gfx936` UUID `3030313463303532333666633231386331`，协议 `FFT-event-cufft261012-single-v3`）。
+- **正确性结果**：GPU 严格校验 `81 / 81` 全部通过（`smoke=3, cases=78, errors=[]`，最大相对误差 `max_err_a = 3.997e-15 < 1e-9`），确认 `d2z` 28 项命中 `_interleaved_first_pass`、`z2d` 28 项恢复未改动路径；68 用例性能测速自检 `68 / 68 PASS`。
+- **原始数据与校验值**：
+  - 构建元数据：`experiments/EXP-143/runs/EXP-143-real-even-refine-v4-build-20261201/build-provenance.json`
+  - 验证证据：`experiments/EXP-143/runs/EXP-143-real-even-refine-v4-validate-20261201/sbrr-validation.json`（SHA256 `c9ef0789d7a3fdb8508f12be49d7dd2375052dffb4091e7991b42a3b44f4a6f1`）
+  - 性能汇总 CSV：`experiments/EXP-143/runs/EXP-143-real-even-refine-v4-perf-20261201/comparison.csv`（SHA256 `f331c956aa27387a992c4b2e8d8f45ecb7059dab166cb5d9a83bb15c3fa47fda`）
+  - 性能汇总 JSON：`experiments/EXP-143/runs/EXP-143-real-even-refine-v4-perf-20261201/summary.json`（SHA256 `3de7b2e87b37dedbe36f24fba2287d93754deff98af2b4fa74719163c9c37cd0`）
+  - 作业提交回执：`experiments/EXP-143/records/submitted-jobs-v4.json`
+- **性能汇总（`v4` vs `EXP-142 v4` / `official` / `A800`）**：
+  - **全量 68 用例**：对 `EXP-142 v4` 几何均值 `1.0094×`（中位数 `1.0027×`，`+27/=27/-14`），对 `official` 几何均值 `1.4862×`，A800 参考（n=27）`105.11% ← 103.79%`。
+  - **`role8_interleaved d2z_1d`（24 例）**：对 `EXP-142 v4` 几何均值 `1.0183×`（中位数 `1.0207×`，`+13/=5/-6`，与 `v3` 完全复现），对 `official` `1.6236×`，A800（n=7）`101.38% ← 97.61%`（`+3.77 pp`）；其中 `tpb=5 d2z` `1.0546×`（+3/=3/-0）、`tpb=11 d2z` `1.0741×`（+3/=0/-0）、`tpb=15 d2z` `1.0469×`。代表用例：`468180 d2z` `61.92 → 54.88 µs`（`1.1283×` / `1.1851×`）、`251328 d2z` `52.56 → 46.80 µs`（`1.1231×` / `1.4256×`）、`449820 d2z` `56.48 → 50.88 µs`（`1.1101×` / `1.1698×`）、`315000 d2z` `51.04 → 46.64 µs`（`1.0943×` / `1.1201×`）。
+  - **`role8_interleaved z2d_1d`（24 例，已还原）**：`1.0083×`（中位数 `1.0031×`），消除 `v3` 中小尺寸回退。
+  - **其余分组**：`trtrt_aligned`（6 例）`1.0123×`（`d2z 1.0246×`、`z2d 1.0001×`）；`cc_local_v6`（8 例）`0.9940×–1.0045×` 零退化；`trtrt_ctrl`（6 例）`0.9896×`（个别低位点经 30 次分位数核查均为单轮 GPU 时钟跳档）。
+- **最终决定**：**接受 `EXP-143 v4`（`4d0fe617`）作为新的偶数实数融合有效基线**，并基于此在后续独立分支启动奇数实数 Level 2 深度半谱融合（`EXP-144`）。
