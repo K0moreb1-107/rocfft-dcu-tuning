@@ -22,23 +22,18 @@
 
 ## 性能测量
 
-统一入口：`python3 manage.py measure --config CONFIG.json` 预览，加 `--execute` 提交。
-默认协议 `FFT-event-cufft261012-single-v3`：双精度、一维、批量一、非原位、默认计划。
-每个尺寸／类型／版本一个独立进程，十次预热、三十次正式计时。
-预热与计时共用计划、缓冲区和默认流；每次变换单独同步，只保存后 30 次耗时。
-输入第 i 个元素为 i，虚部为零；严格 `<1e-9` 校验在计时窗口外完成，之后恢复输入。
-节点独占、单卡；对照与候选紧邻、交替先后。
-保留原包 39 列、未舍入逐次样本及独立正确性表；缺项或校验失败即拒绝汇总。
-只用逐次样本中位数：加速比＝对照中位数／当前中位数，不剔除慢点。
-保留散点与测量序号图，只标中位数和中间 50% 区间；重叠或漂移标注“差异不明确”。
-A100 参考在提交前确定版本，只按精确 N、类型及 10／30 条件匹配；无匹配留空。
-相对性能（performance）＝A100 中位数／当前中位数 × 100%。
-显式指定的 v1／v2 配置仍用原程序和原协议；历史结果保持原样，不与新口径混算。
-新程序固定 10／30；调整次数须另登记源码版本，不能只改配置。
+默认协议 `FFT-event-cufft261201-chunked-v4`：双精度、一维、批量一、非原位、默认计划；入口为 `tools/fft_measurement/run_chunked_v4.py` 与 `jobs/run_v4_measure.slurm`。
+固定 10 次预热、20 次正式计时（对齐 A800 `test_fft_261201` 口径）；调整次数须另登记源码版本，不能只改配置。
+分块持久进程批量执行（常规 200 例／块，`N >= 4M` 为 100 例／块），每块使用固定复用缓冲池、每次运行独立 `/dev/shm` RTC 缓存（退出清理）、首尾双锚点（`d2z_1d 65536`、`z2z_1d 2097152`）监测漂移；单卡独占节点。
+正确性采用计时窗口外的 GPU 端解析单频 `<1e-9` 校验：候选 100% 校验，官方抽样校验；支持按块断点续跑及二分崩溃隔离，失败／崩溃单列 `errors.csv` 不混入通过统计。
+官方 ROCm 7.2.2（`gfx936`）基线采用静态存档：`results/reference/official_rocm722/gfx936/official_1d_v4_10_20.csv`（配套 `manifest.json` 锁定 `official_lib_sha256`、`gpu_arch` 与 `10/20` 口径）。
+需要官方数据时一律先读该存档，禁止重复测量已存档条目；仅当所需 `(func, N, batch)` 不在表中时，才按 `v4` 口径补测官方并原子追加写入存档（不覆盖已有行，不写入 `FAIL`/`CRASH`）。
+A800 参考默认使用 `results/reference/a100/test_fft_261201/a800_summary.csv`（按精确 N、类型及 `10/20` 匹配，无匹配留空）；相对性能＝A800 中位数／当前中位数 × 100%。
+只用逐次样本中位数：加速比＝对照中位数／当前中位数，不剔除慢点；保留未舍入 20 次样本与独立错误表。
+显式指定的 v1／v2／v3 配置仍沿用原入口（`manage.py measure`）与原协议（`10/30`）；历史结果保持原样，不与 `v4` 混算。
 诊断用 `manage.py diagnose`：固定脚本、输入和库，独占单卡；分析器耗时单列。
-对照可直接用已验证的稳定安装，不必重建。
-提前排队时，性能任务只依赖待验证构建的验证结果。
-对照与候选须同一独占单卡、紧邻交替计时，并在报告中写明对照是哪个版本。
+对照可直接用已验证的稳定安装，不必重建；提前排队时性能任务只依赖待验证构建的验证结果。
+如涉及与非官方历史候选版本同机头对头复测，须在同一独占单卡紧邻执行并在报告中写明对照版本。
 细则见 `docs/technical/FFT_MEASUREMENT_PROTOCOL.md`。提交任务后停止，等我检查。
 
 ## 加速比
@@ -102,16 +97,14 @@ AGENTS.md 保持简洁；未经我同意不得写入。
 
 ## 当前有效版本
 
-稳定分支：main；已合并 exp-129-gate-simplification（含后续测量工具和记录）。
+稳定分支：main；已合并 exp-144-trtrt-real-odd-fusion（含 EXP-131~144 累积优化、v4 测量工具与官方静态存档规则）。
 稳定工作区：/public/home/zhangkewei/zr
-稳定发布提交：812615d2f3f7cf5691a839f82513b550eeac87d7
-有效标签：stable-main-exp129-cc-generic-clean-20261031
-已验证构建源码：EXP-129 842b98916033e212ca9fe0e327381e6d33eb8080
-范围：一维、双精度、批量一、非原位、偶数 N≥65536 的通用 CC 融合；二次幂共用规则，旧 EXP125 专用后端已退役。
-已批准的稳定安装：experiments/EXP-129/artifacts/install/EXP-129-stable-scale-fix-20261030（ROCFFT_CC_REAL_FUSION=ON）
-完整验证：1004431；版本对照性能：1004433；同源码、同 CC 分解的融合净收益对照：1009320。计时均为原始10／30、样本中位数。
-晋升记录：experiments/EXP-129/records/stable-promotion-20261031/promotion.json
-融合净收益记录：experiments/EXP-129/records/fusion-only-20261031/results-1009320/；EXP125仅作保留版本对照，逐项性能差异按记录保留。
+有效标签：stable-main-exp144-real-fusion-20261204
+已验证构建源码：EXP-144 v4b `977df28d6814011a3710cb77c8637c42df44185d`（rocFFT 源码 `a1fbe062bcedd7c9205b7e661b1607327d0a36fc`，子树 `767f89c269b2d5af66633b750cc43eaffef40199`）
+范围：双精度一维偶数（CC + TRTRT + role8 `d2z` 交错加载）、奇数（Level-2 半谱 TRTRT 4 核融合含 `d2z`/`z2d`）、Stockham 寄存器交换与 SBRR 内联/解映射、Bluestein SBRC 静态加载保护及奇数 `z2d` `row=0` 单次加载修复。
+已批准的稳定安装：experiments/EXP-144/artifacts/install/EXP-144-trtrt-real-odd-v4b-build-20261204（`ROCFFT_CC_REAL_FUSION=ON`、`ROCFFT_TRTRT_REAL_FUSION=ON`、`ROCFFT_TRTRT_ODD_REAL_FUSION=ON`，SHA256 `16485ae95ca1f2805118a5f52604328091fcd731097526c5efc6fb49c0586a50`）
+完整验证：1322496（Smoke 2/2、公开接口 244/244、GPU 实际核调度 13/13、回调全 1× 42/42，0 错误）；`v4` `2^16~2^24` 全量 40,743 例性能基准：1316248（60 点门控校准 1316247；346 例 `v3` 对照 1295369）。
+晋升记录：experiments/EXP-144/records/stable-promotion-20261204/promotion.json
 
 ## 历史材料
 

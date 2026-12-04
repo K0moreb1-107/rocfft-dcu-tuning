@@ -8005,3 +8005,19 @@ z2d 在合并末段的半容量共享存储路径中，复用末轮前已有的�
   - **`role8_interleaved z2d_1d`（24 例，已还原）**：`1.0083×`（中位数 `1.0031×`），消除 `v3` 中小尺寸回退。
   - **其余分组**：`trtrt_aligned`（6 例）`1.0123×`（`d2z 1.0246×`、`z2d 1.0001×`）；`cc_local_v6`（8 例）`0.9940×–1.0045×` 零退化；`trtrt_ctrl`（6 例）`0.9896×`（个别低位点经 30 次分位数核查均为单轮 GPU 时钟跳档）。
 - **最终决定**：**接受 `EXP-143 v4`（`4d0fe617`）作为新的偶数实数融合有效基线**，并基于此在后续独立分支启动奇数实数 Level 2 深度半谱融合（`EXP-144`）。
+
+## EXP-144 奇数实数 Level-2 半谱 TRTRT 融合及稳定版发布修复（2026-12-01 ~ 2026-12-04）
+
+- **分支与提交**：实验分支 `exp-144-trtrt-real-odd-fusion`，基于 `EXP-143 v4`（`83a904bb`）演化，源码定版提交 `a1fbe062bcedd7c9205b7e661b1607327d0a36fc`（`rocfft` 子树 `767f89c269b2d5af66633b750cc43eaffef40199`），构建配置提交 `977df28d6814011a3710cb77c8637c42df44185d`。
+- **累计范围（相对上一稳定版 EXP-129）**：随本次合并一并纳入 `EXP-131 ~ EXP-144` 全部已接受优化：奇数基算术、`Stockham` 寄存器本地交换与 `SBRR` 核心内联、`gfx936` 叶子解映射、复合 SBRC 静态加载与 `tr_input` 打包、`EXP-143` 偶数 `TRTRT` `role8 d2z` 交错首级加载、以及 `EXP-144` **奇数 1D 实数 Level-2 半谱 `TRTRT` 4 核融合流水线**（`role12/13/14`，覆盖 `d2z`/`z2d`、`interleave_first_pass`，并消除非原位奇数 `z2d` 输入覆写与自共轭 `row=0` 重复读）和 `Bluestein` `SBRC` 静态加载 `BFT_NONE` 门控修复。
+- **修改文件（相对 `83a904bb`，共 13 个 rocFFT 源码文件 `+551/-28`）**：`CMakeLists.txt`、`assignment_policy.cpp`、`real_transform_common.h`、`real_transform_transpose.h`、`stockham_gen_trtrt_real.h`、`real_block_io.h`、`tree_node.h`、`tree_node_real.h`、`rtc_stockham_gen.cpp`、`rtc_stockham_kernel.cpp`、`rtc_transpose_gen.cpp`、`rtc_transpose_kernel.cpp`、`tree_node_real.cpp`。
+- **迭代、构建与验证任务**：
+  - `v3`（提交 `cdeb257a` / `a1fe6a35`）：346 用例 `v3` 对照测速（作业 `1295369`，相对 `EXP-143 v4` 几何平均 **`1.7667×`**，对官方 **`2.1881×`**，奇数实数 342 例对 A800 几何平均 **`132.59%`**、中位 **`137.83%`**）；新 `v4` 协议 60 点门控校准（作业 `1316247`，`v4/v3` 几何平均 `0.9974`、中位 `1.0000`）；`2^16 ~ 2^24` 全量 **40,743 例**评测（作业 `1316248`，候选 `40,743/40,743` `<1e-9` 全过，官方归档 `40,742` 例 + 自动隔离 `d2z N=11796113` 官方崩溃；对官方总体几何平均 **`1.4622×`**、胜率 **`95.84%`**，`d2z_1d_odd` **`2.0833×`**、`z2d_1d_odd` **`2.0660×`**）。
+  - **`v4b` 发布定版**：针对发布前守卫暴露的 `Bluestein SBRC` 遗漏 `BFT_NONE` 历史缺陷与奇数 `z2d` `row=0` 加载回调 2× 读取，合入定点修复并构建 `EXP-144-trtrt-real-odd-v4b-build-20261204`（作业 `1322449`，`COMPLETED 0:0`，`librocfft.so.0.1` SHA256 `16485ae95ca1f2805118a5f52604328091fcd731097526c5efc6fb49c0586a50`）。
+  - **发布前公开接口完整验证（作业 `1322496`，`COMPLETED 0:0`）**：Smoke **`2/2`**、公开接口矩阵 **`244/244`** 全绿（DP 最大相对误差 `1.907e-15`、SP `1.640e-07`；2048B 内存金丝雀、两轮执行、load/store 回调全 `1×` `42/42` 覆盖 `32805/28561/390625`、`scale != 1`、`inplace`、`batch=4`、`stride=2`、FP32、2D/3D、`Bluestein 65535/100003/65537` 等 `36/36` 边界全过）、`hipprof` GPU 实际核调度 **`13/13`** 全部命中。
+- **原始证据路径**：
+  - 晋升归档：`experiments/EXP-144/records/stable-promotion-20261204/promotion.json`
+  - 完整验证：`experiments/EXP-144/records/stable-promotion-20261204/full-release-validation.json`（SHA256 `{rel_sha}`）
+  - 40,743 例 `v4` 汇总：`experiments/EXP-144/runs/EXP-144-full-16-24-v4-20261203/summary.json`
+  - 官方静态存档：`results/reference/official_rocm722/gfx936/manifest.json`（`40,742` 行）
+- **最终决定**：**晋升 `EXP-144 v4b` 为最新稳定版本**，以 `--no-ff` 合并 `exp-144-trtrt-real-odd-fusion` 至 `main`，打不可变标签 `stable-main-exp144-real-fusion-20261204` 并推送 `origin`。
