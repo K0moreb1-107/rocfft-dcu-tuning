@@ -1,0 +1,15 @@
+{
+  "profile": "exp131-radix-arithmetic-two-checks",
+  "sample_N": [
+    100000,
+    69938,
+    70304,
+    68600,
+    2725888
+  ],
+  "smoke_N": [
+    100000,
+    69938
+  ],
+  "scope": "All five radix directions, radix-5 half-LDS columns, and a three-stage radix-11 row. Strict numerical correctness and actually dispatched submitted functions."
+}

@@ -1,0 +1,423 @@
+{
+  "experiment": "EXP-133",
+  "scope": "Default TRTRT, preserving decomposition, tuning, TR/RT and recursive first FFT; five static structural classes, five N each, both real directions.",
+  "geometries": [
+    {
+      "N": 69972,
+      "family": "TRTRT-TR0-RT0",
+      "L": 147,
+      "R": 238,
+      "first_rows_per_block": "3",
+      "last_rows_per_block": "3"
+    },
+    {
+      "N": 214326,
+      "family": "TRTRT-TR0-RT0",
+      "L": 243,
+      "R": 441,
+      "first_rows_per_block": "3",
+      "last_rows_per_block": "1"
+    },
+    {
+      "N": 663552,
+      "family": "TRTRT-TR0-RT0",
+      "L": 576,
+      "R": 576,
+      "first_rows_per_block": "1",
+      "last_rows_per_block": "1"
+    },
+    {
+      "N": 1995840,
+      "family": "TRTRT-TR0-RT0",
+      "L": 990,
+      "R": 1008,
+      "first_rows_per_block": "1",
+      "last_rows_per_block": "1"
+    },
+    {
+      "N": 6000000,
+      "family": "TRTRT-TR0-RT0",
+      "L": 1600,
+      "R": 1875,
+      "first_rows_per_block": "2",
+      "last_rows_per_block": "2"
+    },
+    {
+      "N": 67914,
+      "family": "TRTRT-TR0-RT1",
+      "L": 147,
+      "R": 231,
+      "first_rows_per_block": "3",
+      "last_rows_per_block": "7"
+    },
+    {
+      "N": 135252,
+      "family": "TRTRT-TR0-RT1",
+      "L": 234,
+      "R": 289,
+      "first_rows_per_block": "2",
+      "last_rows_per_block": "7"
+    },
+    {
+      "N": 270336,
+      "family": "TRTRT-TR0-RT1",
+      "L": 352,
+      "R": 384,
+      "first_rows_per_block": "2",
+      "last_rows_per_block": "4"
+    },
+    {
+      "N": 567000,
+      "family": "TRTRT-TR0-RT1",
+      "L": 525,
+      "R": 540,
+      "first_rows_per_block": "1",
+      "last_rows_per_block": "4"
+    },
+    {
+      "N": 1193400,
+      "family": "TRTRT-TR0-RT1",
+      "L": 780,
+      "R": 765,
+      "first_rows_per_block": "3",
+      "last_rows_per_block": "5"
+    },
+    {
+      "N": 65610,
+      "family": "TRTRT-TR1-RT0",
+      "L": 135,
+      "R": 243,
+      "first_rows_per_block": "14",
+      "last_rows_per_block": "3"
+    },
+    {
+      "N": 145002,
+      "family": "TRTRT-TR1-RT0",
+      "L": 169,
+      "R": 429,
+      "first_rows_per_block": "19",
+      "last_rows_per_block": "3"
+    },
+    {
+      "N": 319488,
+      "family": "TRTRT-TR1-RT0",
+      "L": 384,
+      "R": 416,
+      "first_rows_per_block": "4",
+      "last_rows_per_block": "2"
+    },
+    {
+      "N": 841500,
+      "family": "TRTRT-TR1-RT0",
+      "L": 561,
+      "R": 750,
+      "first_rows_per_block": "5",
+      "last_rows_per_block": "1"
+    },
+    {
+      "N": 2539732,
+      "family": "TRTRT-TR1-RT0",
+      "L": 578,
+      "R": 2197,
+      "first_rows_per_block": "7",
+      "last_rows_per_block": "1"
+    },
+    {
+      "N": 65824,
+      "family": "TRTRT-TR1-RT1",
+      "L": 176,
+      "R": 187,
+      "first_rows_per_block": "4",
+      "last_rows_per_block": "7"
+    },
+    {
+      "N": 133280,
+      "family": "TRTRT-TR1-RT1",
+      "L": 245,
+      "R": 272,
+      "first_rows_per_block": "7",
+      "last_rows_per_block": "7"
+    },
+    {
+      "N": 294912,
+      "family": "TRTRT-TR1-RT1",
+      "L": 384,
+      "R": 384,
+      "first_rows_per_block": "4",
+      "last_rows_per_block": "4"
+    },
+    {
+      "N": 589560,
+      "family": "TRTRT-TR1-RT1",
+      "L": 510,
+      "R": 578,
+      "first_rows_per_block": "7",
+      "last_rows_per_block": "7"
+    },
+    {
+      "N": 1170450,
+      "family": "TRTRT-TR1-RT1",
+      "L": 765,
+      "R": 765,
+      "first_rows_per_block": "5",
+      "last_rows_per_block": "5"
+    },
+    {
+      "N": 1837462,
+      "family": "TRTRT-recursive-R1",
+      "L": 3179,
+      "R": 289,
+      "first_rows_per_block": "",
+      "last_rows_per_block": "7"
+    },
+    {
+      "N": 2839714,
+      "family": "TRTRT-recursive-R1",
+      "L": 4913,
+      "R": 289,
+      "first_rows_per_block": "",
+      "last_rows_per_block": "7"
+    },
+    {
+      "N": 4343092,
+      "family": "TRTRT-recursive-R1",
+      "L": 3757,
+      "R": 578,
+      "first_rows_per_block": "",
+      "last_rows_per_block": "7"
+    },
+    {
+      "N": 5345344,
+      "family": "TRTRT-recursive-R1",
+      "L": 2312,
+      "R": 1156,
+      "first_rows_per_block": "",
+      "last_rows_per_block": "3"
+    },
+    {
+      "N": 5797836,
+      "family": "TRTRT-recursive-R1",
+      "L": 2178,
+      "R": 1331,
+      "first_rows_per_block": "",
+      "last_rows_per_block": "2"
+    }
+  ],
+  "cases": [
+    {
+      "N": 69972,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 69972,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 214326,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 214326,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 663552,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 663552,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1995840,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1995840,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 6000000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 6000000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 67914,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 67914,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 135252,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 135252,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 270336,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 270336,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 567000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 567000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1193400,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1193400,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 65610,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 65610,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 145002,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 145002,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 319488,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 319488,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 841500,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 841500,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2539732,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2539732,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 65824,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 65824,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 133280,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 133280,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 294912,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 294912,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 589560,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 589560,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1170450,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1170450,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1837462,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1837462,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2839714,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2839714,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 4343092,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 4343092,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 5345344,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 5345344,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 5797836,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 5797836,
+      "func": "d2z_1d"
+    }
+  ],
+  "N_count": 25,
+  "case_count": 50,
+  "versions": [
+    "EXP132",
+    "EXP133"
+  ],
+  "processes": 100,
+  "formal_samples": 3000,
+  "warmups": 10,
+  "event_iterations": 30,
+  "classification_status": "Static default-decomposition classification. Actual numerical and dispatch validation required before timing.",
+  "reference_registry_id": "EXP-132-register-exchange-validated-1019356",
+  "candidate_source": "Pending EXP133 submitted build; actual identity resolved from its build-provenance.json.",
+  "expected_geometry_policy": "No forced plan, no tuned-factor change; check actual geometry and classify deviations before attribution.",
+  "source_state_policy": "No source freeze or build-time source-state comparison."
+}

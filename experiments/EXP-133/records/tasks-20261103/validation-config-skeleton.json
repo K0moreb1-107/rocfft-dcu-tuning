@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-133",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "ed2204a1643a617665a01dc0549de1a80d16f7c3",
+  "starting_experiment_commit": "04719c7a174579d1b6d3e0f541d529a204c175bc",
+  "candidate_branch": "exp-133-trtrt-real-fusion",
+  "reference_policy": "Explicitly inherit EXP132 and reuse its validated installation; do not rebuild the reference.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-133-trtrt-real-20261103",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "cf3482fa8a44c9e667c20023dd6ad9617b8d5f1c",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-133-trtrt-real-validate-20261103",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "02:00:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "dependency": "afterok:1027884"
+  },
+  "acceptance": "Numerical correctness and actual compact TRTRT fusion only; two smoke cases fail fast, then aggregate every independent failure. Compare EXP132 native decomposition and tuning; do not add release memory/callback checks.",
+  "existing_build_validation": {
+    "build_record": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-real-build-20261103/build-provenance.json",
+    "evidence_record": "trtrt-real-validation.json",
+    "isolated_helpers": true
+  },
+  "pending_build_validation": {
+    "build_config": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-real-build-20261103/submit-manifest.json",
+    "build_config_sha256": "97e857a8dde4cce195bff34e926199a503ef82c231bd70482a4cdb8cbe8ed6c7",
+    "build_job_id": "1027884"
+  }
+}

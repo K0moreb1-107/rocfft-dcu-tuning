@@ -1,0 +1,1439 @@
+{
+  "schema_version": 1,
+  "policy": "FFT-event-cufft261012-single-v3",
+  "timing_source_sha256": "b28fe276cf55c917c621820da9d0686289936434edbbb8bb25c40f89d28af771",
+  "timing_support_sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6",
+  "timing_warmups": 10,
+  "event_iterations": 30,
+  "gpu_arch": "gfx936",
+  "a100_reference": {
+    "dataset": "test_fft_261012",
+    "manifest": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/manifest.json",
+    "manifest_sha256": "9ff261260c8b8a3f96baff9746c962e7a10a07bbed3b417e8176a8564d208c5c",
+    "median_table": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/medians.csv",
+    "median_table_sha256": "4153c23ffd6c59328a813360180ea77c3594f62d7489ecc60d193ad117e645b6",
+    "source": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/test_fft/src/fft_test_1d.cu",
+    "source_sha256": "f48f52127a94e682da854cb4036ffbbaf150bd2de18753c3f0c8f426916e6f35",
+    "warmups": 10,
+    "event_iterations": 30,
+    "input_pattern": "linear_index_real_imaginary_zero",
+    "comparison": "cross_device_reference",
+    "source_binary_correspondence_verified": false
+  },
+  "experiment": "EXP-144",
+  "candidate_branch": "exp-144-trtrt-real-odd-fusion",
+  "run_id": "EXP-144-trtrt-real-odd-v2-perf-20261201",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "04:00:00"
+  },
+  "cases": [
+    {
+      "N": 14641,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14641,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 28561,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 28561,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 32805,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 32805,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 33275,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 33275,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 34375,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 34375,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 34391,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 34391,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 35721,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 35721,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 35937,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 35937,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 37179,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 37179,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 37349,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 37349,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 40625,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 40625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 40817,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 40817,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 43923,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 43923,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 44217,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 44217,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 45927,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 45927,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 46875,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 46875,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 50421,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 50421,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 53125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 53125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 54043,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 54043,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 54675,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 54675,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 54925,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 54925,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 59319,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 59319,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 60025,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 60025,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 63869,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 63869,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 64827,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 64827,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 65219,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 65219,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 72171,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 72171,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 73205,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 73205,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 84035,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 84035,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 84375,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 84375,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 85293,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 85293,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 85683,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 85683,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 88209,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 88209,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 91125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 91125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 98415,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 98415,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 102487,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 102487,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 107163,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 107163,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 107653,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 107653,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 109375,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 109375,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 111537,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 111537,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 122825,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 122825,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 123201,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 123201,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 131769,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 131769,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 132651,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 132651,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 137781,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 137781,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 140625,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 140625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 142805,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 142805,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 151263,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 151263,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 153125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 153125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 164025,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 164025,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 171875,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 171875,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 177147,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 177147,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 177957,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 177957,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 184877,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 184877,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 190333,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 190333,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 194481,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 194481,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 199927,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 199927,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 203125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 203125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 210681,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 210681,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 216513,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 216513,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 218491,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 218491,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 234375,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 234375,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 240737,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 240737,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 248897,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 248897,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 250047,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 250047,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 250563,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 250563,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 253125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 253125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 255879,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 255879,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 257049,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 257049,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 264627,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 264627,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 265625,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 265625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 265837,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 265837,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 273375,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 273375,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 274625,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 274625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 285719,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 285719,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 290521,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 290521,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 295245,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 295245,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 300125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 300125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 314171,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 314171,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 321489,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 321489,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 334611,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 334611,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 352947,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 352947,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 366025,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 366025,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 369603,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 369603,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 371293,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 371293,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 378125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 378125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 390625,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 390625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 395307,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 395307,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 397953,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 397953,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 405769,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 405769,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 413343,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 413343,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 417605,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 417605,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 420175,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 420175,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 421875,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 421875,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 453789,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 453789,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 455625,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 455625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 483153,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 483153,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 485537,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 485537,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 492075,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 492075,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 528125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 528125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 531441,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 531441,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 533871,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 533871,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 546875,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 546875,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 583443,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 583443,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 584647,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 584647,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 588245,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 588245,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 614125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 614125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 632043,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 632043,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 634933,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 634933,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 649539,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 649539,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 693889,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 693889,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 703125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 703125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 714025,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 714025,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 717409,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 717409,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 750141,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 750141,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 751689,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 751689,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 753571,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 753571,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 759375,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 759375,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 765625,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 765625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 767637,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 767637,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 771147,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 771147,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 793881,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 793881,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 805255,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 805255,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 820125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 820125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 823543,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 823543,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 831875,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 831875,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 859375,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 859375,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 885735,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 885735,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 903125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 903125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 964467,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 964467,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 970299,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 970299,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1003833,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1003833,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1015625,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1015625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1058841,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1058841,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1071875,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1071875,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1108809,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1108809,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1113879,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1113879,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1127357,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1127357,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1171875,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1171875,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1185921,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1185921,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1193859,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1193859,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1240029,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1240029,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1265625,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1265625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1294139,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1294139,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1328125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1328125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1361367,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1361367,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1366875,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1366875,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1373125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1373125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1399489,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1399489,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1449459,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1449459,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1476225,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1476225,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1500625,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1500625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1529437,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1529437,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1594323,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1594323,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1601613,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1601613,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1685159,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1685159,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1750329,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1750329,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1771561,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1771561,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1830125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1830125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1856465,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1856465,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1890625,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1890625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1896129,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1896129,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1948617,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1948617,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1953125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1953125,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2000033,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2000033,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2033647,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2033647,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2088025,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2088025,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2093663,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2093663,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 4782969,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 4782969,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 4826809,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 4826809,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 5764801,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 5764801,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 65536,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 65536,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 251328,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 251328,
+      "func": "z2d_1d"
+    }
+  ],
+  "case_scope": "DP 1D batch=1 out-of-place, default planning. EXP144 full 346-case suite: all 171 odd 2-factor TRTRT lengths from test_fft_261201 (342 d2z/z2d cases) + 4 even guard cases.",
+  "comparison_kind": "EXP144_trtrt_real_odd_v2",
+  "comparison_description": "EXP144 v2 (1b30ed48) (Level 2 half-spectrum trtrt_real_odd_v2 for odd 1D real FFT, both D2Z/Z2D interleave_first_pass) vs EXP143 v4 (4d0fe617) and official ROCm 7.2.2.",
+  "arms": {
+    "candidate": {
+      "build_record": "/public/home/zhangkewei/zr/experiments/EXP-144/runs/EXP-144-trtrt-real-odd-v2-build-20261201/build-provenance.json"
+    },
+    "previous": {
+      "install": "/public/home/zhangkewei/zr/experiments/EXP-143/artifacts/install/EXP-143-real-even-refine-v4-build-20261201",
+      "source_repo": "/public/home/zhangkewei/zr",
+      "source_commit": "7a66ee52094873840e45c9d729d73226532f989c",
+      "source_state": "{\"commit\": \"7a66ee52094873840e45c9d729d73226532f989c\", \"repo\": \"/public/home/zhangkewei/zr\", \"requested_commit\": \"4d0fe6174b1b2a798d969f28c23d0e3422478623\", \"source\": \"/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft\", \"source_status\": \"not checked by user policy\", \"task_input_sha256\": {\"/public/home/zhangkewei/zr/jobs/workspace_task.slurm\": \"a96f676dc98502aafe3d78f0f4533833d195e6e7aafe0bd797491489d9c2009d\", \"/public/home/zhangkewei/zr/manage.py\": \"e45dea313a931a10575d57684568a5ee0629c95da1272442274674b04457a223\", \"/public/home/zhangkewei/zr/tools/fft_measurement/common.py\": \"9364629fa1672d923f0f542e0f4a3b54d0845b2a4923ab00fc3b4ecd8e2c9978\", \"/public/home/zhangkewei/zr/tools/workspace_manager/__init__.py\": \"2159044b06526336a64fcc63c6f2e2a45336f1915fef1468d2949d7a3e243430\", \"/public/home/zhangkewei/zr/tools/workspace_manager/deferred.py\": \"ed8f26b32f78a49144468eb9f62759f4fe4e18ae8df5ebf0723a41924f8dd19f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/diagnostics.py\": \"dff3fd98e889b5ce426a6b931b3297b902f8019630ee197871fa3b6319bea77a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/manager.py\": \"c16a83799c21bc5008588e072513dad87761bdb767f34734473332ec2fb4bde4\", \"/public/home/zhangkewei/zr/tools/workspace_manager/pending_build_validation.py\": \"116d6ef1fce5ac06490e299dc8391015150ba79ad7c2083445d37012aa296a0a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/revalidate.py\": \"8eb32c869950833637bce01bac1567e041e1df3af9f5a195e4147c5f697508f2\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_cc_diagnostic_runner.py\": \"5d3585c63d5b6e3b240c1f6be473cc80edd21d21f341c38b73395981bdfbb9a3\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_diagnostics.py\": \"dd95d3dcf71e0cc7518d6ccc16068e68af4e946d6ac3c59c4bcb66b330385fed\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_dual_revalidate.py\": \"1c9b60a2bec2ac7b6571a33fc1b0b1969dcb8274ec2a49036bc01a164b89229c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_job_gpu_step.py\": \"db176605f6bfa59f4b2d6bbda8df870ac89c29338ca4b006352b32827b884781\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_manager.py\": \"1686cd8b530bdf6d953d33ec8f0cc4e699483ba4f8d69784346f14d8c7252c1c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_build_validation.py\": \"922169d078998501318319560221c2821dfb8016f0a83e85578838d1b46cb812\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_reference.py\": \"e3eaa683910c69db878755633aeae5670da3c1f6bcd23bf21a87dede83125274\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_reference_only_revalidate.py\": \"32a7c928f95abacd506ba21bca926bb8da83a9076fecf92745e3ea750ddd1359\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_revalidate.py\": \"a70264119ccd7b0c96d8167913954b37175ddce887030f9d092ccb79f6475e77\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_source_identity.py\": \"b2785a1750c03e2fd9ef72797e7de89cd32df5f1f9322696d03e3d0adff1863f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_validation_resume.py\": \"94a5097a6178fc9f50e1910b1f1097658ced1ce0d538fe3c713004ed3e2b1460\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_finish.py\": \"2f16de0901d8f5a132516de07d46d50311b3424e4817d03edd7f2cc92b3c71f0\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_resume.py\": \"764768d342bbd1b342f789e4585273ef69a3df55879652e3cdd32e50c4bcc6f5\"}, \"tracked_state\": \"not checked by user policy\"}",
+      "library_sha256": "3d7d3c9203c4812305d3f9dfe096bcc7046efa24396733fe0fb64158d8023913",
+      "build_provenance": "/public/home/zhangkewei/zr/experiments/EXP-143/runs/EXP-143-real-even-refine-v4-build-20261201/build-provenance.json"
+    },
+    "official": {
+      "registry_id": "install-exp096-official"
+    }
+  },
+  "acceptance": "EXP144 v2 346-case 3-arm measurement (10 warmups / 30 synced events per arm, <1e-9 correctness). Verify major half-spectrum speedup on odd TRTRT and non-regression on even guard cases."
+}

@@ -19,6 +19,7 @@
 // THE SOFTWARE.
 
 #include <algorithm>
+#include <limits>
 #include <optional>
 
 #include "../../shared/arithmetic.h"
@@ -34,17 +35,47 @@
 // The length is the product of the registered factors in StockhamGeneratorSpecs.
 static bool sbrc_static_load_available(const StockhamGeneratorSpecs& specs)
 {
-    if(!IsPo2(specs.length) || specs.factors.empty() || !specs.threads_per_transform
-       || specs.workgroup_size % specs.threads_per_transform)
+    return !specs.factors.empty() && IsPo2(specs.length) && specs.threads_per_transform
+           && specs.workgroup_size % specs.threads_per_transform == 0;
+}
+
+static bool packed_tr_input_available(const LeafNode&               node,
+                                      const StockhamGeneratorSpecs& specs,
+                                      CallbackType                  cbtype)
+{
+    if(node.scheme != CS_KERNEL_STOCKHAM || node.precision != rocfft_precision_double
+       || node.batch != 1 || node.placement != rocfft_placement_notinplace
+       || node.inArrayType != rocfft_array_type_complex_interleaved
+       || node.outArrayType != rocfft_array_type_complex_interleaved
+       || cbtype != CallbackType::NONE || node.ebtype != EmbeddedType::NONE
+       || node.real_io.role != RealBlockRole::None || node.fuseBlue != BFT_NONE || node.large1D
+       || !specs.half_lds || !specs.direct_to_from_reg
+       || node.dir2regMode != DirectRegType::TRY_ENABLE_IF_SUPPORT)
         return false;
 
-    return std::all_of(specs.factors.begin(), specs.factors.end(), [](unsigned int factor) {
-        return IsPo2(factor);
-    });
+    const auto threads = specs.threads_per_transform;
+    if(specs.factors.size() < 2 || !threads || specs.workgroup_size % threads != 0
+       || specs.length / specs.factors.front() >= threads)
+        return false;
+
+    if(node.length.size() != 3 || node.inStride.size() != 3 || node.outStride.size() != 3)
+        return false;
+    const auto columns = node.length[1];
+    const auto planes  = node.length[2];
+    const auto rows    = specs.workgroup_size / threads;
+    // A block can cross at most one plane boundary. Leave room for invalid tail lanes.
+    if(rows < 2 || columns < rows || !planes
+       || columns > (std::numeric_limits<unsigned int>::max() - rows) / planes)
+        return false;
+
+    const auto plane_stride = node.length[0] * columns;
+    return node.inStride[0] == columns && node.inStride[1] == 1
+           && node.inStride[2] == plane_stride && node.outStride[0] == 1
+           && node.outStride[1] == node.length[0] && node.outStride[2] == plane_stride;
 }
 
 RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&    node,
-                                                              const std::string& gpu_arch,
+                                                              const std::string&,
                                                               bool               enable_callbacks)
 {
     RTCStockhamGenerator generator;
@@ -103,22 +134,26 @@ RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&   
         const bool ordinary_sbrc
             = node.scheme == CS_KERNEL_STOCKHAM_BLOCK_RC && node.sbrcTranstype == TILE_ALIGNED
               && node.precision == rocfft_precision_double && node.ebtype == EmbeddedType::NONE
-              && callback_type == CallbackType::NONE && specs->direct_to_from_reg;
+              && node.fuseBlue == BFT_NONE && callback_type == CallbackType::NONE
+              && specs->direct_to_from_reg;
 
-        specs->real_io = node.real_io;
+        specs->real_io         = node.real_io;
+        specs->packed_tr_input = packed_tr_input_available(node, *specs, callback_type);
         switch(node.real_io.role)
         {
         case RealBlockRole::FoldedPackedColumns:
         case RealBlockRole::PackedInverseRows:
+        case RealBlockRole::PackedOddInverseRows:
         case RealBlockRole::LocalPostColumns:
         case RealBlockRole::FoldedSpectrumRows:
             specs->direct_to_from_reg             = true;
             specs->static_initial_reg_load        = true;
             specs->static_initial_reg_load_linear = pool_scheme == CS_KERNEL_STOCKHAM_BLOCK_RC;
             specs->real_io.load                   = RealBlockLoad::Registers;
-            if(node.real_io.role == RealBlockRole::PackedInverseRows
+            if(node.real_io.IsPackedInverseRows()
                && !RealBlockIO::CanRegisterPre(
-                   specs->length, specs->factors.front(), specs->threads_per_transform))
+                   specs->length, specs->factors.front(), specs->threads_per_transform,
+                   node.deviceProp.warpSize))
                 specs->real_io.load = RealBlockLoad::LDS;
             if(node.real_io.role == RealBlockRole::FoldedSpectrumRows
                && !RealBlockIO::CanRegisterInput(specs->threads_per_transform,
@@ -126,25 +161,12 @@ RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&   
                 specs->real_io.load = RealBlockLoad::LDS;
             break;
         default:
-            specs->static_initial_reg_load = ordinary_sbrc && sbrc_static_load_available(*specs);
+            specs->static_initial_reg_load
+                = specs->packed_tr_input || (ordinary_sbrc && sbrc_static_load_available(*specs));
             specs->static_initial_reg_load_linear
                 = specs->static_initial_reg_load
                   && node.dir2regMode != DirectRegType::TRY_ENABLE_IF_SUPPORT;
             break;
-        }
-
-        // This exact map already satisfies the static-load geometry.  CC-local
-        // kernels retain the ordinary recurrence selected before overriding loads.
-        if(ordinary_sbrc && specs->length == 512
-           && specs->workgroup_size == 512 && specs->threads_per_transform == 128
-           && specs->factors == std::vector<unsigned int>{8, 8, 8})
-        {
-            const TreeNode* plan_root = &node;
-            while(plan_root->parent != nullptr)
-                plan_root = plan_root->parent;
-            specs->sbrc_ordinary_twiddle_recurrence
-                = plan_root->dimension == 1 && plan_root->length.size() == 1
-                  && plan_root->length.front() == 131072;
         }
 
         if(node.isPartialPassEnabled())
@@ -333,7 +355,7 @@ RTCKernelArgs RTCKernelStockham::get_launch_args(DeviceCallIn& data)
             kargs.append_ptr(data.bufOut[1]);
     }
 
-    if(data.node->real_io.SmallPhaseLength())
+    if(data.node->real_io.SmallPhaseLength(data.node->direction))
         kargs.append_ptr(data.node->local_real_twiddles);
     if(data.node->real_io.HasBoundaryLargePhase())
         kargs.append_ptr(data.node->cc_boundary_twiddles);

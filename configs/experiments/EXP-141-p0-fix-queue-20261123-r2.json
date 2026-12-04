@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-141",
+  "gpu_arch": "gfx936",
+  "run_id": "EXP-141-p0-fix-queue-20261123-r2",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "01:00:00",
+    "dependency": "afterok:1200496"
+  },
+  "revalidated_measurement": {
+    "validation_config": "/public/home/zhangkewei/zr/experiments/EXP-141/runs/EXP-141-p0-fix-validate-20261123-r2/submit-manifest.json",
+    "validation_job_id": "1200496",
+    "measurement_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-141-p0-fix-performance-20261123-r2.json",
+    "measurement_config_sha256": "4f8068b17530631785eeb1ecf9bf127b7863d4611aee9695cf3caadf829ea42f",
+    "validation_arm": "candidate"
+  }
+}

@@ -1,7 +1,7 @@
 // EXP128: row-local inverse preprocessing and forward folded half-spectrum stores.
 #pragma once
 #include "stockham_gen_rc.h"
-#include "stockham_gen_cc_real_common.h"
+#include "real_transform_common.h"
 
 struct StockhamKernelCCRealRows : StockhamKernelRC
 {
@@ -17,15 +17,16 @@ struct StockhamKernelCCRealRows : StockhamKernelRC
     ArgumentList global_arguments() override
     {
         auto a = StockhamKernelRC::global_arguments();
-        a.append(phases);
+        if (io.role != RealBlockRole::PackedOddInverseRows)
+            a.append(phases);
         if (io.HasBoundaryLargePhase())
             a.append(boundary_phases);
         return a;
     }
     bool use_single_row_output() const
     {
-        return transforms_per_block == 1
-            && threads_per_transform == length / factors.back();
+        return RealBlockIO::CanUseSingleRowOutput(
+            length, factors.back(), threads_per_transform, transforms_per_block);
     }
     StatementList set_direct_to_from_registers() override
     {
@@ -85,14 +86,17 @@ struct StockhamKernelPackedInverseRows : StockhamKernelCCRealRows
             StatementList active { Declaration { p, LoadGlobal { buf, base + j } },
                 Declaration { q }, Declaration { own }, Declaration { other } };
             active += If { j == 0,
-                { Assign { own, CallExpr { "cc_inverse_endpoints", { p } } },
+                { Assign { own, CallExpr { "real_inverse_endpoints", { p } } },
                     Assign { lds_complex[slot * length], own } } };
             if (length % 2 == 0)
                 active += ElseIf { j == length / 2,
-                    { Assign { own, CallExpr { "cc_inverse_middle", { p } } },
+                    { Assign { own, CallExpr { "real_inverse_middle", { p } } },
                         Assign { lds_complex[slot * length + j], own } } };
+            const auto preprocess = io.role == RealBlockRole::PackedOddInverseRows
+                ? Call { "real_pre_pair_odd", { scalar_type }, { p, q, j, own, other } }
+                : Call { "real_pre_pair", { scalar_type }, { p, q, phases[j], own, other } };
             active += Else { { Assign { q, LoadGlobal { buf, base + length - j } },
-                Call { "cc_pre_pair", { scalar_type }, { p, q, phases[j], own, other } },
+                preprocess,
                 Assign { lds_complex[slot * length + j], own },
                 Assign { lds_complex[slot * length + length - j], other } } };
             a += If { row < static_cast<unsigned int>(io.columns), active };
@@ -110,35 +114,28 @@ struct StockhamKernelPackedInverseRows : StockhamKernelCCRealRows
         Variable j { "cc_pre_j", "unsigned int" }, p { "cc_pre_p", "scalar_type" },
             q { "cc_pre_q", "scalar_type" };
         Variable own { "cc_pre_own", "scalar_type" }, other { "cc_pre_other", "scalar_type" };
-        Variable phase { "cc_pre_phase", "scalar_type" },
-            exchanged { "cc_pre_exchange", "scalar_type" };
+        Variable exchanged { "cc_pre_exchange", "scalar_type" };
         StatementList s = initialize_registers();
         s += Declaration { lane, thread_id % threads_per_transform };
         s += Declaration { row,
             tile_index_in_plane * transforms_per_block + thread_id / threads_per_transform };
         StatementList a { Declaration { j }, Declaration { p }, Declaration { q },
-            Declaration { own }, Declaration { other }, Declaration { phase },
-            Declaration { exchanged } };
+            Declaration { own }, Declaration { other }, Declaration { exchanged } };
         Expression base = row * length;
         for (unsigned int h = 0; h < butterflies; ++h)
             for (unsigned int w = 0; w < f / 2; ++w)
             {
                 a += Assign { j, lane + h * threads_per_transform + w * k };
-                a += Assign { phase,
-                    Ternary { Expression { j == 0 }, Expression { Literal { "scalar_type{0,0}" } },
-                        Expression { phases[j] } } };
                 a += Assign { p, LoadGlobal { buf, base + j } };
                 a += If { j == 0,
-                    { Assign { own, CallExpr { "cc_inverse_endpoints", { p } } },
+                    { Assign { own, CallExpr { "real_inverse_endpoints", { p } } },
                         Assign { other, ComplexLiteral { 0, 0 } } } };
                 a += Else { { Assign { q, LoadGlobal { buf, base + length - j } },
-                    Call { "cc_pre_pair", { scalar_type }, { p, q, phase, own, other } } } };
+                    Call { "real_pre_pair", { scalar_type }, { p, q, phases[j], own, other } } } };
                 a += Assign { R[h * f + w], own };
                 Expression source = (Literal { lanes } - lane) % lanes;
-                a += Assign { exchanged.x(),
-                    CallExpr { "__shfl", { other.x(), source, Literal { lanes } } } };
-                a += Assign { exchanged.y(),
-                    CallExpr { "__shfl", { other.y(), source, Literal { lanes } } } };
+                a += Assign { exchanged,
+                    CallExpr { "real_shuffle_pair", { other, source, Literal { lanes } } } };
                 a += If { lane != 0,
                     { Assign { R[(butterflies - 1 - h) * f + f - 1 - w], exchanged } } };
                 if (h == 0 && w > 0)
@@ -148,7 +145,7 @@ struct StockhamKernelPackedInverseRows : StockhamKernelCCRealRows
             }
         a += If { lane == 0,
             { Assign { p, LoadGlobal { buf, base + length / 2 } },
-                Assign { R[f / 2], CallExpr { "cc_inverse_middle", { p } } } } };
+                Assign { R[f / 2], CallExpr { "real_inverse_middle", { p } } } } };
         s += If { And { lane < lanes, row < static_cast<unsigned int>(io.columns) }, a };
         return s;
     }
@@ -191,13 +188,31 @@ struct StockhamKernelPackedInverseRows : StockhamKernelCCRealRows
                 lane { "cc_direct_lane", "const unsigned int" };
             StatementList s { Declaration { row, tile_index_in_plane },
                 Declaration { lane, thread_id % threads_per_transform } };
+            const bool rotate = io.role == RealBlockRole::PackedOddInverseRows;
+            if (rotate)
+            {
+                // Reuse the FFT's LDS after all waves have read the last butterfly inputs.
+                // Rotate the imaginary component by floor(Q/2) before the paired stores.
+                s += sync_threads();
+                s += pass_io(false, lane, [&](Expression, unsigned int reg)
+                    {
+                        const unsigned int base = (reg * threads_per_transform + length / 2) % length;
+                        Expression slot = lane + base;
+                        if (base + threads_per_transform > length)
+                            slot = Ternary { Expression { lane < length - base }, Expression { slot },
+                                Expression { lane - (length - base) } };
+                        return StatementList { Assign { lds_real[slot], R[reg].y() } };
+                    });
+                s += sync_threads();
+            }
             s += pass_io(false, lane, [&](Expression j, unsigned int reg)
                 {
-                    Expression index = row + static_cast<unsigned int>(2 * io.columns) * j;
+                    const auto columns = static_cast<unsigned int>(io.columns);
+                    Expression index = row + 2 * columns * j;
+                    Expression imag = rotate ? Expression { lds_real[j] } : Expression { R[reg].y() };
                     return StatementList {
-                        StoreGlobal { cc_real_pointer(buf), index, R[reg].x() },
-                        StoreGlobal { cc_real_pointer(buf),
-                            index + static_cast<unsigned int>(io.columns), R[reg].y() } };
+                        StoreGlobal { real_pointer(buf), index, R[reg].x() },
+                        StoreGlobal { real_pointer(buf), index + columns, imag } };
                 });
             return s;
         }
@@ -240,7 +255,7 @@ struct StockhamKernelPackedInverseRows : StockhamKernelCCRealRows
                            y = component ? right.y() : right.x();
                 StatementList vector_store {
                     StoreGlobal { buf, index / 2, ComplexLiteral { x, y } } };
-                StatementList scalar_store { StoreGlobal { cc_real_pointer(buf), index, x } };
+                StatementList scalar_store { StoreGlobal { real_pointer(buf), index, x } };
                 if ((i + 1) * threads_per_transform <= length)
                 {
                     vector_stores += vector_store;
@@ -272,7 +287,7 @@ struct StockhamKernelFoldedSpectrumRows : StockhamKernelCCRealRows
     Expression carrier(const Expression& t) const
     {
         Expression high = t >= length, b = t - high * length;
-        return LoadGlobal { cc_real_pointer(buf), 2 * b + high };
+        return LoadGlobal { real_pointer(buf), 2 * b + high };
     }
     Expression boundary_phase(const Expression& index) const
     {
@@ -441,10 +456,10 @@ struct StockhamKernelFoldedSpectrumRows : StockhamKernelCCRealRows
                     StoreGlobal { buf, Literal { static_cast<unsigned int>(io.n / 2) }, other } } };
             if (length % 2 == 0)
                 a += ElseIf { j == length / 2,
-                    { Assign { own, CallExpr { "cc_conjugate", { p } } },
+                    { Assign { own, CallExpr { "real_conjugate", { p } } },
                         StoreGlobal { buf, static_cast<unsigned int>(io.columns) * j, own } } };
             a += Else { { Assign { q, lds_complex[length - j] },
-                Call { "cc_post_pair", { scalar_type }, { p, q, phases[j], own, other } },
+                Call { "real_post_pair", { scalar_type }, { p, q, phases[j], own, other } },
                 StoreGlobal { buf, static_cast<unsigned int>(io.columns) * j, own },
                 StoreGlobal {
                     buf, static_cast<unsigned int>(io.columns) * (length - j), other } } };
@@ -467,7 +482,7 @@ struct StockhamKernelFoldedSpectrumRows : StockhamKernelCCRealRows
                     Declaration { k, static_cast<unsigned int>(2 * io.columns) * j + row },
                     Declaration { value, R[reg] },
                     If { j >= (length + 1) / 2,
-                        { Assign { value, CallExpr { "cc_conjugate", { value } } },
+                        { Assign { value, CallExpr { "real_conjugate", { value } } },
                             Assign { k, static_cast<unsigned int>(io.n) - k } } },
                     StoreGlobal { buf, k, value } };
             });
@@ -503,7 +518,7 @@ struct StockhamKernelFoldedSpectrumRows : StockhamKernelCCRealRows
                 { Declaration { k, static_cast<unsigned int>(2 * io.columns) * j + row },
                     Declaration { value, lds_complex[slot * length + j] },
                     If { j >= (length + 1) / 2,
-                        { Assign { value, CallExpr { "cc_conjugate", { value } } },
+                        { Assign { value, CallExpr { "real_conjugate", { value } } },
                             Assign { k, static_cast<unsigned int>(io.n) - k } } },
                     StoreGlobal { buf, k, value } } };
         }

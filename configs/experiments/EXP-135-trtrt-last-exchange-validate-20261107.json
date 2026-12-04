@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-135",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "812615d2f3f7cf5691a839f82513b550eeac87d7",
+  "starting_experiment_commit": "d0c0d2ef8be4d8ef7cf71cc5e26d018ddfd5b36b",
+  "candidate_branch": "exp-135-trtrt-last-exchange",
+  "reference_policy": "Reuse the validated EXP133 and official EXP096 libraries in later device runs.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-135-trtrt-last-exchange-20261107",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "afcdce426f1533d3c45eee8b481d64b6d6c1c203",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-135-trtrt-last-exchange-validate-20261107",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "00:30:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05"
+  },
+  "acceptance": "Validate numerical error strictly below 1e-9 and actual optimized execution. Two smoke cases first, then aggregate all independent failures.",
+  "existing_build_validation": {
+    "build_record": "/public/home/zhangkewei/zr/experiments/EXP-135/runs/EXP-135-trtrt-last-exchange-build-20261107/build-provenance.json",
+    "evidence_record": "trtrt-real-validation.json"
+  },
+  "validation": {
+    "profile": "exp135-trtrt-last-exchange-numerical-path",
+    "matrix": "/public/home/zhangkewei/zr/experiments/EXP-135/records/implementation-20261107/validation-cases.json",
+    "matrix_sha256": "e5970affce7bb809d64bab51e1b99955b65f990ef4d112cd6f85c1bdc12cead0",
+    "case_count": 18,
+    "build_job_id": "1058978",
+    "source_commit": "32f36aeccc4ed9eb43c9c05a999155723af66a32",
+    "library_sha256": "a2f183a1bdbaf06f203ee29054705c0fc92e4a2bd210a2db6dab8a8840bfb76b",
+    "reference_source_commit": "32259fdd684a66fb570e7a6826ed214f3e02a98f",
+    "reference_library_sha256": "f9873ad7b0299cfe4df28f01ecbb56dd64329ca26de4e55e0847345741826723",
+    "dependency_manifest": "/public/home/zhangkewei/zr/experiments/EXP-135/records/tasks-20261107/validation-dependencies.json",
+    "dependency_manifest_sha256": "0b6ee068c87e4397c163416883d6c2eafc34feb4cf7de6ebc02f9099e7c1b3fe",
+    "binary": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/measurement/EXP-131-official-full-performance-20261101/fft_test_1d",
+    "binary_sha256": "7cbba89304c6bd256023aca9fcdc370db9fd0d078e69b5b7c018a8389882f202",
+    "identity_binary": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/measurement/EXP-131-official-full-performance-20261101/device_identity",
+    "identity_binary_sha256": "c210e3db10d95706ffd328bdbfbbfc5e74d7beb8dad92716d86df6c6991e9a08"
+  },
+  "post_build_validation": {
+    "script": "/public/home/zhangkewei/zr/experiments/EXP-135/scripts/validate_trtrt_last_exchange.py",
+    "sha256": "9828841c6436308342c93e2c8a032531dfc77f35a3760e8feeea9a2cf12fb9ec",
+    "inputs": [
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-135/records/tasks-20261107/validation-dependencies.json",
+        "sha256": "0b6ee068c87e4397c163416883d6c2eafc34feb4cf7de6ebc02f9099e7c1b3fe"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-135/records/implementation-20261107/validation-cases.json",
+        "sha256": "e5970affce7bb809d64bab51e1b99955b65f990ef4d112cd6f85c1bdc12cead0"
+      }
+    ]
+  }
+}

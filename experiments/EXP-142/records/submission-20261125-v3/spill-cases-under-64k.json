@@ -1,0 +1,108 @@
+{
+  "previous_audit": {
+    "path": "/public/home/zhangkewei/zr/experiments/EXP-142/artifacts/preflight/smooth-spill-audit-20261125/register-metadata.jsonl",
+    "sha256": "89749713b034a4ec4be29bb360dd312e2efa4fe17333f2c7271d4f55c0bdd6f0"
+  },
+  "historical_cases": {
+    "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-sbrr-streaming-performance-20261124.json",
+    "sha256": "09f329c2f3dacbe4d6a4836ca0708a5ea427bde88e49dbccdad19a63c1320ee1"
+  },
+  "cases": [
+    {
+      "N": 595,
+      "func": "z2z_1d",
+      "kernel": "fft_rtc_fwd_len_595_factors_7_17_5_wgs_51_tpt_17_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "vgpr_spills": 51,
+      "sgpr_spills": 0,
+      "source_sha256": "ad224cf244f4515a6fa7a8ec0d1a6be7dae8395fd48d136ebd9aa8b53edea06d"
+    },
+    {
+      "N": 1925,
+      "func": "z2z_1d",
+      "kernel": "fft_rtc_fwd_len_1925_factors_7_11_5_5_wgs_55_tpt_55_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "vgpr_spills": 2,
+      "sgpr_spills": 0,
+      "source_sha256": "782968f7ee668a37b3471f00ab9fcadddd5df9f76654c0d972d8f53ac1e7428d"
+    },
+    {
+      "N": 1960,
+      "func": "z2z_1d",
+      "kernel": "fft_rtc_fwd_len_1960_factors_4_7_2_7_5_wgs_56_tpt_56_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "vgpr_spills": 79,
+      "sgpr_spills": 0,
+      "source_sha256": "dddc266cc167666ccbd0333aa2a620c2824276fb3af61a0f319feca4307371fe"
+    },
+    {
+      "N": 2401,
+      "func": "z2z_1d",
+      "kernel": "fft_rtc_fwd_len_2401_factors_7_7_7_7_wgs_49_tpt_49_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "vgpr_spills": 146,
+      "sgpr_spills": 0,
+      "source_sha256": "a676d7353060e07bd3cace6468241f58354f6f5002571a333d275a71cbf07548"
+    },
+    {
+      "N": 2700,
+      "func": "z2z_1d",
+      "kernel": "fft_rtc_fwd_len_2700_factors_3_10_10_3_3_wgs_90_tpt_90_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "vgpr_spills": 7,
+      "sgpr_spills": 0,
+      "source_sha256": "3823dedcb3c585b085d658b39930cc0aeecbb8c58f2126df7763160d4b440c1a"
+    },
+    {
+      "N": 2880,
+      "func": "z2z_1d",
+      "kernel": "fft_rtc_fwd_len_2880_factors_10_6_6_2_2_2_wgs_96_tpt_96_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "vgpr_spills": 22,
+      "sgpr_spills": 0,
+      "source_sha256": "ee3fa42398d1dc76195e02d535523db4ccd7b1324e2972454596580f8f14a990"
+    },
+    {
+      "N": 3240,
+      "func": "z2z_1d",
+      "kernel": "fft_rtc_fwd_len_3240_factors_3_3_10_6_6_wgs_108_tpt_108_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "vgpr_spills": 15,
+      "sgpr_spills": 0,
+      "source_sha256": "1e7e2dcd87d52e37e757864e0b0821572e0bc58222b92faf6817e731719ed293"
+    },
+    {
+      "N": 3600,
+      "func": "z2z_1d",
+      "kernel": "fft_rtc_fwd_len_3600_factors_10_10_6_6_wgs_120_tpt_120_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "vgpr_spills": 2,
+      "sgpr_spills": 0,
+      "source_sha256": "9ce6be56701c300e53132c19fbe31318e4fad66d7ae2e0019dc2ae75c4f0a76f"
+    },
+    {
+      "N": 1190,
+      "func": "d2z_1d",
+      "kernel": "fft_rtc_fwd_len_595_factors_7_17_5_wgs_51_tpt_17_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "vgpr_spills": 51,
+      "sgpr_spills": 0,
+      "source_sha256": "ad224cf244f4515a6fa7a8ec0d1a6be7dae8395fd48d136ebd9aa8b53edea06d"
+    },
+    {
+      "N": 4802,
+      "func": "d2z_1d",
+      "kernel": "fft_rtc_fwd_len_2401_factors_7_7_7_7_wgs_49_tpt_49_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "vgpr_spills": 146,
+      "sgpr_spills": 0,
+      "source_sha256": "a676d7353060e07bd3cace6468241f58354f6f5002571a333d275a71cbf07548"
+    },
+    {
+      "N": 1190,
+      "func": "z2d_1d",
+      "kernel": "fft_rtc_back_len_595_factors_7_17_5_wgs_51_tpt_17_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+      "vgpr_spills": 49,
+      "sgpr_spills": 0,
+      "source_sha256": "33d8ec88b4d33945f83fb5c9a581e6c041fec6d6ad8beed9aff405bbea4844b4"
+    },
+    {
+      "N": 4802,
+      "func": "z2d_1d",
+      "kernel": "fft_rtc_back_len_2401_factors_7_7_7_7_wgs_49_tpt_49_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+      "vgpr_spills": 159,
+      "sgpr_spills": 0,
+      "source_sha256": "09c1c23398d0ae9a37c7456decbe61d86f15f3eca2b3cdcf5a43f67f1ae84429"
+    }
+  ]
+}

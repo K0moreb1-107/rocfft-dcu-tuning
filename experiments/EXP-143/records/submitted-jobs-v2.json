@@ -1,0 +1,29 @@
+{
+  "experiment": "EXP-143",
+  "version": "v2",
+  "branch": "exp-143-real-even-fusion-refine",
+  "source_commit": "a060b378137547f758d485d62d7e3470e00c04b7",
+  "fix": "Assign outer thread = thread_id % threads_per_transform in StockhamKernelTRTRTReal::load_from_global so StockhamKernelRR::store_to_global uses the post-exchange row-major lane index",
+  "builds": {
+    "candidate": {
+      "job_id": "1287811",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-143/runs/EXP-143-real-even-refine-v2-build-20261130",
+      "config": "/public/home/zhangkewei/zr/configs/experiments/EXP-143-real-even-refine-v2-build-20261130.json"
+    }
+  },
+  "validations": {
+    "candidate": {
+      "job_id": "1287814",
+      "dependency": "afterok:1287811",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-143/runs/EXP-143-real-even-refine-v2-validate-20261130",
+      "config": "/public/home/zhangkewei/zr/configs/experiments/EXP-143-real-even-refine-v2-validate-20261130.json"
+    }
+  },
+  "performance": {
+    "job_id": "1287819",
+    "dependency": "afterok:1287814",
+    "run": "/public/home/zhangkewei/zr/experiments/EXP-143/runs/EXP-143-real-even-refine-v2-queue-20261130",
+    "config": "/public/home/zhangkewei/zr/configs/experiments/EXP-143-real-even-refine-v2-queue-20261130.json",
+    "measurement_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-143-real-even-refine-v2-perf-20261130.json"
+  }
+}

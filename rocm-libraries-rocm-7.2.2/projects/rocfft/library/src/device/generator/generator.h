@@ -750,7 +750,7 @@ public:
     std::string render() const
     {
         if(typed_real_io)
-            return "cc_boundary_load<" + scalar_type + ", " + cbtype + ", "
+            return "real_boundary_load<" + scalar_type + ", " + cbtype + ", "
                 + (user_boundary ? "true" : "false") + ", " + (real_boundary ? "true" : "false")
                 + "> load_cb{load_cb_fn};";
         if(r2c_callback)
@@ -786,7 +786,7 @@ public:
     std::string render() const
     {
         if(typed_real_io)
-            return "cc_boundary_store<" + scalar_type + ", " + cbtype + ", "
+            return "real_boundary_store<" + scalar_type + ", " + cbtype + ", "
                 + (user_boundary ? "true" : "false") + ", " + (real_boundary ? "true" : "false")
                 + "> store_cb{store_cb_fn};";
         if(c2r_callback)

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-131",
+  "run_id": "EXP-131-official-full-plots-20261101",
+  "task": "CPU_postprocessing",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 4,
+    "time_limit": "00:20:00",
+    "dependency": "afterok:1012931"
+  },
+  "measurement_run": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-performance-20261101",
+  "script": "/public/home/zhangkewei/zr/experiments/EXP-131/scripts/plot_official_full.py",
+  "script_sha256": "a25b9ec82b68f49d701dc26ab145fd14d1c865a334f907c276d71e467d44add8",
+  "font": "/public/home/zhangkewei/zr/experiments/EXP-131/records/official-full-20261101/fonts/SimHei.ttf",
+  "font_sha256": "9b1959db3b3abeb7efdaec26edf7dfe871a6039de8d614af7248575207be629e",
+  "outputs": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-plots-20261101/plots",
+  "submission_command": [
+    "sbatch",
+    "--parsable",
+    "--chdir=/public/home/zhangkewei/zr",
+    "--output=/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-plots-20261101/logs/slurm_%j.out",
+    "--error=/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-plots-20261101/logs/slurm_%j.err",
+    "--cpus-per-task=4",
+    "--partition=hx1hdnormal01",
+    "--time=00:20:00",
+    "--exclude=a01r4n05",
+    "--dependency=afterok:1012931",
+    "/public/home/zhangkewei/zr/experiments/EXP-131/scripts/plot_official_full.slurm",
+    "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-performance-20261101",
+    "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-official-full-plots-20261101/plots",
+    "/public/home/zhangkewei/zr/experiments/EXP-131/records/official-full-20261101/fonts/SimHei.ttf"
+  ],
+  "scope": "Three Chinese full-size official-baseline raw-sample/median/IQR charts; all raw samples retained, only display hides ratios below 0.5; common upper limit covers all remaining data."
+}

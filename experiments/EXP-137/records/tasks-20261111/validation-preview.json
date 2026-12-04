@@ -1,0 +1,43 @@
+{
+  "task": "validate",
+  "existing_build": true,
+  "rebuild_required": false,
+  "pending_build": true,
+  "build_job_id": "1096527",
+  "library": "/public/home/zhangkewei/zr/experiments/EXP-137/artifacts/install/EXP-137-cc-odd-inverse-rows-20261111/lib/librocfft.so.0.1",
+  "source_commit": "095b808e5d2ffbe0412d9f2b50dc5fd47fd12214",
+  "library_sha256": null,
+  "validation_command": [
+    "/public/software/apps/anaconda3/2023.09/bin/python",
+    "/public/home/zhangkewei/zr/experiments/EXP-137/scripts/validate_odd_inverse_cc.py",
+    "--config",
+    "/public/home/zhangkewei/zr/experiments/EXP-137/runs/EXP-137-cc-odd-inverse-rows-validate-20261111/submit-manifest.json",
+    "--build-record",
+    "/public/home/zhangkewei/zr/experiments/EXP-137/runs/EXP-137-cc-odd-inverse-rows-build-20261111/build-provenance.json",
+    "--run",
+    "/public/home/zhangkewei/zr/experiments/EXP-137/runs/EXP-137-cc-odd-inverse-rows-validate-20261111",
+    "--build",
+    "/public/home/zhangkewei/zr/experiments/EXP-137/artifacts/build/EXP-137-cc-odd-inverse-rows-20261111",
+    "--cache",
+    "/public/home/zhangkewei/zr/experiments/EXP-137/artifacts/cache/EXP-137-cc-odd-inverse-rows-validate-20261111"
+  ],
+  "evidence_record": "odd-inverse-cc-validation.json",
+  "submission_command": [
+    "sbatch",
+    "--parsable",
+    "--chdir=/public/home/zhangkewei/zr",
+    "--output=/public/home/zhangkewei/zr/experiments/EXP-137/runs/EXP-137-cc-odd-inverse-rows-validate-20261111/logs/slurm_%j.out",
+    "--error=/public/home/zhangkewei/zr/experiments/EXP-137/runs/EXP-137-cc-odd-inverse-rows-validate-20261111/logs/slurm_%j.err",
+    "--cpus-per-task=8",
+    "--partition=hx1hdnormal01",
+    "--time=00:30:00",
+    "--exclusive",
+    "--exclude=a01r4n05",
+    "--dependency=afterok:1096527",
+    "/public/home/zhangkewei/zr/jobs/workspace_task.slurm",
+    "validate",
+    "/public/home/zhangkewei/zr/experiments/EXP-137/runs/EXP-137-cc-odd-inverse-rows-validate-20261111/submit-manifest.json"
+  ],
+  "source_state_freeze": false,
+  "validation_scope": "complete fresh validation; no reuse of partial passes"
+}

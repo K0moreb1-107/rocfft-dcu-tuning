@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "policy": "FFT-event-cufft261201-chunked-v4",
+  "experiment": "EXP-144",
+  "run_id": "EXP-144-full-16-24-v4-20261203",
+  "gpu_arch": "gfx936",
+  "timing_warmups": 10,
+  "event_iterations": 20,
+  "case_scope": "Full 40,743 cases in 2^16..2^24 from fft_16_24.csv (13,581 sizes x z2z_1d/d2z_1d/z2d_1d, batch=1 out-of-place DP). Stage 1 archives official 7.2.2; Stage 2 measures candidate EXP-144 v3.",
+  "official_archive_dir": "/public/home/zhangkewei/zr/results/reference/official_rocm722/gfx936",
+  "arms": {
+    "official": {
+      "install": "/public/home/zhangkewei/zr/experiments/EXP-096/artifacts/install/install-exp096-official",
+      "source_commit": "dabb6df2b988f8eabed1e2fecefaaf4e818bc7ef",
+      "library_sha256": "3a8f9b03c069b3ff6c3a2ff93d4a90028ad1c248c01c6db34f99a4d84038cea5"
+    },
+    "candidate": {
+      "install": "/public/home/zhangkewei/zr/experiments/EXP-144/artifacts/install/EXP-144-trtrt-real-odd-v3-build-20261201",
+      "source_commit": "a1fe6a357629fb47c00a270b7b042e02cb37fff0",
+      "library_sha256": "a562617b7a69273bf57a101ec322c220c50e30756435e3af7e547d72b0ca399d"
+    }
+  },
+  "cases_source": "results/reference/a100/test_fft_261201/test_fft/data/results_16_to_24/fft_16_24.csv",
+  "cases_source_sha256": "46320b726c71be1f7213625b8883c0b22a1231b0ddddb9560f201ca02fea22b7"
+}

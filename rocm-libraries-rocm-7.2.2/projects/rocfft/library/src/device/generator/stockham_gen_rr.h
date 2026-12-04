@@ -32,6 +32,7 @@ struct StockhamKernelRR : public StockhamKernel
     // TODO- check if using uint in device is also better
     Variable thread{"thread", "unsigned int"}; // use type uint in global
     Variable inbound{"inbound", "bool"};
+    Variable load_inbound{"load_inbound", "const bool"};
 
     std::string tiling_name() override
     {
@@ -39,8 +40,43 @@ struct StockhamKernelRR : public StockhamKernel
     }
 
 
+    StatementList calculate_packed_tr_offsets()
+    {
+        Variable start{"start", "const unsigned int"};
+        Variable columns{"columns", "const unsigned int"};
+        Variable total_rows{"total_rows", "const unsigned int"};
+        Variable plane{"plane", "const unsigned int"};
+        Variable column{"column", "const unsigned int"};
+        Variable plane_gap{"plane_gap", "const size_t"};
+
+        const auto load_row = thread_id % transforms_per_block;
+        const auto out_row  = thread_id / threads_per_transform;
+
+        StatementList stmts;
+        stmts += Declaration{thread};
+        stmts += Declaration{start, block_id * transforms_per_block};
+        stmts += Declaration{columns, lengths[1]};
+        stmts += Declaration{total_rows, columns * lengths[2]};
+        stmts += Declaration{plane, start / columns};
+        stmts += Declaration{column, start - plane * columns + load_row};
+        stmts += Declaration{plane_gap, lengths[1] * (length - 1)};
+        // Skip the noncontiguous part of each input plane. The output rows are linear.
+        stmts += Assign{offset,
+                        start + load_row + plane * plane_gap
+                            + Parens{Ternary{column >= columns, plane_gap, Literal{0}}}};
+        stmts += Assign{transform, start + out_row};
+        stmts += Declaration{inbound, transform < total_rows};
+        stmts += Declaration{load_inbound, start + load_row < total_rows};
+        stmts += Assign{stride_lds, length};
+        stmts += Assign{offset_lds, stride_lds * Parens{load_row}};
+        return stmts;
+    }
+
     StatementList calculate_offsets() override
     {
+        if(packed_tr_input)
+            return calculate_packed_tr_offsets();
+
         Variable d{"d", "int"};
         Variable index_along_d{"index_along_d", "size_t"};
         Variable remaining{"remaining", "size_t"};
@@ -73,6 +109,17 @@ struct StockhamKernelRR : public StockhamKernel
 
     StatementList load_from_global(bool load_registers) override
     {
+        if(packed_tr_input && load_registers)
+        {
+            const auto width = factors.front();
+            auto       load  = load_global_generator(0, 0, width, 0, Literal{"true"});
+            StatementList zero;
+            for(unsigned int w = 0; w < width; ++w)
+                zero += Assign{R[w], ComplexLiteral{0, 0}};
+            return {Assign{thread, thread_id / transforms_per_block},
+                    If{thread < length / width, {If{load_inbound, load}, Else{zero}}}};
+        }
+
         StatementList stmts;
         stmts += Assign{thread, thread_id % threads_per_transform};
 
@@ -120,6 +167,11 @@ struct StockhamKernelRR : public StockhamKernel
     StatementList store_to_global(bool store_registers) override
     {
         StatementList stmts;
+        if(packed_tr_input)
+        {
+            stmts += Assign{thread, thread_id % threads_per_transform};
+            stmts += Assign{offset, transform * length};
+        }
 
         if(!store_registers)
         {

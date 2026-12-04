@@ -1,0 +1,7 @@
+{
+  "user_requirement": "Apply register permutation to every eligible exchange; no N, radix-sequence, precision, architecture or LDS-mode whitelist.",
+  "ordinary_criterion": "prefix_product_before_current_stage % threads_per_transform == 0",
+  "implementation_scope": "One general generator change; 243 is a validation example only. Remove the existing 1024 specialization. Use actual ownership for independently mapped generators.",
+  "production_changes": false,
+  "new_GPU_tasks": false
+}

@@ -1,0 +1,50 @@
+{
+  "experiment": "EXP-142",
+  "version": "v4",
+  "branch": "exp-142-pingpong-streaming",
+  "source_commit": "630965dbf437c6e3e5940f10b19464033ff4b39e",
+  "build": {
+    "job_id": "1225662",
+    "config": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-v4-build-20261126.json",
+    "run": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-v4-build-20261126",
+    "submit_manifest": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-v4-build-20261126/submit-manifest.json",
+    "submit_manifest_sha256": "1b3b3fe90cad9a5733b84f6502b398ec4e997e1dbc24fd2662f920aa54d0cdd2"
+  },
+  "validation": {
+    "job_id": "1225665",
+    "dependency": "afterok:1225662",
+    "config": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-v4-validate-20261126.json",
+    "run": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-v4-validate-20261126",
+    "submit_manifest": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-v4-validate-20261126/submit-manifest.json",
+    "submit_manifest_sha256": "3c964b8bcbf26b4a36ed319eb49c73d90129be7f9a2dc1abf120d40e0ae60ce5",
+    "matrix": "/public/home/zhangkewei/zr/experiments/EXP-142/records/submission-20261126-v4/validation-matrix.json",
+    "matrix_sha256": "7fa9536978e057006f27de083255a5619955b79b05a6b39b491b1233388a90a9",
+    "total_cases": 29
+  },
+  "timings": [
+    {
+      "batch": 1,
+      "case_count": 266,
+      "job_id": "1225666",
+      "dependency": "afterok:1225665",
+      "queue_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-v4-queue-01-20261126.json",
+      "queue_run": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-v4-queue-01-20261126",
+      "queue_manifest": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-v4-queue-01-20261126/submit-manifest.json",
+      "queue_manifest_sha256": "c4dd5d7d3df8bb6b9adbefac5cc2d003b3e296d30785d786d84cb0d73999bb51",
+      "perf_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-v4-perf-01-20261126.json",
+      "perf_config_sha256": "0cbe220ce549dff224ab97772b11173b6d8e4742fbf90a16ab279c4527004f10"
+    },
+    {
+      "batch": 2,
+      "case_count": 265,
+      "job_id": "1225667",
+      "dependency": "afterok:1225665",
+      "queue_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-v4-queue-02-20261126.json",
+      "queue_run": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-v4-queue-02-20261126",
+      "queue_manifest": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-v4-queue-02-20261126/submit-manifest.json",
+      "queue_manifest_sha256": "f24334f396bf63cd27b6a4f52171f939e41afeeff92fc676dbf68080740f1adb",
+      "perf_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-v4-perf-02-20261126.json",
+      "perf_config_sha256": "e4403c4a5957cf9cdce4982c06a5b412ea6371b63c7acfbbaad06b7c25d0226c"
+    }
+  ]
+}

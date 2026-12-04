@@ -1,0 +1,465 @@
+{
+  "cases": [
+    {
+      "N": 4941258,
+      "func": "z2d_1d",
+      "arms": [
+        "official",
+        "previous",
+        "candidate"
+      ],
+      "reason": "\u8865\u6d4b\u4e2d\u76f8\u5bf9\u5b98\u65b9\u660e\u786e\u9000\u5316",
+      "geometry": {
+        "L": 7203,
+        "R": 343,
+        "merge_tr": false,
+        "merge_rt": true,
+        "recursive_first": true,
+        "first": {
+          "scheme": "CS_L1D_TRTRT",
+          "workgroup_size": null,
+          "trans_per_block": null,
+          "radices": null,
+          "direct": "FORCE_OFF_OR_NOT_SUPPORT",
+          "axes": [
+            7203
+          ],
+          "transforms": 343,
+          "children": [
+            {
+              "scheme": "CS_KERNEL_STOCKHAM",
+              "workgroup_size": [
+                63
+              ],
+              "trans_per_block": [
+                9
+              ],
+              "radices": [
+                7,
+                7
+              ],
+              "direct": "TRY_ENABLE_IF_SUPPORT",
+              "axes": [
+                49
+              ],
+              "transforms": 50421,
+              "children": []
+            },
+            {
+              "scheme": "CS_KERNEL_TRANSPOSE",
+              "workgroup_size": [
+                0
+              ],
+              "trans_per_block": [
+                1
+              ],
+              "radices": [],
+              "direct": "FORCE_OFF_OR_NOT_SUPPORT",
+              "axes": [
+                49,
+                147
+              ],
+              "transforms": 343,
+              "children": []
+            },
+            {
+              "scheme": "CS_KERNEL_STOCKHAM",
+              "workgroup_size": [
+                63
+              ],
+              "trans_per_block": [
+                3
+              ],
+              "radices": [
+                7,
+                7,
+                3
+              ],
+              "direct": "FORCE_OFF_OR_NOT_SUPPORT",
+              "axes": [
+                147
+              ],
+              "transforms": 16807,
+              "children": []
+            },
+            {
+              "scheme": "CS_KERNEL_TRANSPOSE",
+              "workgroup_size": [
+                0
+              ],
+              "trans_per_block": [
+                1
+              ],
+              "radices": [],
+              "direct": "FORCE_OFF_OR_NOT_SUPPORT",
+              "axes": [
+                147,
+                49
+              ],
+              "transforms": 343,
+              "children": []
+            }
+          ]
+        },
+        "last": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "workgroup_size": [
+            245
+          ],
+          "trans_per_block": [
+            5
+          ],
+          "radices": [
+            7,
+            7,
+            7
+          ],
+          "direct": "TRY_ENABLE_IF_SUPPORT",
+          "axes": [
+            343
+          ],
+          "transforms": 7203,
+          "children": []
+        }
+      },
+      "candidate_kernel_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_grid1D_trtrt_real_v1_role8_back_N4941258_L7203_R343",
+        "fft_rtc_back_len_49_factors_7_7_wgs_63_tpt_7_halfLds_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_back",
+        "fft_rtc_back_len_147_factors_7_7_3_wgs_63_tpt_21_dim_1_dp_ip_CI_unitstride_sbrr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_back_grid1D_trtrt_real_v1_role9_back_N4941258_L7203_R343",
+        "fft_rtc_back_len_343_factors_7_7_7_wgs_245_tpt_49_halfLds_dim_2_dp_op_CI_CI_sbrr_dirReg_trtrt_real_v1_role10_back_N4941258_L7203_R343"
+      ],
+      "history": [
+        {
+          "report": "/public/home/zhangkewei/zr/experiments/EXP-133/records/coverage-supplement-official-20261107/results-1057597/analysis.json",
+          "report_sha256": "0cb78495af12df20b5c199472ec0615e5fe66cbde3b572bd14c379b18d13b2ac",
+          "reference": "official",
+          "speedup": 0.9330265515472516,
+          "status": "\u5f53\u524d\u66f4\u6162",
+          "medians_us": {
+            "official": 729.9995124340057,
+            "candidate": 782.3995053768158
+          }
+        }
+      ]
+    },
+    {
+      "N": 87360,
+      "func": "z2d_1d",
+      "arms": [
+        "previous",
+        "candidate"
+      ],
+      "reason": "125 \u5c3a\u5bf8\u4e2d\u76f8\u5bf9 EXP132 \u660e\u786e\u9000\u5316",
+      "geometry": {
+        "L": 210,
+        "R": 208,
+        "merge_tr": false,
+        "merge_rt": true,
+        "recursive_first": false,
+        "first": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "workgroup_size": [
+            60
+          ],
+          "trans_per_block": [
+            2
+          ],
+          "radices": [
+            10,
+            7,
+            3
+          ],
+          "direct": "FORCE_OFF_OR_NOT_SUPPORT",
+          "axes": [
+            210
+          ],
+          "transforms": 208,
+          "children": []
+        },
+        "last": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "workgroup_size": [
+            64
+          ],
+          "trans_per_block": [
+            4
+          ],
+          "radices": [
+            13,
+            16
+          ],
+          "direct": "TRY_ENABLE_IF_SUPPORT",
+          "axes": [
+            208
+          ],
+          "transforms": 210,
+          "children": []
+        }
+      },
+      "candidate_kernel_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_grid1D_trtrt_real_v1_role8_back_N87360_L210_R208",
+        "fft_rtc_back_len_210_factors_10_7_3_wgs_60_tpt_30_dim_1_dp_op_CI_CI_unitstride_sbrr",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_back_grid1D_trtrt_real_v1_role9_back_N87360_L210_R208",
+        "fft_rtc_back_len_208_factors_13_16_wgs_64_tpt_16_halfLds_dp_op_CI_CI_sbrr_dirReg_trtrt_real_v1_role10_back_N87360_L210_R208"
+      ],
+      "history": [
+        {
+          "report": "/public/home/zhangkewei/zr/experiments/EXP-133/records/results-125-20261104/\u5ba1\u8ba1\u4e0e\u5206\u6790.json",
+          "report_sha256": "954d28b8b8d1e89a228615791ced319ca5764a0846e9e123ee1dddde9351ea4c",
+          "reference": "previous",
+          "speedup": 0.9684211052603355,
+          "status": "\u5f53\u524d\u66f4\u6162",
+          "medians_us": {
+            "previous": 36.80000081658363,
+            "candidate": 37.99999877810478
+          }
+        }
+      ]
+    },
+    {
+      "N": 4941258,
+      "func": "d2z_1d",
+      "arms": [
+        "official",
+        "previous",
+        "candidate"
+      ],
+      "reason": "\u76f8\u540c\u5206\u89e3\u548c\u672b\u6bb5\u914d\u7f6e\u7684\u53cd\u5411\u5bf9\u7167",
+      "geometry": {
+        "L": 7203,
+        "R": 343,
+        "merge_tr": false,
+        "merge_rt": true,
+        "recursive_first": true,
+        "first": {
+          "scheme": "CS_L1D_TRTRT",
+          "workgroup_size": null,
+          "trans_per_block": null,
+          "radices": null,
+          "direct": "FORCE_OFF_OR_NOT_SUPPORT",
+          "axes": [
+            7203
+          ],
+          "transforms": 343,
+          "children": [
+            {
+              "scheme": "CS_KERNEL_STOCKHAM",
+              "workgroup_size": [
+                63
+              ],
+              "trans_per_block": [
+                9
+              ],
+              "radices": [
+                7,
+                7
+              ],
+              "direct": "TRY_ENABLE_IF_SUPPORT",
+              "axes": [
+                49
+              ],
+              "transforms": 50421,
+              "children": []
+            },
+            {
+              "scheme": "CS_KERNEL_TRANSPOSE",
+              "workgroup_size": [
+                0
+              ],
+              "trans_per_block": [
+                1
+              ],
+              "radices": [],
+              "direct": "FORCE_OFF_OR_NOT_SUPPORT",
+              "axes": [
+                49,
+                147
+              ],
+              "transforms": 343,
+              "children": []
+            },
+            {
+              "scheme": "CS_KERNEL_STOCKHAM",
+              "workgroup_size": [
+                63
+              ],
+              "trans_per_block": [
+                3
+              ],
+              "radices": [
+                7,
+                7,
+                3
+              ],
+              "direct": "FORCE_OFF_OR_NOT_SUPPORT",
+              "axes": [
+                147
+              ],
+              "transforms": 16807,
+              "children": []
+            },
+            {
+              "scheme": "CS_KERNEL_TRANSPOSE",
+              "workgroup_size": [
+                0
+              ],
+              "trans_per_block": [
+                1
+              ],
+              "radices": [],
+              "direct": "FORCE_OFF_OR_NOT_SUPPORT",
+              "axes": [
+                147,
+                49
+              ],
+              "transforms": 343,
+              "children": []
+            }
+          ]
+        },
+        "last": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "workgroup_size": [
+            245
+          ],
+          "trans_per_block": [
+            5
+          ],
+          "radices": [
+            7,
+            7,
+            7
+          ],
+          "direct": "TRY_ENABLE_IF_SUPPORT",
+          "axes": [
+            343
+          ],
+          "transforms": 7203,
+          "children": []
+        }
+      },
+      "candidate_kernel_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_grid1D_trtrt_real_v1_role8_fwd_N4941258_L7203_R343",
+        "fft_rtc_fwd_len_49_factors_7_7_wgs_63_tpt_7_halfLds_dp_op_CI_CI_sbrr_dirReg",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI_twd2step_fwd",
+        "fft_rtc_fwd_len_147_factors_7_7_3_wgs_63_tpt_21_dim_1_dp_ip_CI_unitstride_sbrr",
+        "transpose_rtc_tile32x32_dim3_dp_CI_CI",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd_grid1D_trtrt_real_v1_role9_fwd_N4941258_L7203_R343",
+        "fft_rtc_fwd_len_343_factors_7_7_7_wgs_245_tpt_49_halfLds_dim_2_dp_op_CI_CI_sbrr_dirReg_trtrt_real_v1_role10_fwd_N4941258_L7203_R343"
+      ],
+      "history": [
+        {
+          "report": "/public/home/zhangkewei/zr/experiments/EXP-133/records/coverage-supplement-official-20261107/results-1057597/analysis.json",
+          "report_sha256": "0cb78495af12df20b5c199472ec0615e5fe66cbde3b572bd14c379b18d13b2ac",
+          "reference": "official",
+          "speedup": 1.260312283304248,
+          "status": "\u5f53\u524d\u66f4\u5feb",
+          "medians_us": {
+            "official": 740.5594885349274,
+            "candidate": 587.5999927520752
+          }
+        }
+      ]
+    },
+    {
+      "N": 135252,
+      "func": "d2z_1d",
+      "arms": [
+        "previous",
+        "candidate"
+      ],
+      "reason": "\u4e24\u6279\u4e2d\u4f4d\u6570\u5747\u9000\u5316\u4e14\u4f34\u968f\u6f02\u79fb\uff0c\u590d\u6838\u662f\u5426\u590d\u73b0",
+      "geometry": {
+        "L": 234,
+        "R": 289,
+        "merge_tr": false,
+        "merge_rt": true,
+        "recursive_first": false,
+        "first": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "workgroup_size": [
+            52
+          ],
+          "trans_per_block": [
+            2
+          ],
+          "radices": [
+            13,
+            9,
+            2
+          ],
+          "direct": "FORCE_OFF_OR_NOT_SUPPORT",
+          "axes": [
+            234
+          ],
+          "transforms": 289,
+          "children": []
+        },
+        "last": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "workgroup_size": [
+            119
+          ],
+          "trans_per_block": [
+            7
+          ],
+          "radices": [
+            17,
+            17
+          ],
+          "direct": "TRY_ENABLE_IF_SUPPORT",
+          "axes": [
+            289
+          ],
+          "transforms": 234,
+          "children": []
+        }
+      },
+      "candidate_kernel_names": [
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_grid1D_trtrt_real_v1_role8_fwd_N135252_L234_R289",
+        "fft_rtc_fwd_len_234_factors_13_9_2_wgs_52_tpt_26_dim_2_dp_op_CI_CI_unitstride_sbrr",
+        "transpose_rtc_tile32x32_dim2_dp_CI_CI_twd3step_fwd_grid1D_trtrt_real_v1_role9_fwd_N135252_L234_R289",
+        "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_halfLds_dim_2_dp_op_CI_CI_sbrr_dirReg_trtrt_real_v1_role10_fwd_N135252_L234_R289"
+      ],
+      "history": [
+        {
+          "report": "/public/home/zhangkewei/zr/experiments/EXP-133/records/results-1027963/\u5ba1\u8ba1\u4e0e\u5206\u6790.json",
+          "report_sha256": "d713444691b229000e10013d46a44c2d1a6bab32f3c4fc93887e5bdc42cac500",
+          "reference": "previous",
+          "speedup": 0.8620071636730127,
+          "status": "\u5dee\u5f02\u4e0d\u660e\u786e",
+          "medians_us": {
+            "previous": 38.48000057041645,
+            "candidate": 44.64000090956688
+          }
+        },
+        {
+          "report": "/public/home/zhangkewei/zr/experiments/EXP-133/records/results-125-20261104/\u5ba1\u8ba1\u4e0e\u5206\u6790.json",
+          "report_sha256": "954d28b8b8d1e89a228615791ced319ca5764a0846e9e123ee1dddde9351ea4c",
+          "reference": "previous",
+          "speedup": 0.9150943495691272,
+          "status": "\u5dee\u5f02\u4e0d\u660e\u786e",
+          "medians_us": {
+            "previous": 38.79999928176403,
+            "candidate": 42.399998754262924
+          }
+        }
+      ]
+    }
+  ],
+  "clean_repeats": 2,
+  "clean_processes": 20,
+  "clean_samples": 600,
+  "metadata_processes": 10,
+  "trace_processes": 10,
+  "pmc_processes": 30,
+  "max_timer_processes": 70,
+  "modes": [
+    "general",
+    "read",
+    "write"
+  ]
+}

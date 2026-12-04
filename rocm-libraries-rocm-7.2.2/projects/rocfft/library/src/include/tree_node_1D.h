@@ -92,6 +92,8 @@ protected:
     void SetupGridParam_internal(GridParam& gp) override;
 
 public:
+    void                ApplyTunedKernel();
+    FFTKernel           GetKernel() const override;
     bool                CreateDeviceResources() override;
     std::vector<size_t> CollapsibleDims() override;
     bool                UseOutputLengthForPadding() override
@@ -100,6 +102,9 @@ public:
         // output length is different from the input length.
         return ebtype != EmbeddedType::NONE;
     }
+
+private:
+    std::optional<FFTKernel> tuned_kernel;
 };
 
 /*****************************************************

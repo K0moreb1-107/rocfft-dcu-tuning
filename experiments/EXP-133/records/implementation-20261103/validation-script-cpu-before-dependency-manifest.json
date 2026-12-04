@@ -1,0 +1,36 @@
+{
+  "complete": true,
+  "tests": 9,
+  "test_returncode": 0,
+  "probe_compile_returncode": 0,
+  "commands": [
+    [
+      "python3",
+      "-B",
+      "/public/home/zhangkewei/zr/experiments/EXP-133/scripts/test_validate_trtrt.py"
+    ],
+    [
+      "/public/software/compiler/dtk-26.04/bin/hipcc",
+      "-std=c++17",
+      "-O2",
+      "/public/home/zhangkewei/zr/experiments/EXP-133/scripts/trtrt_plan_probe.cpp",
+      "-I/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/library/include",
+      "-L/public/home/zhangkewei/zr/experiments/EXP-132/artifacts/install/EXP-132-register-exchange-20261102/lib",
+      "-lrocfft",
+      "-o",
+      "/public/home/zhangkewei/zr/experiments/EXP-133/artifacts/preflight/validation-script-02/plan_probe"
+    ]
+  ],
+  "gpu_execution": false,
+  "evidence_dir": "/public/home/zhangkewei/zr/experiments/EXP-133/artifacts/preflight/validation-script-02",
+  "script_sha256": {
+    "test_validate_trtrt.py": "08c43c51e7b81e1148e5ef8d58e71695a0d1296aaa28b56ce98a8d9374b16c24",
+    "trtrt_plan_probe.cpp": "e166dfa69c068cefbfe9b6a88f618fc806a903069751d943d16ac0e414a70b47",
+    "validate_trtrt.py": "d58798497005fdf4e2df33fd12f923d6d67777e3080c684442a25bee331203a1"
+  },
+  "historical_replay": [
+    "EXP127 1995840 d2z actual TRTRT with collapsed row batch",
+    "EXP132 77760 d2z actual plan and hipprof event correlation"
+  ],
+  "finished_utc": "2026-11-03T15:00:53.204525+00:00"
+}

@@ -38,12 +38,44 @@ using namespace std::placeholders;
 #include "device/generator/stockham_gen_cc_real_columns.h"
 #include "device/generator/stockham_gen_cc_real_rows.h"
 #include "device/generator/stockham_gen_rr.h"
+#include "device/generator/stockham_gen_trtrt_real.h"
 #include "device/generator/stockham_pp_gen_cc.h"
 #include "device/generator/stockham_pp_gen_rr.h"
 
 #include "device/generator/stockham_gen_2d.h"
 
 #include "device/kernel-generator-embed.h"
+
+static bool trtrt_interleave_first_pass(const StockhamGeneratorSpecs& specs,
+                                        ComputeScheme                 scheme,
+                                        int                           direction,
+                                        DirectRegType                 dir2regMode)
+{
+    const auto threads = specs.threads_per_transform;
+    const bool role_ok = (specs.real_io.role == RealBlockRole::TransposeInput && direction == -1)
+                         || specs.real_io.role == RealBlockRole::OddTransposeInput;
+    return scheme == CS_KERNEL_STOCKHAM && role_ok && specs.half_lds
+           && specs.ebtype == EmbeddedType::NONE && specs.direct_to_from_reg
+           && dir2regMode == DirectRegType::TRY_ENABLE_IF_SUPPORT && specs.wgs_is_derived
+           && specs.workgroup_size > 64 && threads > 1 && specs.workgroup_size % threads == 0
+           && specs.workgroup_size / threads > 1 && specs.factors.size() > 1
+           && (specs.length / specs.factors.front()) % threads != 0;
+}
+
+static bool trtrt_interleave_last_pass(const StockhamGeneratorSpecs& specs,
+                                      ComputeScheme                 scheme,
+                                      int                           direction,
+                                      DirectRegType                 dir2regMode)
+{
+    const auto threads = specs.threads_per_transform;
+    return scheme == CS_KERNEL_STOCKHAM && specs.real_io.role == RealBlockRole::TransposeOutput
+           && direction == 1 && specs.half_lds && specs.ebtype == EmbeddedType::NONE
+           && specs.direct_to_from_reg && dir2regMode == DirectRegType::TRY_ENABLE_IF_SUPPORT
+           && specs.wgs_is_derived && specs.workgroup_size > 64 && threads
+           && specs.workgroup_size % threads == 0 && specs.workgroup_size / threads > 1
+           && specs.factors.size() > 1
+           && product(specs.factors.begin(), specs.factors.end() - 2) % threads != 0;
+}
 
 // generate name for RTC stockham kernel
 std::string stockham_rtc_kernel_name(const StockhamGeneratorSpecs&    specs,
@@ -254,9 +286,17 @@ std::string stockham_rtc_kernel_name(const StockhamGeneratorSpecs&    specs,
 
     kernel_name += load_store_name_suffix(loadOps, storeOps);
     kernel_name += rtc_cbtype_name(cbtype);
-    if(specs.sbrc_ordinary_twiddle_recurrence)
-        kernel_name += "_ordtwrec128k";
-    if(specs.real_io.role != RealBlockRole::None)
+    if(specs.packed_tr_input)
+        kernel_name += "_packed_tr";
+    if(specs.real_io.IsAnyTRTRT())
+    {
+        if(trtrt_interleave_first_pass(specs, scheme, direction, dir2regMode))
+            kernel_name += "_interleaved_first_pass";
+        if(trtrt_interleave_last_pass(specs, scheme, direction, dir2regMode))
+            kernel_name += "_interleaved_last_pass";
+        kernel_name += real_transpose_name(specs.real_io, direction);
+    }
+    if(specs.real_io.IsCCLocal())
     {
         kernel_name += "_cc_local_v6_role" + std::to_string(static_cast<int>(specs.real_io.role));
         kernel_name += "_C" + std::to_string(specs.real_io.columns) + "_Q"
@@ -333,7 +373,18 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
     {
         std::unique_ptr<StockhamKernel> kernel;
         if(scheme == CS_KERNEL_STOCKHAM)
-            kernel = std::make_unique<StockhamKernelRR>(specs);
+        {
+            if(specs.real_io.IsAnyTRTRT())
+            {
+                kernel = std::make_unique<StockhamKernelTRTRTReal>(specs, direction);
+                kernel->interleave_first_pass
+                    = trtrt_interleave_first_pass(specs, scheme, direction, dir2regMode);
+                kernel->interleave_last_pass
+                    = trtrt_interleave_last_pass(specs, scheme, direction, dir2regMode);
+            }
+            else
+                kernel = std::make_unique<StockhamKernelRR>(specs);
+        }
         else if(scheme == CS_KERNEL_STOCKHAM_PP)
             kernel = std::make_unique<StockhamPartialPassKernelRR>(specs, params_pp);
         else if(scheme == CS_KERNEL_STOCKHAM_BLOCK_CC)
@@ -353,7 +404,7 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
             kernel = std::make_unique<StockhamKernelCR>(specs);
         else if(scheme == CS_KERNEL_STOCKHAM_BLOCK_RC)
         {
-            if(specs.real_io.role == RealBlockRole::PackedInverseRows)
+            if(specs.real_io.IsPackedInverseRows())
                 kernel=std::make_unique<StockhamKernelPackedInverseRows>(specs);
             else if(specs.real_io.role == RealBlockRole::FoldedSpectrumRows)
                 kernel=std::make_unique<StockhamKernelFoldedSpectrumRows>(specs);
@@ -378,6 +429,8 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
             lds2reg = std::make_unique<Function>(kernel->generate_lds_to_reg_input_function());
             reg2lds = std::make_unique<Function>(kernel->generate_lds_from_reg_output_function());
             device  = std::make_unique<Function>(kernel->generate_device_function());
+            if(scheme == CS_KERNEL_STOCKHAM)
+                device->qualifier += " __forceinline__";
             break;
         }
         case PPT_SBRR:
@@ -493,8 +546,10 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
     if(scheme != CS_KERNEL_STOCKHAM_BLOCK_CC && scheme != CS_KERNEL_STOCKHAM_PP_BLOCK_CC)
         src += real2complex_device_h;
 
-    if(specs.real_io.IsCCLocal())
-        src+=cc_real_device_helpers();
+    if(specs.real_io.IsCCLocal() || specs.real_io.IsAnyTRTRT())
+        src += real_transform_device_helpers();
+    if(specs.real_io.role == RealBlockRole::PackedOddInverseRows)
+        src += real_odd_inverse_device_helpers();
 
     src += lds2reg->render();
     src += reg2lds->render();
@@ -605,9 +660,9 @@ std::string stockham_rtc(const StockhamGeneratorSpecs&    specs,
     src += "static const size_t large_twiddle_steps = " + std::to_string(largeTwdSteps) + ";\n";
 
     *global = make_callback_realcomplex(*global, cbtype);
-    if(specs.real_io.IsCCLocal())
+    if(specs.real_io.IsCCLocal() || specs.real_io.IsAnyTRTRT())
     {
-        CCRealTypedIOVisitor typed(specs.real_io);
+        RealTransformTypedIOVisitor typed(specs.real_io, direction);
         *global=typed(*global);
     }
     if(specs.real_io.HasBoundaryLargePhase())

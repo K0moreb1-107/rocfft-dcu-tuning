@@ -1,0 +1,65 @@
+{
+  "outputs": [
+    {
+      "direction": "z2d",
+      "raw_points_shown": 8698,
+      "raw_points_hidden_below_0p5": 2,
+      "median_points": 290,
+      "files": [
+        "EXP131-radix-samples-min-0p5-z2d.png",
+        "EXP131-radix-samples-min-0p5-z2d.svg",
+        "EXP131-radix-samples-min-0p5-z2d.pdf"
+      ]
+    },
+    {
+      "direction": "d2z",
+      "raw_points_shown": 8697,
+      "raw_points_hidden_below_0p5": 3,
+      "median_points": 290,
+      "files": [
+        "EXP131-radix-samples-min-0p5-d2z.png",
+        "EXP131-radix-samples-min-0p5-d2z.svg",
+        "EXP131-radix-samples-min-0p5-d2z.pdf"
+      ]
+    }
+  ],
+  "source_data": "/public/home/zhangkewei/zr/experiments/EXP-131/records/results-1011530/radix-all-samples-20261101/combined-data.json",
+  "source_data_sha256": "5c195ccf54adb9174ce4f922d8ccc68d057abad52c798e9d82daf537b450e3eb",
+  "x_range": [
+    62000,
+    2920000
+  ],
+  "y_range": [
+    0.5,
+    1.5
+  ],
+  "display_minimum_speedup": 0.5,
+  "raw_point_area_pt2": 8.0,
+  "raw_point_opacity": 0.45,
+  "files": {
+    "EXP131-radix-samples-min-0p5-z2d.png": {
+      "bytes": 473281,
+      "sha256": "bf107845bb26117eb22fde5e80cf068de97c619c79b2b56ff63ba94e994b279d"
+    },
+    "EXP131-radix-samples-min-0p5-z2d.svg": {
+      "bytes": 2067673,
+      "sha256": "1a499c730a7085a6433246b7421370aaff86d37d115066f9815f5019108ee090"
+    },
+    "EXP131-radix-samples-min-0p5-z2d.pdf": {
+      "bytes": 110174,
+      "sha256": "6ef81fecf705e66988a1dba1218e80753610a43d3d29b31de0e3e2449554cacb"
+    },
+    "EXP131-radix-samples-min-0p5-d2z.png": {
+      "bytes": 475695,
+      "sha256": "99fa8cac4232e6de627443f49545cbb9f21f2b036e2fa861b9be6579fe616abb"
+    },
+    "EXP131-radix-samples-min-0p5-d2z.svg": {
+      "bytes": 2066937,
+      "sha256": "36cc1021f39d349fd98a3e69a2dbff4b840d9ae512a0f8af0e7fa5f8d18a362b"
+    },
+    "EXP131-radix-samples-min-0p5-d2z.pdf": {
+      "bytes": 111744,
+      "sha256": "9fec021654c1bb21f76b4cf5af0dd146fad968e69ea91a4c6533ed0bb62890f3"
+    }
+  }
+}

@@ -25,6 +25,10 @@
 # ########################################################################
 option(ROCFFT_CC_REAL_FUSION "Enable CC real boundary fusion" ON)
 add_compile_definitions(ROCFFT_CC_REAL_FUSION=$<BOOL:${ROCFFT_CC_REAL_FUSION}>)
+option(ROCFFT_TRTRT_REAL_FUSION "Enable compact TRTRT real boundary fusion" ON)
+add_compile_definitions(ROCFFT_TRTRT_REAL_FUSION=$<BOOL:${ROCFFT_TRTRT_REAL_FUSION}>)
+option(ROCFFT_TRTRT_ODD_REAL_FUSION "Enable compact odd-length TRTRT half-spectrum real fusion" ON)
+add_compile_definitions(ROCFFT_TRTRT_ODD_REAL_FUSION=$<BOOL:${ROCFFT_TRTRT_ODD_REAL_FUSION}>)
 
 function( prepend_path prefix source_list_of_files return_list_of_files )
   foreach( file ${${source_list_of_files}} )
@@ -174,7 +178,9 @@ set( kgen_logic_files
      ${CMAKE_SOURCE_DIR}/library/src/device/generator/stockham_gen_cc.h
      ${CMAKE_SOURCE_DIR}/library/src/device/generator/stockham_gen_cr.h
      ${CMAKE_SOURCE_DIR}/library/src/device/generator/stockham_gen_rc.h
-     ${CMAKE_SOURCE_DIR}/library/src/device/generator/stockham_gen_cc_real_common.h
+     ${CMAKE_SOURCE_DIR}/library/src/device/generator/real_transform_common.h
+     ${CMAKE_SOURCE_DIR}/library/src/device/generator/real_transform_transpose.h
+     ${CMAKE_SOURCE_DIR}/library/src/device/generator/stockham_gen_trtrt_real.h
      ${CMAKE_SOURCE_DIR}/library/src/device/generator/stockham_gen_cc_real_columns.h
      ${CMAKE_SOURCE_DIR}/library/src/device/generator/stockham_gen_cc_real_rows.h
      ${CMAKE_SOURCE_DIR}/library/src/include/real_block_io.h

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-141",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "812615d2f3f7cf5691a839f82513b550eeac87d7",
+  "starting_experiment_commit": "1f502a5294aac27c6ea8bffeba225f7f82328383",
+  "candidate_branch": "exp-141-p0-swizzle-sbrr-fix",
+  "reference_policy": "Compare against official ROCm 7.2.2 and EXP140 (a75c17aa) on the same exclusive gfx936 GPU.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-141-p0-fix-build-20261123",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "9e0da98ca8a9d0eb104690abd53beb0955d4e3e2",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-141-p0-fix-build-20261123",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 16,
+    "time_limit": "02:00:00",
+    "exclude": "a01r4n05"
+  },
+  "acceptance": "Build EXP141 P0 fixes (lds_address swizzle guards and official SBRR 512/1024 configs) cleanly on gfx936."
+}

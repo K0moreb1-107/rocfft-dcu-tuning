@@ -1,0 +1,37 @@
+{
+  "command": [
+    "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "-O1",
+    "-std=c++17",
+    "--offload-arch=gfx936",
+    "--cuda-device-only",
+    "-mcumode",
+    "-S",
+    "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/device-type-check-20261101/device-types.hip.cpp",
+    "-o",
+    "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/device-type-check-20261101/device-types.s",
+    "-I/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/shared",
+    "-I/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/kernels",
+    "-I/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/rtc_radix_functions"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 2.430961614474654,
+  "precision": [
+    "FP16",
+    "FP32",
+    "FP64"
+  ],
+  "radices": [
+    5,
+    10,
+    11,
+    13,
+    17
+  ],
+  "directions": [
+    "forward",
+    "inverse"
+  ],
+  "gpu_execution": false,
+  "source_sha256": "87f42984333ed216b912445e19d511d641483d0d9281df9f3b084a1c10658464"
+}

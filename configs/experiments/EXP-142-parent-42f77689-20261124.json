@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-142",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "812615d2f3f7cf5691a839f82513b550eeac87d7",
+  "starting_experiment_commit": "42f776897da1bca32beb8e8e493fd6a2ccbf3c32",
+  "candidate_branch": "exp-142-pingpong-streaming",
+  "reference_policy": "Measure the immediate parent source 42f77689 using a separately built and validated library for an isolated EXP142 comparison.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-142-parent-42f77689-20261124",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/experiments/EXP-142/artifacts/source/EXP-142-parent-42f77689-20261124",
+    "source_commit": "42f776897da1bca32beb8e8e493fd6a2ccbf3c32",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-142-parent-42f77689-20261124",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 16,
+    "time_limit": "02:00:00",
+    "exclude": "a01r4n05"
+  },
+  "acceptance": "Build EXP141 parent 42f77689 from its recorded Git export using the candidate build profile.",
+  "source_archive_record": "/public/home/zhangkewei/zr/experiments/EXP-142/records/prebuild-20261124/EXP-142-parent-42f77689-20261124-source.json"
+}

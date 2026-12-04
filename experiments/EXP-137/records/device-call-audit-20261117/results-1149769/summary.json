@@ -1,0 +1,166 @@
+{
+  "source_commit": "d6561377da1943dc63111ed025a7151d47b025d1",
+  "gpu": {
+    "count": 1,
+    "uuid": "30303134633035323431366132313231",
+    "arch": "gfx936:sramecc+:xnack-",
+    "runtime_version": 60326113,
+    "driver_version": 60326113
+  },
+  "source_jobs": {
+    "TRTRT": "1149311",
+    "additional_dispatches": "1149769"
+  },
+  "scope": {
+    "TRTRT": 48,
+    "additional_dispatches": 32,
+    "1D_numerical_passed": 25
+  },
+  "secondary_sentinel_rows_revalidated": 14,
+  "unique_code_objects": 320,
+  "kernel_families": {
+    "SBRR": 152,
+    "transpose": 26,
+    "twiddle": 4,
+    "SBRC": 62,
+    "SBCC": 71,
+    "Bluestein": 1,
+    "real pre/post": 4
+  },
+  "linked_call_object_count": 20,
+  "linked_call_directions": {
+    "inverse": 10,
+    "forward": 10
+  },
+  "callback_variants_with_indirect_calls": 78,
+  "private_without_linked_device_function": [
+    {
+      "name": "fft_rtc_fwd_len_3600_factors_10_10_6_6_wgs_120_tpt_120_halfLds_dim_1_dp_ip_CI_unitstride_sbrr_dirReg",
+      "private_bytes": 12,
+      "vgpr_spills": 2,
+      "sgpr_spills": 0,
+      "linked_calls": [],
+      "sources": [
+        {
+          "N": 12441600,
+          "origin": "TRTRT trace",
+          "db": "experiments/EXP-137/runs/EXP-137-sbrr-inline-diagnose-20261117-r3/inline-study/12441600/native.db"
+        }
+      ]
+    },
+    {
+      "name": "transpose_rtc_tile32x32_dim2_dp_CI_CI_CB_grid1D_trtrt_real_v1_role10_fwd_N2387718_L867_R1377",
+      "private_bytes": 16,
+      "vgpr_spills": 2,
+      "sgpr_spills": 0,
+      "linked_calls": [],
+      "sources": [
+        {
+          "N": 2387718,
+          "func": "d2z_1d",
+          "db": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/d2z_1d-2387718/native.db"
+        }
+      ]
+    },
+    {
+      "name": "transpose_rtc_tile32x32_dim2_dp_CI_CI_CB_grid1D_trtrt_real_v1_role10_fwd_N5916064_L1232_R2401",
+      "private_bytes": 16,
+      "vgpr_spills": 2,
+      "sgpr_spills": 0,
+      "linked_calls": [],
+      "sources": [
+        {
+          "N": 5916064,
+          "func": "d2z_1d",
+          "db": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/d2z_1d-5916064/native.db"
+        }
+      ]
+    }
+  ],
+  "real_TRTRT_SBRR_calls": [
+    {
+      "name": "fft_rtc_fwd_len_1377_factors_17_3_9_3_wgs_51_tpt_51_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "private_bytes": 656,
+      "vgpr_spills": 3,
+      "sgpr_spills": 0,
+      "linked_calls": [
+        {
+          "caller": "fft_rtc_fwd_len_1377_factors_17_3_9_3_wgs_51_tpt_51_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+          "callee": "_Z30forward_length1377_SBRR_deviceI14rocfft_complexIdELb1EL9StrideBin0ELb1ELb1EEvPT_PN9real_typeIS3_E4typeES4_PKS3_jjjb",
+          "address": "0x245c",
+          "target": "0x2a0c"
+        }
+      ],
+      "sources": [
+        {
+          "N": 2387718,
+          "func": "d2z_1d",
+          "db": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/d2z_1d-2387718/native.db"
+        }
+      ]
+    },
+    {
+      "name": "fft_rtc_fwd_len_2401_factors_7_7_7_7_wgs_49_tpt_49_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "private_bytes": 1084,
+      "vgpr_spills": 3,
+      "sgpr_spills": 0,
+      "linked_calls": [
+        {
+          "caller": "fft_rtc_fwd_len_2401_factors_7_7_7_7_wgs_49_tpt_49_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+          "callee": "_Z30forward_length2401_SBRR_deviceI14rocfft_complexIdELb1EL9StrideBin0ELb1ELb1EEvPT_PN9real_typeIS3_E4typeES4_PKS3_jjjb",
+          "address": "0x27ac",
+          "target": "0x31e0"
+        }
+      ],
+      "sources": [
+        {
+          "N": 5916064,
+          "func": "d2z_1d",
+          "db": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/d2z_1d-5916064/native.db"
+        }
+      ]
+    },
+    {
+      "name": "fft_rtc_back_len_1377_factors_17_3_9_3_wgs_51_tpt_51_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "private_bytes": 616,
+      "vgpr_spills": 3,
+      "sgpr_spills": 0,
+      "linked_calls": [
+        {
+          "caller": "fft_rtc_back_len_1377_factors_17_3_9_3_wgs_51_tpt_51_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+          "callee": "_Z30inverse_length1377_SBRR_deviceI14rocfft_complexIdELb1EL9StrideBin0ELb1ELb1EEvPT_PN9real_typeIS3_E4typeES4_PKS3_jjjb",
+          "address": "0x245c",
+          "target": "0x2a0c"
+        }
+      ],
+      "sources": [
+        {
+          "N": 2387718,
+          "func": "z2d_1d",
+          "db": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2d_1d-2387718/native.db"
+        }
+      ]
+    },
+    {
+      "name": "fft_rtc_back_len_2401_factors_7_7_7_7_wgs_49_tpt_49_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+      "private_bytes": 1104,
+      "vgpr_spills": 3,
+      "sgpr_spills": 0,
+      "linked_calls": [
+        {
+          "caller": "fft_rtc_back_len_2401_factors_7_7_7_7_wgs_49_tpt_49_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+          "callee": "_Z30inverse_length2401_SBRR_deviceI14rocfft_complexIdELb1EL9StrideBin0ELb1ELb1EEvPT_PN9real_typeIS3_E4typeES4_PKS3_jjjb",
+          "address": "0x27ac",
+          "target": "0x31e0"
+        }
+      ],
+      "sources": [
+        {
+          "N": 5916064,
+          "func": "z2d_1d",
+          "db": "experiments/EXP-137/runs/EXP-137-device-call-audit-20261117/device-call-audit/z2d_1d-5916064/native.db"
+        }
+      ]
+    }
+  ]
+}

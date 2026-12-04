@@ -1,0 +1,26 @@
+{
+  "experiment": "EXP-133",
+  "registration_commit": "e1755d0ae95bb2d5bebed59324ed41e488859f00",
+  "jobs": {
+    "validation": "1031609",
+    "performance": "1031614"
+  },
+  "validation_run": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-125-validate-20261104",
+  "performance_queue_run": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-125-queue-20261104",
+  "performance_run": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-125-performance-20261104",
+  "dependency": "afterok:1031609",
+  "N_count": 125,
+  "new_N_count": 100,
+  "case_count": 250,
+  "processes": 500,
+  "formal_samples": 15000,
+  "warmups": 10,
+  "event_iterations": 30,
+  "production_changes": false,
+  "rebuild": false,
+  "plotting_scripts": [
+    "experiments/EXP-133/scripts/analyze_trtrt_expanded.py",
+    "experiments/EXP-133/scripts/plot_trtrt_expanded.py"
+  ],
+  "result_state": "submitted; no new numerical/performance outcome claimed"
+}

@@ -1,0 +1,853 @@
+{
+  "schema_version": 1,
+  "policy": "FFT-event-cufft261012-single-v3",
+  "timing_source_sha256": "b28fe276cf55c917c621820da9d0686289936434edbbb8bb25c40f89d28af771",
+  "timing_support_sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6",
+  "timing_warmups": 10,
+  "event_iterations": 30,
+  "gpu_arch": "gfx936",
+  "a100_reference": {
+    "dataset": "test_fft_261012",
+    "manifest": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/manifest.json",
+    "manifest_sha256": "9ff261260c8b8a3f96baff9746c962e7a10a07bbed3b417e8176a8564d208c5c",
+    "median_table": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/medians.csv",
+    "median_table_sha256": "4153c23ffd6c59328a813360180ea77c3594f62d7489ecc60d193ad117e645b6",
+    "source": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/test_fft/src/fft_test_1d.cu",
+    "source_sha256": "f48f52127a94e682da854cb4036ffbbaf150bd2de18753c3f0c8f426916e6f35",
+    "warmups": 10,
+    "event_iterations": 30,
+    "input_pattern": "linear_index_real_imaginary_zero",
+    "comparison": "cross_device_reference",
+    "source_binary_correspondence_verified": false
+  },
+  "experiment": "EXP-142",
+  "candidate_branch": "exp-142-pingpong-streaming",
+  "run_id": "EXP-142-leaf-map-perf-10-20261125",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "02:00:00"
+  },
+  "cases": [
+    {
+      "N": 3600,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 211680,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 237600,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 273105,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 321300,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 348075,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 371280,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 401625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 425425,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 495635,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 546210,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 624750,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 674730,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 706860,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 749700,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 804440,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 850850,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 916300,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1112650,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1529437,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1859375,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 2117682,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2588278,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 2958032,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 3176523,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 3301375,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 3428628,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 3500000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 3578575,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 3665200,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 3718750,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 3781575,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 3850000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 3898440,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 3959725,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 4004000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 4081700,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4150300,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4213755,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 4258800,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 4331600,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 4446750,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4537890,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4648336,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4716250,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4798080,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4857223,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4900500,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5049000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5186160,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5274997,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5399625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 5531904,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5644800,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5749920,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5823125,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5899257,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 6000099,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 6086535,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 6146560,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 6245001,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 6318000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 6417873,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 6496875,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 6588344,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 6670125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 6756750,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 6831825,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 6898073,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 6987750,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 7016625,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 7074375,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 7157150,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 7207200,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7263025,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7347060,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 7392000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7428694,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7491120,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7546000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7606368,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 7657650,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 7714413,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7788550,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7840000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7882875,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7930160,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7996800,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8032500,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8103375,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8152375,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 8240232,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8300600,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8363520,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8421875,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8470728,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8521149,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8583300,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 8639400,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8731800,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8783775,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 8874096,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8926918,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8996400,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 9058973,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 9095625,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 9176622,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 9253440,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 9313920,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 9355500,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 9408960,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 9486400,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 9551178,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 9621150,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 9680832,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 9734400,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 9800000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 9882516,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 9979200,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10035200,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10144225,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 10206000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 10299960,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 10375750,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10478160,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10504375,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10599680,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10701600,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 10756480,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 10804500,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10924550,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 11007360,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 11092620,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 11151360,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 11236680,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 11330319,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 11409552,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 11499840,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 11561550,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 11647251,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 11704875,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 11764900,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 11832128,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 11975040,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 12017005,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 12117600,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 12173070,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 12247200,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 12353145,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 12387375,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 12484800,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 12577950,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 12641265,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 12734904,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 12828200,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 12888720,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 12965400,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 13061440,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 13122000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 13205500,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 13265525,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 13366080,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 13478400,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 13522432,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 13663650,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 13759200,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 13829760,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 13945008,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14002560,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 14117880,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 14235529,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 14288400,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14394240,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14431725,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 14565600,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14636160,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14700000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14790160,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 14857388,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 14975037,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 15059072,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 15140125,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 15265558,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 15366400,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 15479100,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 15558480,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 15667200,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 15731352,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 15818400,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 15882615,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 15981056,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 16061760,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 16163532,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 16266250,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 16336404,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 16480464,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 16588800,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 16653336,
+      "func": "d2z_1d"
+    }
+  ],
+  "case_scope": "DP 1D batch=1 out-of-place, default planning. Complete previous confirmed VGPR/SGPR spill set, batch 10/16 of a size-interleaved partition.",
+  "comparison_kind": "EXP142_leaf_solution_map_spill_inventory",
+  "comparison_description": "EXP142 v3 31657aab against the archived EXP141 source and official ROCm 7.2.2. Includes every confirmed DP spill direction from the census and proven earlier small cases.",
+  "arms": {
+    "official": {
+      "registry_id": "install-exp096-official"
+    },
+    "candidate": {
+      "build_record": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-build-20261125/build-provenance.json"
+    },
+    "previous": {
+      "install": "/public/home/zhangkewei/zr/experiments/EXP-142/artifacts/install/EXP-142-parent-42f77689-20261124",
+      "source_repo": "/public/home/zhangkewei/zr",
+      "source_commit": "b08276e89869e44e8606d689a01efa62e579414a",
+      "source_state": "{\"commit\": \"b08276e89869e44e8606d689a01efa62e579414a\", \"repo\": \"/public/home/zhangkewei/zr\", \"requested_commit\": \"42f776897da1bca32beb8e8e493fd6a2ccbf3c32\", \"source\": \"/public/home/zhangkewei/zr/experiments/EXP-142/artifacts/source/EXP-142-parent-42f77689-20261124\", \"source_status\": \"not checked by user policy\", \"task_input_sha256\": {\"/public/home/zhangkewei/zr/jobs/workspace_task.slurm\": \"a96f676dc98502aafe3d78f0f4533833d195e6e7aafe0bd797491489d9c2009d\", \"/public/home/zhangkewei/zr/manage.py\": \"e45dea313a931a10575d57684568a5ee0629c95da1272442274674b04457a223\", \"/public/home/zhangkewei/zr/tools/fft_measurement/common.py\": \"9364629fa1672d923f0f542e0f4a3b54d0845b2a4923ab00fc3b4ecd8e2c9978\", \"/public/home/zhangkewei/zr/tools/workspace_manager/__init__.py\": \"2159044b06526336a64fcc63c6f2e2a45336f1915fef1468d2949d7a3e243430\", \"/public/home/zhangkewei/zr/tools/workspace_manager/deferred.py\": \"ed8f26b32f78a49144468eb9f62759f4fe4e18ae8df5ebf0723a41924f8dd19f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/diagnostics.py\": \"dff3fd98e889b5ce426a6b931b3297b902f8019630ee197871fa3b6319bea77a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/manager.py\": \"c16a83799c21bc5008588e072513dad87761bdb767f34734473332ec2fb4bde4\", \"/public/home/zhangkewei/zr/tools/workspace_manager/pending_build_validation.py\": \"116d6ef1fce5ac06490e299dc8391015150ba79ad7c2083445d37012aa296a0a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/revalidate.py\": \"8eb32c869950833637bce01bac1567e041e1df3af9f5a195e4147c5f697508f2\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_cc_diagnostic_runner.py\": \"5d3585c63d5b6e3b240c1f6be473cc80edd21d21f341c38b73395981bdfbb9a3\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_diagnostics.py\": \"dd95d3dcf71e0cc7518d6ccc16068e68af4e946d6ac3c59c4bcb66b330385fed\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_dual_revalidate.py\": \"1c9b60a2bec2ac7b6571a33fc1b0b1969dcb8274ec2a49036bc01a164b89229c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_job_gpu_step.py\": \"db176605f6bfa59f4b2d6bbda8df870ac89c29338ca4b006352b32827b884781\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_manager.py\": \"1686cd8b530bdf6d953d33ec8f0cc4e699483ba4f8d69784346f14d8c7252c1c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_build_validation.py\": \"922169d078998501318319560221c2821dfb8016f0a83e85578838d1b46cb812\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_reference.py\": \"e3eaa683910c69db878755633aeae5670da3c1f6bcd23bf21a87dede83125274\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_reference_only_revalidate.py\": \"32a7c928f95abacd506ba21bca926bb8da83a9076fecf92745e3ea750ddd1359\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_revalidate.py\": \"a70264119ccd7b0c96d8167913954b37175ddce887030f9d092ccb79f6475e77\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_source_identity.py\": \"b2785a1750c03e2fd9ef72797e7de89cd32df5f1f9322696d03e3d0adff1863f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_validation_resume.py\": \"94a5097a6178fc9f50e1910b1f1097658ced1ce0d538fe3c713004ed3e2b1460\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_finish.py\": \"2f16de0901d8f5a132516de07d46d50311b3424e4817d03edd7f2cc92b3c71f0\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_resume.py\": \"764768d342bbd1b342f789e4585273ef69a3df55879652e3cdd32e50c4bcc6f5\"}, \"tracked_state\": \"not checked by user policy\"}",
+      "library_sha256": "c85db48397698dfc711125b6772074b10a97120a754455fecfee3f9c70e52443",
+      "build_provenance": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-parent-42f77689-20261124/build-provenance.json"
+    }
+  },
+  "arm_labels": {
+    "official": "官方 rocFFT",
+    "previous": "EXP141 父版本 42f77689",
+    "candidate": "EXP142 v3 31657aab"
+  },
+  "source_reference_archive": "/public/home/zhangkewei/zr/experiments/EXP-142/records/prebuild-20261124/EXP-142-parent-42f77689-20261124-source.json",
+  "acceptance": "Keep every registered spill case and all 30 synchronized event samples per arm. Compare medians within each exclusive GPU allocation."
+}

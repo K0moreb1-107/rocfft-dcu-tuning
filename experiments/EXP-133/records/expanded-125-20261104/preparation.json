@@ -1,0 +1,44 @@
+{
+  "complete": true,
+  "N_count": 125,
+  "new_N_count": 100,
+  "cases": 250,
+  "formal_processes": 500,
+  "formal_samples": 15000,
+  "smoke": [
+    {
+      "N": 91854,
+      "func": "z2d_1d",
+      "L": 189,
+      "R": 243,
+      "merge_tr": false,
+      "merge_rt": false,
+      "recursive_first": false,
+      "mode": "trtrt",
+      "structure": "TRTRT-TR0-RT0"
+    },
+    {
+      "N": 71500,
+      "func": "d2z_1d",
+      "L": 143,
+      "R": 250,
+      "merge_tr": true,
+      "merge_rt": true,
+      "recursive_first": false,
+      "mode": "trtrt",
+      "structure": "TRTRT-TR1-RT1"
+    }
+  ],
+  "library_sha256": {
+    "previous": "74f988849848568abf2f335d1e48217e1e7371edb037b9f01d30fa9ff23de8d2",
+    "candidate": "f9873ad7b0299cfe4df28f01ecbb56dd64329ca26de4e55e0847345741826723"
+  },
+  "storage": {
+    "free_bytes": 274594791424,
+    "artifact_peak_budget_bytes": 21474836480,
+    "basis": "Sequential validation/timing; at most one N-point numerical working set per process. Allow 20 GiB for retained RTC/trace/raw evidence; inspect actual usage on completion."
+  },
+  "rebuild": false,
+  "source_freeze": false,
+  "plotting": "Two Chinese log-N scatter plots, all 30 samples/version, medians/IQR, same prior display style."
+}

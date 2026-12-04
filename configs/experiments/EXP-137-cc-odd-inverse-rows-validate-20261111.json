@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-137",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "812615d2f3f7cf5691a839f82513b550eeac87d7",
+  "starting_experiment_commit": "590982854aeb206dc996bcfecec404176a0d96ff",
+  "candidate_branch": "exp-137-cc-odd-inverse-rows",
+  "reference_policy": "Use the completed EXP136 build 1085657 as the timing reference.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-137-cc-odd-inverse-rows-20261111",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "095b808e5d2ffbe0412d9f2b50dc5fd47fd12214",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-137-cc-odd-inverse-rows-validate-20261111",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "00:30:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "dependency": "afterok:1096527"
+  },
+  "acceptance": "Strict numerical error below 1e-9 and exactly two expected default CC launches. Two smoke cases first, then the remaining representative cases and controls.",
+  "existing_build_validation": {
+    "build_record": "/public/home/zhangkewei/zr/experiments/EXP-137/runs/EXP-137-cc-odd-inverse-rows-build-20261111/build-provenance.json",
+    "evidence_record": "odd-inverse-cc-validation.json"
+  },
+  "pending_build_validation": {
+    "build_config": "/public/home/zhangkewei/zr/experiments/EXP-137/runs/EXP-137-cc-odd-inverse-rows-build-20261111/submit-manifest.json",
+    "build_config_sha256": "3bca31129b792b2352a029bbdbfda322ee5c15407efa1e45648e23def53509ef",
+    "build_job_id": "1096527"
+  },
+  "validation": {
+    "binary": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/measurement/EXP-131-official-full-performance-20261101/fft_test_1d",
+    "binary_sha256": "7cbba89304c6bd256023aca9fcdc370db9fd0d078e69b5b7c018a8389882f202",
+    "identity_binary": "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/measurement/EXP-131-official-full-performance-20261101/device_identity",
+    "identity_binary_sha256": "c210e3db10d95706ffd328bdbfbbfc5e74d7beb8dad92716d86df6c6991e9a08",
+    "profile": "exp137-odd-inverse-cc-numerical-path",
+    "matrix": "/public/home/zhangkewei/zr/experiments/EXP-137/records/tasks-20261111/validation-cases.json",
+    "matrix_sha256": "722ee48af20b63eb168a6d38ce1ed3dff092f20ac0673c6362ecfd88cd7b1a51",
+    "case_count": 10,
+    "build_job_id": "1096527",
+    "dependency_manifest": "/public/home/zhangkewei/zr/experiments/EXP-137/records/tasks-20261111/validation-dependencies.json",
+    "dependency_manifest_sha256": "675a8328b20426a27a34497440820765cabb862d404a9373cd19f83ba0d952f5"
+  },
+  "post_build_validation": {
+    "script": "/public/home/zhangkewei/zr/experiments/EXP-137/scripts/validate_odd_inverse_cc.py",
+    "sha256": "a3be6668916d30380388356692fbe64e62c1ad1e4acb4d15155f1a553050f0be",
+    "inputs": [
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-137/records/tasks-20261111/validation-cases.json",
+        "sha256": "722ee48af20b63eb168a6d38ce1ed3dff092f20ac0673c6362ecfd88cd7b1a51"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-137/records/tasks-20261111/validation-dependencies.json",
+        "sha256": "675a8328b20426a27a34497440820765cabb862d404a9373cd19f83ba0d952f5"
+      }
+    ]
+  }
+}

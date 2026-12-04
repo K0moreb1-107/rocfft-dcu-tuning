@@ -1,0 +1,65 @@
+{
+  "experiment": "EXP-133",
+  "branch": "exp-133-trtrt-real-fusion",
+  "production_commit": "cf3482fa8a44c9e667c20023dd6ad9617b8d5f1c",
+  "base_checkpoint": "04719c7a174579d1b6d3e0f541d529a204c175bc",
+  "jobs": {
+    "build": {
+      "job": "1027884",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-real-build-20261103"
+    },
+    "validate": {
+      "job": "1027958",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-real-validate-20261103"
+    },
+    "performance": {
+      "job": "1027963",
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-133/runs/EXP-133-trtrt-real-queue-20261103"
+    }
+  },
+  "dependencies": {
+    "validate": "afterok:1027884",
+    "performance": "afterok:1027958"
+  },
+  "build_identity": {
+    "source_commit": "32259fdd684a66fb570e7a6826ed214f3e02a98f",
+    "library_sha256": "f9873ad7b0299cfe4df28f01ecbb56dd64329ca26de4e55e0847345741826723"
+  },
+  "reference": {
+    "experiment": "EXP-132",
+    "source_commit": "25d77144101d94a09d567a8ee8568f3f864b960f",
+    "library_sha256": "74f988849848568abf2f335d1e48217e1e7371edb037b9f01d30fa9ff23de8d2",
+    "registry_id": "EXP-132-register-exchange-validated-1019356",
+    "rebuild": false
+  },
+  "validation": {
+    "trtrt_combinations": 50,
+    "regression_combinations": 3,
+    "checks": [
+      "numerical strict <1e-9",
+      "actual fused dispatch",
+      "same native complex geometry and tuning versus EXP132"
+    ],
+    "device_result": "PASS: 53 numerical/path cases, including 50 compact TRTRT fused combinations with unchanged native geometry/tuning"
+  },
+  "performance": {
+    "N_count": 25,
+    "direction_count": 2,
+    "arms": 2,
+    "processes": 100,
+    "warmups": 10,
+    "timed_events_per_process": 30,
+    "formal_samples": 3000,
+    "statistic": "median",
+    "protocol": "FFT-event-cufft261012-single-v3",
+    "result": "PASS data audit: 100 processes, 3000 samples; performance regressions retained"
+  },
+  "host_evidence": {
+    "generated_and_offline_compiled_kernels": 144,
+    "emitted_transpose_stage_comparisons": 864,
+    "small_full_DFT_comparisons": 108,
+    "validation_script_tests": 11
+  },
+  "submission_policy": "Stop after this receipt; user will request result checks. No timer, stable promotion or push.",
+  "result_review": "experiments/EXP-133/records/results-1027963/result-review.json"
+}

@@ -1,0 +1,20 @@
+{
+  "syntax": true,
+  "historical_RTC_cases": 10,
+  "radices": [
+    5,
+    10,
+    11,
+    13,
+    17
+  ],
+  "directions": [
+    "Fwd",
+    "Inv"
+  ],
+  "negative_checks": [
+    "modified expected function body rejected",
+    "embedded definition without actual call rejected"
+  ],
+  "script_sha256": "a1f7e710f7a62fb3f544ddf26576c8e64eb6a15809e590ccb7146f37c5688f2e"
+}

@@ -35,3 +35,7 @@ __pycache__/
 /logs/historical/legacy-root/
 /results/diagnostics/
 /tools/workspace_manager/__pycache__/
+
+# Large local benchmark reference datasets (metadata manifests stay tracked)
+/results/reference/official_rocm722/gfx936/official_1d_v4_10_20.csv
+/results/reference/a100/test_fft_261201/

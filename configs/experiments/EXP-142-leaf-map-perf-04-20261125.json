@@ -1,0 +1,857 @@
+{
+  "schema_version": 1,
+  "policy": "FFT-event-cufft261012-single-v3",
+  "timing_source_sha256": "b28fe276cf55c917c621820da9d0686289936434edbbb8bb25c40f89d28af771",
+  "timing_support_sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6",
+  "timing_warmups": 10,
+  "event_iterations": 30,
+  "gpu_arch": "gfx936",
+  "a100_reference": {
+    "dataset": "test_fft_261012",
+    "manifest": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/manifest.json",
+    "manifest_sha256": "9ff261260c8b8a3f96baff9746c962e7a10a07bbed3b417e8176a8564d208c5c",
+    "median_table": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/medians.csv",
+    "median_table_sha256": "4153c23ffd6c59328a813360180ea77c3594f62d7489ecc60d193ad117e645b6",
+    "source": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/test_fft/src/fft_test_1d.cu",
+    "source_sha256": "f48f52127a94e682da854cb4036ffbbaf150bd2de18753c3f0c8f426916e6f35",
+    "warmups": 10,
+    "event_iterations": 30,
+    "input_pattern": "linear_index_real_imaginary_zero",
+    "comparison": "cross_device_reference",
+    "source_binary_correspondence_verified": false
+  },
+  "experiment": "EXP-142",
+  "candidate_branch": "exp-142-pingpong-streaming",
+  "run_id": "EXP-142-leaf-map-perf-04-20261125",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "02:00:00"
+  },
+  "cases": [
+    {
+      "N": 1925,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 204000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 224640,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 262395,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 312375,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 340340,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 357000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 392700,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 416500,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 455175,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 515865,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 595000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 657475,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 696150,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 733040,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 788970,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 824670,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 874650,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1031730,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 1375640,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 1714314,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 2033647,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 2562175,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 2823576,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 3128125,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 3274425,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 3378375,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 3486252,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 3565485,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 3622080,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 3705625,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 3764768,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 3822000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 3894275,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 3932838,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 4000066,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 4057690,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4123350,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4200000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 4241160,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4306120,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4390400,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 4501875,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 4621925,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 4679675,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4764375,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 4815720,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 4891425,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 5012280,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5140800,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5250987,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 5370300,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5488560,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5616000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5707520,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5783400,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5877648,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5942475,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 6050520,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 6122550,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 6205680,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 6288975,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 6381375,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 6479550,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 6552000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 6624800,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 6734805,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 6795360,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 6872250,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 6930560,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 7001316,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7058940,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 7134400,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7199500,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 7244160,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 7303842,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 7363125,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 7411250,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 7464960,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 7526400,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 7584759,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 7632779,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 7700000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 7764834,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 7803250,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 7865676,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 7919450,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 7959315,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8017625,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 8081766,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8134588,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8190000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8281000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 8326668,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8403500,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8451520,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 8489936,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 8568000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8612240,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8663200,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 8758750,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8845200,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 8910720,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8985600,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 9020557,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 9084075,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 9147600,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 9219840,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 9274720,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 9335088,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 9363900,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 9434880,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 9528750,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 9604000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 9634625,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 9720000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 9782850,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 9834496,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 9922500,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 10000165,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10098000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10187100,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10262560,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10368000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10435040,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 10501920,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10575360,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 10647000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10735725,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 10795680,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 10886400,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 10967040,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 11061050,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 11119680,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 11226600,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 11309760,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 11383680,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 11453750,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 11531520,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 11620840,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 11673662,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 11760000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 11798514,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 11879175,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 12000198,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 12073600,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 12130560,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 12240000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 12320000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 12370050,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 12450900,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 12544000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 12605250,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 12700800,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 12782924,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 12852000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 12941390,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 13009920,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 13109040,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 13171200,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 13230000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 13311144,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 13445600,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 13500000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 13608000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 13733720,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 13796146,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 13877780,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 13983424,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 14045850,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14201915,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14268800,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14367584,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 14414400,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 14526050,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14601600,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14674275,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 14751744,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14823774,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14929920,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 15006250,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 15126300,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 15212736,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 15331680,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 15428826,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 15529668,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 15606500,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 15714545,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 15765750,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 15876000,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 15970500,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 16052400,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 16134720,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 16230240,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 16304750,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 16470860,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 16548480,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 16632000,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 16731000,
+      "func": "z2d_1d"
+    }
+  ],
+  "case_scope": "DP 1D batch=1 out-of-place, default planning. Complete previous confirmed VGPR/SGPR spill set, batch 4/16 of a size-interleaved partition.",
+  "comparison_kind": "EXP142_leaf_solution_map_spill_inventory",
+  "comparison_description": "EXP142 v3 31657aab against the archived EXP141 source and official ROCm 7.2.2. Includes every confirmed DP spill direction from the census and proven earlier small cases.",
+  "arms": {
+    "official": {
+      "registry_id": "install-exp096-official"
+    },
+    "candidate": {
+      "build_record": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-build-20261125/build-provenance.json"
+    },
+    "previous": {
+      "install": "/public/home/zhangkewei/zr/experiments/EXP-142/artifacts/install/EXP-142-parent-42f77689-20261124",
+      "source_repo": "/public/home/zhangkewei/zr",
+      "source_commit": "b08276e89869e44e8606d689a01efa62e579414a",
+      "source_state": "{\"commit\": \"b08276e89869e44e8606d689a01efa62e579414a\", \"repo\": \"/public/home/zhangkewei/zr\", \"requested_commit\": \"42f776897da1bca32beb8e8e493fd6a2ccbf3c32\", \"source\": \"/public/home/zhangkewei/zr/experiments/EXP-142/artifacts/source/EXP-142-parent-42f77689-20261124\", \"source_status\": \"not checked by user policy\", \"task_input_sha256\": {\"/public/home/zhangkewei/zr/jobs/workspace_task.slurm\": \"a96f676dc98502aafe3d78f0f4533833d195e6e7aafe0bd797491489d9c2009d\", \"/public/home/zhangkewei/zr/manage.py\": \"e45dea313a931a10575d57684568a5ee0629c95da1272442274674b04457a223\", \"/public/home/zhangkewei/zr/tools/fft_measurement/common.py\": \"9364629fa1672d923f0f542e0f4a3b54d0845b2a4923ab00fc3b4ecd8e2c9978\", \"/public/home/zhangkewei/zr/tools/workspace_manager/__init__.py\": \"2159044b06526336a64fcc63c6f2e2a45336f1915fef1468d2949d7a3e243430\", \"/public/home/zhangkewei/zr/tools/workspace_manager/deferred.py\": \"ed8f26b32f78a49144468eb9f62759f4fe4e18ae8df5ebf0723a41924f8dd19f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/diagnostics.py\": \"dff3fd98e889b5ce426a6b931b3297b902f8019630ee197871fa3b6319bea77a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/manager.py\": \"c16a83799c21bc5008588e072513dad87761bdb767f34734473332ec2fb4bde4\", \"/public/home/zhangkewei/zr/tools/workspace_manager/pending_build_validation.py\": \"116d6ef1fce5ac06490e299dc8391015150ba79ad7c2083445d37012aa296a0a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/revalidate.py\": \"8eb32c869950833637bce01bac1567e041e1df3af9f5a195e4147c5f697508f2\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_cc_diagnostic_runner.py\": \"5d3585c63d5b6e3b240c1f6be473cc80edd21d21f341c38b73395981bdfbb9a3\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_diagnostics.py\": \"dd95d3dcf71e0cc7518d6ccc16068e68af4e946d6ac3c59c4bcb66b330385fed\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_dual_revalidate.py\": \"1c9b60a2bec2ac7b6571a33fc1b0b1969dcb8274ec2a49036bc01a164b89229c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_job_gpu_step.py\": \"db176605f6bfa59f4b2d6bbda8df870ac89c29338ca4b006352b32827b884781\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_manager.py\": \"1686cd8b530bdf6d953d33ec8f0cc4e699483ba4f8d69784346f14d8c7252c1c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_build_validation.py\": \"922169d078998501318319560221c2821dfb8016f0a83e85578838d1b46cb812\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_reference.py\": \"e3eaa683910c69db878755633aeae5670da3c1f6bcd23bf21a87dede83125274\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_reference_only_revalidate.py\": \"32a7c928f95abacd506ba21bca926bb8da83a9076fecf92745e3ea750ddd1359\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_revalidate.py\": \"a70264119ccd7b0c96d8167913954b37175ddce887030f9d092ccb79f6475e77\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_source_identity.py\": \"b2785a1750c03e2fd9ef72797e7de89cd32df5f1f9322696d03e3d0adff1863f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_validation_resume.py\": \"94a5097a6178fc9f50e1910b1f1097658ced1ce0d538fe3c713004ed3e2b1460\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_finish.py\": \"2f16de0901d8f5a132516de07d46d50311b3424e4817d03edd7f2cc92b3c71f0\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_resume.py\": \"764768d342bbd1b342f789e4585273ef69a3df55879652e3cdd32e50c4bcc6f5\"}, \"tracked_state\": \"not checked by user policy\"}",
+      "library_sha256": "c85db48397698dfc711125b6772074b10a97120a754455fecfee3f9c70e52443",
+      "build_provenance": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-parent-42f77689-20261124/build-provenance.json"
+    }
+  },
+  "arm_labels": {
+    "official": "官方 rocFFT",
+    "previous": "EXP141 父版本 42f77689",
+    "candidate": "EXP142 v3 31657aab"
+  },
+  "source_reference_archive": "/public/home/zhangkewei/zr/experiments/EXP-142/records/prebuild-20261124/EXP-142-parent-42f77689-20261124-source.json",
+  "acceptance": "Keep every registered spill case and all 30 synchronized event samples per arm. Compare medians within each exclusive GPU allocation."
+}

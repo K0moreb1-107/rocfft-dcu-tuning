@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "method": "manager pending_build_validation.measurement_preview with a symbolic unbuilt candidate; no submission.",
+  "registry_id": "EXP-132-register-exchange-validated-1019356",
+  "global_aliases_unchanged": true,
+  "stable_source_unchanged": true,
+  "reference_sha256": "74f988849848568abf2f335d1e48217e1e7371edb037b9f01d30fa9ff23de8d2",
+  "cases": 50,
+  "processes": 100,
+  "formal_samples": 3000,
+  "reference_count": 1,
+  "pending_candidate_library_sha256": null,
+  "performance_config_sha256": "1b8c876e89987d58ef5018453a711904aef19059b7b3d0aa2ff1e016d356921c",
+  "coverage_sha256": "caca9b5b418b21ece9891568e39a111a30180af4aa60aadf1c2732949113c984",
+  "queue_submission_status": "Template only; replace validation_job_id and dependency from actual receipt before CLI preview/submission."
+}

@@ -815,21 +815,16 @@ ComputeScheme
         }
     }
 
-    constexpr size_t legacy_block_compute_map_threshold = 524288;
-    size_t            divLength1                         = 1;
-    bool              failed                             = false;
+    size_t divLength1 = 1;
+    bool   failed     = false;
 
     if(IsPo2(nodeData.length[0])) // multiple kernels involving transpose
     {
         const auto& lengthMap = nodeData.precision == rocfft_precision_double
                                     ? map1DLengthDouble
                                     : map1DLengthSingle;
-        const auto it = lengthMap.find(nodeData.length[0]);
-        const bool mapped = (nodeData.precision == rocfft_precision_single
-                             || nodeData.precision == rocfft_precision_half
-                             || nodeData.precision == rocfft_precision_double)
-                            && it != lengthMap.end();
-        const size_t divisor = mapped ? it->second : 0;
+        const auto   it      = lengthMap.find(nodeData.length[0]);
+        const size_t divisor = it != lengthMap.end() ? it->second : 0;
         if(divisor && nodeData.length[0] % divisor == 0
            && pool.has_SBCC_kernel(divisor, nodeData.precision)
            && pool.has_SBRC_kernel(nodeData.length[0] / divisor, nodeData.precision))
@@ -847,17 +842,9 @@ ComputeScheme
                 scheme = CS_L1D_CC;
             }
         }
-        else if(!mapped && nodeData.length[0] <= legacy_block_compute_map_threshold)
-        {
-            // Preserve the legacy missing-map failure in the old block range.
-            // A mapped pair that fails the LDS-aware kernel checks still falls
-            // through to the TRTRT fallback below.
-            scheme = CS_L1D_CC;
-            failed = true;
-        }
         else
         {
-            // get largest pow2 1D length
+            // Use a transpose-based plan when the block decomposition is unavailable.
             auto largest = pool.get_largest_pow2_length(nodeData.precision);
 
             // need to ignore len 1, or we're going into a infinity decompostion loop
@@ -951,7 +938,7 @@ ComputeScheme
 
     if(failed)
     {
-        // can't find the length in map1DLengthSingle/Double.
+        // No supported decomposition was found.
         PrintFailInfo(nodeData.precision, nodeData.length[0], scheme);
         return CS_NONE;
     }

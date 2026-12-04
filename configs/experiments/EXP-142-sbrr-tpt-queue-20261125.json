@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-142",
+  "gpu_arch": "gfx936",
+  "run_id": "EXP-142-sbrr-tpt-queue-20261125",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "01:30:00",
+    "dependency": "afterok:1212016"
+  },
+  "revalidated_measurement": {
+    "validation_config": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-sbrr-tpt-validate-20261125/submit-manifest.json",
+    "validation_job_id": "1212016",
+    "validation_arm": "candidate",
+    "measurement_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-sbrr-tpt-performance-20261125.json",
+    "measurement_config_sha256": "7d938669a27c93274a61be094ab6ab17060bb4079aab29f0d3478a3adf058d79"
+  }
+}

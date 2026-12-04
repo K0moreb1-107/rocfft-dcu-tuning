@@ -1,0 +1,27 @@
+{
+  "complete": true,
+  "script_sha256": "76c85fd88350c58b0fc2c6a26953bbacf584fb344a7d9974e533f9313b9c7751",
+  "loaded_archived_trace_cases": 4,
+  "historical_pmc_parsers": [
+    {
+      "mode": "general",
+      "file": "/public/home/zhangkewei/zr/experiments/EXP-128/runs/EXP-128-cc-v5-regression-diagnostic-20261027/pmc/0000_65856_z2d_1d_candidate_general_original/counter.txt",
+      "sha256": "3f26bd1517d6e0ff981e3218b54fc95ff422c5532cea4d70b5c93152f39ee0fc",
+      "matched_windows": 30
+    },
+    {
+      "mode": "read",
+      "file": "/public/home/zhangkewei/zr/experiments/EXP-128/runs/EXP-128-cc-v5-regression-diagnostic-20261027/pmc/0000_65856_z2d_1d_candidate_read_original/counter.txt",
+      "sha256": "a6f4ab003bc835c674536aa622267fd202fe7e5d8d0e89d1344e6d6019709ba4",
+      "matched_windows": 30
+    },
+    {
+      "mode": "write",
+      "file": "/public/home/zhangkewei/zr/experiments/EXP-128/runs/EXP-128-cc-v5-regression-diagnostic-20261027/pmc/0000_65856_z2d_1d_candidate_write_original/counter.txt",
+      "sha256": "240b736843325b77d51ffe632132d20d21046fbc2f7b3187ba8eb9ae1ae7a775",
+      "matched_windows": 30
+    }
+  ],
+  "profiler_help_exit_code": 0,
+  "free_bytes": 271691284480
+}

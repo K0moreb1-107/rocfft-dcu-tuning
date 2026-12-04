@@ -25,6 +25,8 @@
 #include "fuse_shim.h"
 #include "node_factory.h"
 #include "repo.h"
+#include "rtc_stockham_kernel.h"
+#include "solution_map.h"
 #include "tuning_helper.h"
 #include <numeric>
 
@@ -893,6 +895,49 @@ void CRT1DNode::AssignParams_internal()
 /*****************************************************
  * CS_KERNEL_STOCKHAM  *
  *****************************************************/
+FFTKernel Stockham1DNode::GetKernel() const
+{
+    return tuned_kernel ? *tuned_kernel : LeafNode::GetKernel();
+}
+
+void Stockham1DNode::ApplyTunedKernel()
+{
+    // Fused layouts can depend on block geometry while building the tree.
+    if(specified_key || ebtype != EmbeddedType::NONE || real_io.role != RealBlockRole::None
+       || fuseBlue != BFT_NONE || large1D)
+        return;
+
+    auto generator = RTCKernelStockham::generate_from_node(*this, deviceProp.gcnArchName, false);
+    if(!generator.valid())
+        return;
+
+    const ProblemKey problem(get_arch_name(deviceProp), generator.generate_name());
+    auto&            solutions = solution_map::get_solution_map();
+    if(!solutions.has_solution_node(problem))
+        return;
+
+    const auto& solution = solutions.get_solution_node(problem);
+    const auto& key      = solution.kernel_key;
+    if(solution.sol_node_type != SOL_KERNEL_ONLY || key.scheme != scheme
+       || key.precision != precision || key.lengths[0] != length[0])
+        return;
+
+    const auto& config = key.kernel_config;
+    const auto  tpt    = config.threads_per_transform[0];
+    const auto  wgs    = config.workgroup_size;
+    if(tpt <= 0 || config.threads_per_transform[1] != 0 || wgs <= 0
+       || wgs > deviceProp.maxThreadsPerBlock || wgs % tpt != 0
+       || static_cast<unsigned int>(wgs / tpt) != config.transforms_per_block)
+        return;
+
+    auto kernel                  = LeafNode::GetKernel();
+    kernel.threads_per_transform = config.threads_per_transform;
+    kernel.transforms_per_block  = config.transforms_per_block;
+    kernel.workgroup_size        = config.workgroup_size;
+    if(kernel.get_kernel_config() == config)
+        tuned_kernel = std::move(kernel);
+}
+
 void Stockham1DNode::SetupGridParam_internal(GridParam& gp)
 {
     // get working group size and number of transforms
@@ -989,9 +1034,7 @@ bool SBCCNode::KernelCheck(std::vector<FMKey>& kernel_keys)
     if(large1D > 0)
     {
         auto kernel    = GetKernel();
-        // Three small-table steps cover at most 64^3. Larger transforms
-        // use the existing base-8 table for every SBCC role.
-        largeTwd3Steps = kernel.use_3steps_large_twd && large1D <= (size_t(1) << 18);
+        largeTwd3Steps = kernel.use_3steps_for_length(large1D);
         get_large_twd_base_steps(large1D, largeTwd3Steps, largeTwdBase, ltwdSteps);
     }
 

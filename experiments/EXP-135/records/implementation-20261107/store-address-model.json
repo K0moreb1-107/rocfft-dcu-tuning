@@ -1,0 +1,198 @@
+{
+  "method": "64 lanes, 64-byte address segments, aligned base; deduplicate per scalar store and wave; not hardware requests",
+  "fewer": 38,
+  "equal": 0,
+  "more": 0,
+  "cases": [
+    {
+      "N": 65824,
+      "segments_exp133": 24684,
+      "segments_exp135": 16940
+    },
+    {
+      "N": 67228,
+      "segments_exp133": 55439,
+      "segments_exp135": 21121
+    },
+    {
+      "N": 71500,
+      "segments_exp133": 34066,
+      "segments_exp135": 22116
+    },
+    {
+      "N": 74880,
+      "segments_exp133": 25824,
+      "segments_exp135": 17760
+    },
+    {
+      "N": 81634,
+      "segments_exp133": 67277,
+      "segments_exp135": 25480
+    },
+    {
+      "N": 85536,
+      "segments_exp133": 53448,
+      "segments_exp135": 22494
+    },
+    {
+      "N": 93636,
+      "segments_exp133": 35437,
+      "segments_exp135": 24532
+    },
+    {
+      "N": 133280,
+      "segments_exp133": 49980,
+      "segments_exp135": 34357
+    },
+    {
+      "N": 135252,
+      "segments_exp133": 50754,
+      "segments_exp135": 35114
+    },
+    {
+      "N": 161280,
+      "segments_exp133": 76608,
+      "segments_exp135": 49560
+    },
+    {
+      "N": 161568,
+      "segments_exp133": 100980,
+      "segments_exp135": 41888
+    },
+    {
+      "N": 176256,
+      "segments_exp133": 110160,
+      "segments_exp135": 46008
+    },
+    {
+      "N": 240570,
+      "segments_exp133": 135675,
+      "segments_exp135": 83209
+    },
+    {
+      "N": 244800,
+      "segments_exp133": 232560,
+      "segments_exp135": 61200
+    },
+    {
+      "N": 269280,
+      "segments_exp133": 256956,
+      "segments_exp135": 84420
+    },
+    {
+      "N": 270336,
+      "segments_exp133": 135168,
+      "segments_exp135": 67584
+    },
+    {
+      "N": 294912,
+      "segments_exp133": 147456,
+      "segments_exp135": 73728
+    },
+    {
+      "N": 297432,
+      "segments_exp133": 245322,
+      "segments_exp135": 92106
+    },
+    {
+      "N": 326700,
+      "segments_exp133": 184057,
+      "segments_exp135": 112500
+    },
+    {
+      "N": 343332,
+      "segments_exp133": 283248,
+      "segments_exp135": 106574
+    },
+    {
+      "N": 400554,
+      "segments_exp133": 330599,
+      "segments_exp135": 124856
+    },
+    {
+      "N": 431970,
+      "segments_exp133": 356375,
+      "segments_exp135": 134038
+    },
+    {
+      "N": 567000,
+      "segments_exp133": 492726,
+      "segments_exp135": 195615
+    },
+    {
+      "N": 589560,
+      "segments_exp133": 368088,
+      "segments_exp135": 153782
+    },
+    {
+      "N": 676260,
+      "segments_exp133": 422597,
+      "segments_exp135": 176848
+    },
+    {
+      "N": 1188946,
+      "segments_exp133": 445999,
+      "segments_exp135": 306055
+    },
+    {
+      "N": 1392640,
+      "segments_exp133": 1392640,
+      "segments_exp135": 348160
+    },
+    {
+      "N": 1405118,
+      "segments_exp133": 527137,
+      "segments_exp135": 361995
+    },
+    {
+      "N": 1572864,
+      "segments_exp133": 1572864,
+      "segments_exp135": 393216
+    },
+    {
+      "N": 1660594,
+      "segments_exp133": 622795,
+      "segments_exp135": 427665
+    },
+    {
+      "N": 1835008,
+      "segments_exp133": 1835008,
+      "segments_exp135": 458752
+    },
+    {
+      "N": 1837462,
+      "segments_exp133": 689410,
+      "segments_exp135": 473306
+    },
+    {
+      "N": 2129920,
+      "segments_exp133": 2129920,
+      "segments_exp135": 532480
+    },
+    {
+      "N": 2171546,
+      "segments_exp133": 814619,
+      "segments_exp135": 559006
+    },
+    {
+      "N": 2377892,
+      "segments_exp133": 1486085,
+      "segments_exp135": 620342
+    },
+    {
+      "N": 2839714,
+      "segments_exp133": 1065037,
+      "segments_exp135": 730885
+    },
+    {
+      "N": 4343092,
+      "segments_exp133": 2714578,
+      "segments_exp135": 1133049
+    },
+    {
+      "N": 4941258,
+      "segments_exp133": 4076532,
+      "segments_exp135": 1535551
+    }
+  ]
+}

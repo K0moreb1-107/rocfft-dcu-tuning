@@ -567,7 +567,10 @@ struct StockhamKernelRC : public StockhamKernel
                                      + ((thread_id + t) / length) * stride_load_in;
                 Expression lds_idx
                     = ((thread_id + t) % length) * 1 + ((thread_id + t) / length) * stride_lds;
-                Expression pred = (thread_id + t) < (length * transforms_per_block);
+                Expression pred
+                    = (thread_id + t)
+                      < (length
+                         * Parens{len_along_block - tile_index_in_plane * transforms_per_block});
                 if(direct_to_from_reg)
                     lds_idx = Ternary{
                         lds_linear,

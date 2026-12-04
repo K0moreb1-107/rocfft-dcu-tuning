@@ -24,6 +24,7 @@
 #include "load_store_ops.h"
 #include "rocfft/rocfft.h"
 #include "rtc_kernel.h"
+#include "real_block_io.h"
 
 #include "../device/kernels/common.h"
 
@@ -43,6 +44,7 @@ struct TransposeSpecs
     std::optional<LoadOps>  loadOps;
     std::optional<StoreOps> storeOps;
     bool                    grid3D;
+    RealBlockIO             real_io;
 };
 
 // generate name for RTC transpose kernel

@@ -1,0 +1,323 @@
+{
+  "experiment": "EXP-131",
+  "measurement_job": "1011530",
+  "radix_groups": [
+    {
+      "radix": 11,
+      "direction": "z2d",
+      "count": 40,
+      "min_N": 67760,
+      "max_N": 2725888,
+      "below_one": 2,
+      "files": [
+        "radix_11_z2d.png",
+        "radix_11_z2d.svg",
+        "radix_11_z2d.csv"
+      ]
+    },
+    {
+      "radix": 11,
+      "direction": "d2z",
+      "count": 40,
+      "min_N": 67760,
+      "max_N": 2725888,
+      "below_one": 2,
+      "files": [
+        "radix_11_d2z.png",
+        "radix_11_d2z.svg",
+        "radix_11_d2z.csv"
+      ]
+    },
+    {
+      "radix": 17,
+      "direction": "z2d",
+      "count": 22,
+      "min_N": 69938,
+      "max_N": 769318,
+      "below_one": 2,
+      "files": [
+        "radix_17_z2d.png",
+        "radix_17_z2d.svg",
+        "radix_17_z2d.csv"
+      ]
+    },
+    {
+      "radix": 17,
+      "direction": "d2z",
+      "count": 22,
+      "min_N": 69938,
+      "max_N": 769318,
+      "below_one": 0,
+      "files": [
+        "radix_17_d2z.png",
+        "radix_17_d2z.svg",
+        "radix_17_d2z.csv"
+      ]
+    },
+    {
+      "radix": 13,
+      "direction": "z2d",
+      "count": 29,
+      "min_N": 67600,
+      "max_N": 553696,
+      "below_one": 1,
+      "files": [
+        "radix_13_z2d.png",
+        "radix_13_z2d.svg",
+        "radix_13_z2d.csv"
+      ]
+    },
+    {
+      "radix": 13,
+      "direction": "d2z",
+      "count": 29,
+      "min_N": 67600,
+      "max_N": 553696,
+      "below_one": 0,
+      "files": [
+        "radix_13_d2z.png",
+        "radix_13_d2z.svg",
+        "radix_13_d2z.csv"
+      ]
+    },
+    {
+      "radix": 5,
+      "direction": "z2d",
+      "count": 76,
+      "min_N": 67200,
+      "max_N": 1280000,
+      "below_one": 11,
+      "files": [
+        "radix_5_z2d.png",
+        "radix_5_z2d.svg",
+        "radix_5_z2d.csv"
+      ]
+    },
+    {
+      "radix": 5,
+      "direction": "d2z",
+      "count": 76,
+      "min_N": 67200,
+      "max_N": 1280000,
+      "below_one": 19,
+      "files": [
+        "radix_5_d2z.png",
+        "radix_5_d2z.svg",
+        "radix_5_d2z.csv"
+      ]
+    },
+    {
+      "radix": 10,
+      "direction": "z2d",
+      "count": 14,
+      "min_N": 75000,
+      "max_N": 425920,
+      "below_one": 1,
+      "files": [
+        "radix_10_z2d.png",
+        "radix_10_z2d.svg",
+        "radix_10_z2d.csv"
+      ]
+    },
+    {
+      "radix": 10,
+      "direction": "d2z",
+      "count": 14,
+      "min_N": 75000,
+      "max_N": 425920,
+      "below_one": 7,
+      "files": [
+        "radix_10_d2z.png",
+        "radix_10_d2z.svg",
+        "radix_10_d2z.csv"
+      ]
+    }
+  ],
+  "plot_count": 10,
+  "N_scale": "log",
+  "speedup": "median(EXP129)/median(EXP131)",
+  "x_range": [
+    62000,
+    2900000
+  ],
+  "y_range": [
+    0.9,
+    1.36
+  ],
+  "source": {
+    "summary": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-performance-20261101/summary.json",
+      "sha256": "8bc8e0777ec6b8a7219ab6ebb02c33919a2999bf8fb44de93166359655bf8d3b"
+    },
+    "geometry": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-130/records/next-directions-20261101/geometry-model.json",
+      "sha256": "f98fe50577ca93f348dcf8df9f3c1980a4656d11c4ea4d2de82d69ca686db9ae"
+    },
+    "function_pool": {
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_0.cpp": "28c5ba1d263975036c7b95f0e45258b60e95fd2d7bf2dd9976accd74ce855702",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_1.cpp": "8f2c8a95d9fd2ae025f0b2ee132da7824c3da0f9ef2104e537e2b471c911e6a5",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_2.cpp": "3421049e4576e7750c3e77005b7e16205de7075ec375795a4b33192abc0bd785",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_3.cpp": "e7f37ac84dfd043eff7805eea890570d04b4ecf941ca3a19f3ce054f3d3af6a5",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_4.cpp": "0fa874aa09f92a9b10a1f2e951e02f3a903f1d4254a00577d331fc4eda105849",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_5.cpp": "9ee4d9a479caff65acc637395fe33e168b2d8117fee61c44ca67684e6aa13cd9",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_6.cpp": "1d4fa692d3d8b64b3cf665fe40304f4f51fc3510fa023ffb4bab2e8d50a45deb",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool_init_7.cpp": "6b6cadcfddb497d9378e6875cde9679f9ab7218781a5913ebc8e8e4dfa4c8ee7",
+      "/public/home/zhangkewei/zr/experiments/EXP-131/artifacts/build/EXP-131-radix-arithmetic-20261101/library/src/device/function_pool.cpp": "70ca45ba26e7ab6ef330e945dece33afbff8bdbb3a53011a6cc155c3e561454b"
+    },
+    "built_source_commit": "9521bf68cd83134abbeb2d250ff5e3f486ed784d",
+    "library_sha256": {
+      "previous": "974f5a4f1acfd471b751849277a8a949b2c4e59466b907ea9078ee4fb65ae0b3",
+      "candidate": "becb5b9d4ecac74e010cb4a1d68477a3d4ac3fab086d8a6d21d9419421350ab2"
+    }
+  },
+  "files": {
+    "radix_11_z2d.png": {
+      "bytes": 225586,
+      "sha256": "d888b78ddf5b866ca6629724b1782a23081f4f988719872ac33669761fc856f2"
+    },
+    "radix_11_z2d.svg": {
+      "bytes": 52131,
+      "sha256": "d2ec2ee589735792dd942a5cf1f1813db52ffeda5af56a8bac57335da6850dba"
+    },
+    "radix_11_z2d.csv": {
+      "bytes": 4968,
+      "sha256": "c913a6267c66e02b6011d09948796a2b7ea8cc1a94c6dca2b40a04b5951f9bb7"
+    },
+    "radix_11_d2z.png": {
+      "bytes": 224928,
+      "sha256": "e5f7599cbed9cb26d1607a890918a08e6e6691a7a6297e676edbc69bf33028d5"
+    },
+    "radix_11_d2z.svg": {
+      "bytes": 52131,
+      "sha256": "05cb62c52b348977e8e1421157b702e893675dd8f8582dd80d5754b15cb2d3e1"
+    },
+    "radix_11_d2z.csv": {
+      "bytes": 4977,
+      "sha256": "1c28a23c9adb0576c3c4ed12d3bce2ed96677f917a723fbee38a62f7fdb5cbac"
+    },
+    "radix_17_z2d.png": {
+      "bytes": 207151,
+      "sha256": "4dc0105c8ea10c758ecdc74788e7ad2155fd7837b936c748e37f6a3699a7ae6d"
+    },
+    "radix_17_z2d.svg": {
+      "bytes": 38304,
+      "sha256": "673fbbb95693a89a3760cae95f4263fddb5a16bab35a73a7eb19b8cff53499c0"
+    },
+    "radix_17_z2d.csv": {
+      "bytes": 2712,
+      "sha256": "5ea9d64210444686dec2abd79fd667452bef9840a3fe30f45bb5da3fc09fa0ff"
+    },
+    "radix_17_d2z.png": {
+      "bytes": 205971,
+      "sha256": "9a28541950e8853de70e95a887aa618952942b154f32c1802c961f65b9089a5a"
+    },
+    "radix_17_d2z.svg": {
+      "bytes": 35868,
+      "sha256": "11b2f64c71f41384bdd167f949b79d7c788a28ab9d9361633998f741b1a1df10"
+    },
+    "radix_17_d2z.csv": {
+      "bytes": 2729,
+      "sha256": "24dd177670cc3bb72bf32065dda4a3c9f1c03624f02dbe317929e2953d627072"
+    },
+    "radix_13_z2d.png": {
+      "bytes": 212507,
+      "sha256": "c0d15dfcab88c59c6544fee69b5e9c26a02d553b29e03f44ee6999eceb4b72d5"
+    },
+    "radix_13_z2d.svg": {
+      "bytes": 41152,
+      "sha256": "9a6782148879e87c2c2e3d108fafeccee46daaae230c4af1bf5a7f8621498f5b"
+    },
+    "radix_13_z2d.csv": {
+      "bytes": 3580,
+      "sha256": "9f3a43edac0b251b2f85025dcfc879d8420702d1b5d7be4762c6ce778f065ea4"
+    },
+    "radix_13_d2z.png": {
+      "bytes": 215644,
+      "sha256": "cddc427bc056551ca81ccd28296b99efcd88f148ce87f8eb45fef24511d67cfe"
+    },
+    "radix_13_d2z.svg": {
+      "bytes": 43104,
+      "sha256": "d207285fd2b033e77807f2c9a2f3a9da766c04a1fa743593bbccfdae29971464"
+    },
+    "radix_13_d2z.csv": {
+      "bytes": 3566,
+      "sha256": "98dc78332672149f578d694f03de8239dbe3cc89563a4b0882fcd3d85830202b"
+    },
+    "radix_5_z2d.png": {
+      "bytes": 254955,
+      "sha256": "34a6c4faee237e8e2bbaf4ae070bae0dd89e4fa4ccfb6f7930fa3ddacdd1686f"
+    },
+    "radix_5_z2d.svg": {
+      "bytes": 83849,
+      "sha256": "ea38485f5bda0508f957083121ff4e3f91fe8c54d028e286efa228d4369c746e"
+    },
+    "radix_5_z2d.csv": {
+      "bytes": 9094,
+      "sha256": "4768673f1d2233e29ba29b0f9f39701db50d6e7577170e7df75dc7f4cc46a039"
+    },
+    "radix_5_d2z.png": {
+      "bytes": 255038,
+      "sha256": "1ef213f98e78eaaec0844fd8678019093f7638388886d4cf1a4d4c00641d4e7b"
+    },
+    "radix_5_d2z.svg": {
+      "bytes": 84813,
+      "sha256": "896050ccf9aef81a5c2a29ed11abefc0770ca5ea520e202c40f7d9d85dfe8faa"
+    },
+    "radix_5_d2z.csv": {
+      "bytes": 8949,
+      "sha256": "5b1b6f623c46c0d77360fad7cbfa9da9ae54070a938d17d25ae4b2f29cc3b341"
+    },
+    "radix_10_z2d.png": {
+      "bytes": 199601,
+      "sha256": "b84971fda74e159bdb0bff0e04e40a3d258aea3220965cd2a678a4a87b350540"
+    },
+    "radix_10_z2d.svg": {
+      "bytes": 29706,
+      "sha256": "e047aebe88c21eb63d7fa2f4db3cd3614825e75c20c89ae024130ebb7444995a"
+    },
+    "radix_10_z2d.csv": {
+      "bytes": 1788,
+      "sha256": "79c08cd0cfff60faf9e7aec32351bd7daa7e7f774518f49603c188a3430d7ab9"
+    },
+    "radix_10_d2z.png": {
+      "bytes": 199846,
+      "sha256": "c44f46f0575c163a008556a339cd162c03fb56cdd9f439254ea629d584b73964"
+    },
+    "radix_10_d2z.svg": {
+      "bytes": 30702,
+      "sha256": "f82543eaefa9ae4bf9bba01d734dd0a46c1805a9c232b29a69f512a0b6ab194e"
+    },
+    "radix_10_d2z.csv": {
+      "bytes": 1806,
+      "sha256": "d9c5829427e458ea84a138afe61efe37dc69cc393ea5c5e039171393272f3167"
+    },
+    "plot-data.json": {
+      "bytes": 165135,
+      "sha256": "a8ec1ca627b53e468aabc040dca6f2583f1f4068c2efb7895c02950ee7aa40c3"
+    },
+    "README.md": {
+      "bytes": 1147,
+      "sha256": "36629d451d0fc6b3a593f1c7911574a12d422be361cbb184c66cfc9cf07ff92a"
+    },
+    "index.html": {
+      "bytes": 494828,
+      "sha256": "1249f7e913e0d2ae483ee60f43bb8ec2baea954ba90b00a411e28c0b4a5a8bf5"
+    },
+    "EXP131-radix-scatter-10-pages.pdf": {
+      "bytes": 109494,
+      "sha256": "69876fa438166dbca301e4e5a86ff01042199173eea5b68104500d6392654a54"
+    },
+    "EXP131-radix-scatter-overview.png": {
+      "bytes": 556664,
+      "sha256": "f1f10b80b0b9eec669697075f3f4c0c9adb6a300531160b2c2f19c23848cc72a"
+    },
+    "EXP131-radix-scatter-overview.pdf": {
+      "bytes": 105435,
+      "sha256": "d7656ec7e5fe6a5660665ed989b6505fcbaa5c5afeab10d03c48833947d29ed5"
+    },
+    "render_plots.py": {
+      "bytes": 12434,
+      "sha256": "fc30e4da9bb169fd01c445d7a020169e1002daded892ffb52ba0d3bd4e71e212"
+    }
+  }
+}

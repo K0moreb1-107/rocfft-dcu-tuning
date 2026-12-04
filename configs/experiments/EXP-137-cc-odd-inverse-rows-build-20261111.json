@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-137",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "812615d2f3f7cf5691a839f82513b550eeac87d7",
+  "starting_experiment_commit": "590982854aeb206dc996bcfecec404176a0d96ff",
+  "candidate_branch": "exp-137-cc-odd-inverse-rows",
+  "reference_policy": "Use the completed EXP136 build 1085657 as the timing reference.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-137-cc-odd-inverse-rows-20261111",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "095b808e5d2ffbe0412d9f2b50dc5fd47fd12214",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-137-cc-odd-inverse-rows-build-20261111",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 16,
+    "time_limit": "02:00:00",
+    "exclude": "a01r4n05"
+  },
+  "acceptance": "Standalone build of the odd inverse CC rows. GPU numerical and path validation is submitted separately."
+}

@@ -144,6 +144,12 @@ struct FFTKernel
     {
     }
 
+    // Three small-table steps address at most 64^3 twiddles.
+    bool use_3steps_for_length(size_t length) const
+    {
+        return use_3steps_large_twd && length <= (size_t(1) << 18);
+    }
+
     KernelConfig get_kernel_config() const
     {
         KernelConfig config;

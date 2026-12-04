@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-131",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "842b98916033e212ca9fe0e327381e6d33eb8080",
+  "starting_experiment_commit": "ed2204a1643a617665a01dc0549de1a80d16f7c3",
+  "candidate_branch": "exp-131-radix-arithmetic",
+  "reference_policy": "Reuse the approved EXP129 stable installation.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-131-radix-arithmetic-20261101",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "e479952bebeb24e611f11ef423b2ef2cc91e3bb3",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-131-radix-arithmetic-validate-20261101",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "01:00:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "dependency": "afterok:1011522"
+  },
+  "post_build_validation": {
+    "script": "/public/home/zhangkewei/zr/experiments/EXP-131/scripts/validate_radix_arithmetic.py",
+    "sha256": "a1f7e710f7a62fb3f544ddf26576c8e64eb6a15809e590ccb7146f37c5688f2e",
+    "inputs": [
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-131/records/implementation-20261101/validation-scope.json",
+        "sha256": "47d1cd72591f8e02787984d00292d33431940acfac31688a964b62fae93c61a9"
+      }
+    ]
+  },
+  "validation": {
+    "profile": "exp131-radix-arithmetic-two-checks",
+    "sample_N": [
+      100000,
+      69938,
+      70304,
+      68600,
+      2725888
+    ],
+    "smoke_N": [
+      100000,
+      69938
+    ],
+    "scope": "All five radix directions, radix-5 half-LDS columns, and a three-stage radix-11 row. Strict numerical correctness and actually dispatched submitted functions."
+  },
+  "existing_build_validation": {
+    "build_record": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-build-20261101/build-provenance.json",
+    "evidence_record": "radix-arithmetic-validation.json",
+    "isolated_helpers": true
+  },
+  "pending_build_validation": {
+    "build_config": "/public/home/zhangkewei/zr/experiments/EXP-131/runs/EXP-131-radix-arithmetic-build-20261101/submit-manifest.json",
+    "build_config_sha256": "4756604b536825491bfed2a48ae6efa845f1cdba7941e7a711736be4add10006",
+    "build_job_id": "1011522"
+  },
+  "acceptance": "Strict original DP errors below 1e-9 and the submitted optimized arithmetic in the actual dispatched RTC kernels."
+}

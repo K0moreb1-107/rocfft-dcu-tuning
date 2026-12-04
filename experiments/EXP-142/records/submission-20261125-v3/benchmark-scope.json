@@ -1,0 +1,170 @@
+{
+  "source_commit": "31657aab432851be22a4f9379d101f69d1ea3ef7",
+  "experiment": "EXP-142",
+  "build_job": "1213565",
+  "validation": {
+    "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-validate-20261125.json",
+    "sha256": "f69eb1be644a3703b1c48630a25ea6ad84a4681b292072ef5683bee269beb2dc"
+  },
+  "spill_audit": {
+    "path": "/public/home/zhangkewei/zr/experiments/EXP-142/artifacts/preflight/smooth-spill-audit-20261125/EXP141-spill-cases.csv",
+    "sha256": "f2ca29cdadc39ab5635507b875d23e6cbf08d91a97be087b2fee1b2cba2b63fd"
+  },
+  "small_historical_cases": 12,
+  "lengths": 1590,
+  "direction_cases": 3176,
+  "counts_by_direction": {
+    "z2z": 1239,
+    "d2z": 924,
+    "z2d": 1013
+  },
+  "leaf_lengths": [
+    480,
+    595,
+    1400,
+    1925,
+    1960,
+    2160,
+    2250,
+    2401,
+    2700,
+    2880,
+    3240,
+    3600,
+    3840
+  ],
+  "verified_variants": 36,
+  "timing_processes": 9528,
+  "timing_samples": 285840,
+  "validation_cases": 26,
+  "batches": [
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-01-20261125.json",
+        "sha256": "61e81834e9725e07f8d348f0b3b67b4de15fb94abfa4655702b0dc07f5d011e9"
+      },
+      "case_count": 199,
+      "queue_id": "EXP-142-leaf-map-queue-01-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-02-20261125.json",
+        "sha256": "0118d028135771a04b1cd52d2c2ed98e879a4108bae3890a2ffda0c122721ca8"
+      },
+      "case_count": 199,
+      "queue_id": "EXP-142-leaf-map-queue-02-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-03-20261125.json",
+        "sha256": "e484da50c45ff10526e022eb74bb8ddc1eef019c8691dcce4c32f380d8fceec1"
+      },
+      "case_count": 199,
+      "queue_id": "EXP-142-leaf-map-queue-03-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-04-20261125.json",
+        "sha256": "f50e611a9d7ce82a99181825f072a1a6256500169424cbe095ae64ddff1cace1"
+      },
+      "case_count": 199,
+      "queue_id": "EXP-142-leaf-map-queue-04-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-05-20261125.json",
+        "sha256": "29b7f8e9025366978b8581742a81a77531920c2ae35597c6e981b538ad3dc116"
+      },
+      "case_count": 199,
+      "queue_id": "EXP-142-leaf-map-queue-05-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-06-20261125.json",
+        "sha256": "ce4dc758a49eec2684dfedc43f95dce5408669a25fe773c55d666f7ebdd721bc"
+      },
+      "case_count": 199,
+      "queue_id": "EXP-142-leaf-map-queue-06-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-07-20261125.json",
+        "sha256": "fdcb335c03c21c82898badcc631027011f3354fbe572c66195da9c67deb251f0"
+      },
+      "case_count": 199,
+      "queue_id": "EXP-142-leaf-map-queue-07-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-08-20261125.json",
+        "sha256": "e3fa38fa8434a8103268b8ef0caaa70c31f5dd8b086f54d894fbeb40d46d4364"
+      },
+      "case_count": 199,
+      "queue_id": "EXP-142-leaf-map-queue-08-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-09-20261125.json",
+        "sha256": "8919408f1f9113053840f49aeafd6fea0ab309e06285067fbcbf797b98292d81"
+      },
+      "case_count": 198,
+      "queue_id": "EXP-142-leaf-map-queue-09-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-10-20261125.json",
+        "sha256": "4137b790f2b5bd84a963f3dc38520eeed178a36eefa4486ee98582752138715a"
+      },
+      "case_count": 198,
+      "queue_id": "EXP-142-leaf-map-queue-10-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-11-20261125.json",
+        "sha256": "c270fa8a87cdff4a7a0654c9187e297f9d17a8638e12b96d62c177631d0b62f3"
+      },
+      "case_count": 198,
+      "queue_id": "EXP-142-leaf-map-queue-11-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-12-20261125.json",
+        "sha256": "f2b9a90b017c9c8a3227f0d28ad87a7ed53387034db15bfdc9d546c99e37120c"
+      },
+      "case_count": 198,
+      "queue_id": "EXP-142-leaf-map-queue-12-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-13-20261125.json",
+        "sha256": "84cc152a373eca56281f462030e5c67b2ba3ececd8c67de22b7c89eca136418b"
+      },
+      "case_count": 198,
+      "queue_id": "EXP-142-leaf-map-queue-13-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-14-20261125.json",
+        "sha256": "8cabef586604fd81b00d57fcd63109814349a04c1da7a58c454a4001c4ef17a6"
+      },
+      "case_count": 198,
+      "queue_id": "EXP-142-leaf-map-queue-14-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-15-20261125.json",
+        "sha256": "07f2c6db44dbfaa8cbf70a9430d0d338bd94e44a60f39d52011887a08308a7f7"
+      },
+      "case_count": 198,
+      "queue_id": "EXP-142-leaf-map-queue-15-20261125"
+    },
+    {
+      "config": {
+        "path": "/public/home/zhangkewei/zr/configs/experiments/EXP-142-leaf-map-perf-16-20261125.json",
+        "sha256": "3fc3fe02e99a907856d8906a2812836a2ccc6ee8c52f679722b3aae1a79ab3f3"
+      },
+      "case_count": 198,
+      "queue_id": "EXP-142-leaf-map-queue-16-20261125"
+    }
+  ]
+}

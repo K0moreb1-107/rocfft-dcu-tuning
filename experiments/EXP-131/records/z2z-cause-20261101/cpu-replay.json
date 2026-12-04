@@ -1,0 +1,50 @@
+{
+  "complete": true,
+  "fixtures": [
+    {
+      "N": 100000,
+      "kernel_count": 2,
+      "dispatch": {
+        "plan_executions": 43,
+        "correctness_executions": 3,
+        "warmups": 10,
+        "samples": 30,
+        "benchmark_executions": 40,
+        "kernels_per_execution": 2,
+        "checked_kernel_dispatches": 80
+      },
+      "source_kernels": 2,
+      "all_source_available": true
+    },
+    {
+      "N": 69938,
+      "kernel_count": 3,
+      "dispatch": {
+        "plan_executions": 43,
+        "correctness_executions": 3,
+        "warmups": 10,
+        "samples": 30,
+        "benchmark_executions": 40,
+        "kernels_per_execution": 3,
+        "checked_kernel_dispatches": 120
+      },
+      "source_kernels": 3,
+      "all_source_available": true
+    },
+    {
+      "N": 70304,
+      "kernel_count": 4,
+      "dispatch": {
+        "plan_executions": 43,
+        "correctness_executions": 3,
+        "warmups": 10,
+        "samples": 30,
+        "benchmark_executions": 40,
+        "kernels_per_execution": 4,
+        "checked_kernel_dispatches": 160
+      },
+      "source_kernels": 4,
+      "all_source_available": true
+    }
+  ]
+}

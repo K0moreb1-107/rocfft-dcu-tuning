@@ -1,0 +1,32 @@
+{
+  "experiment": "EXP-132",
+  "implementation_commit": "c0fe80354ddb118548ef05b393ff75906ddbd75a",
+  "build_job_id": "1019271",
+  "build_state": "COMPLETED",
+  "build_exit_code": "0:0",
+  "candidate_build_source": "25d77144101d94a09d567a8ee8568f3f864b960f",
+  "candidate_library_sha256": "74f988849848568abf2f335d1e48217e1e7371edb037b9f01d30fa9ff23de8d2",
+  "validation_job_id": "1019356",
+  "validation_run": "EXP-132-register-exchange-validate-20261102-r2",
+  "validation_cases": 79,
+  "performance_job_id": "1019360",
+  "performance_submission": {
+    "job": "1019360",
+    "run": "/public/home/zhangkewei/zr/experiments/EXP-132/runs/EXP-132-register-exchange-queue-20261102"
+  },
+  "performance_dependency": "afterok:1019356",
+  "performance_run": "EXP-132-register-exchange-performance-20261102",
+  "performance_cases": 653,
+  "performance_processes": 1959,
+  "warmups": 10,
+  "event_iterations": 30,
+  "event_samples": 58770,
+  "arms": [
+    "official EXP096",
+    "previous EXP131",
+    "candidate EXP132"
+  ],
+  "validation_result": "not inspected after submission",
+  "performance_result": "not inspected after submission",
+  "initial_validation_dependency_rejection": "No validation job created; completed build had expired from Slurm controller. Original config and rejection retained."
+}

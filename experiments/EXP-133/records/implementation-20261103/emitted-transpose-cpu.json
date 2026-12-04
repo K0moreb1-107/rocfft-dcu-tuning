@@ -1,0 +1,133 @@
+{
+  "started_utc": "2026-11-03T10:43:18.954286+00:00",
+  "finished_utc": "2026-11-03T10:44:39.087926+00:00",
+  "compile_command": [
+    "g++",
+    "-std=c++17",
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-fno-strict-aliasing",
+    "/public/home/zhangkewei/zr/experiments/EXP-133/artifacts/preflight/emitted-transpose-cpu/emitted_cpu.cpp",
+    "-o",
+    "/public/home/zhangkewei/zr/experiments/EXP-133/artifacts/preflight/emitted-transpose-cpu/emitted_cpu"
+  ],
+  "returncode": 0,
+  "gpu_api_calls": false,
+  "generated_body_method": "Exact extern-C function read/write statements, shared declarations hoisted per block, every 32x32 thread read phase before every write phase; one barrier per generated body.",
+  "io_instrumentation": "Only terminal p[i] raw helper accesses replaced by checked IO; real callback dispatch and pair arithmetic extracted unchanged from real_transform_common.h.",
+  "phase_boundary": "Global TWIDDLE_STEP_MUL uses std::complex exp, verifying sign/exponent/address but not device segmented lookup or table allocation.",
+  "limits": [
+    "CPU block barrier schedule is not GPU concurrency or performance proof.",
+    "Skipped generated geometry 3179/289.",
+    "Full pipeline DFT reference only for 1/1,3/5,4/6; larger geometries check each emitted stage independently.",
+    "No merged RR butterfly numerical or GPU concurrency validation."
+  ],
+  "complete": true,
+  "source_variants": 60,
+  "kernel_body_runs": 864,
+  "full_pipeline_comparisons": 108,
+  "max_scaled_error": 5.851113543289738e-15,
+  "gpu_execution": false,
+  "source_manifest": "/public/home/zhangkewei/zr/experiments/EXP-133/artifacts/preflight/emitted-transpose-cpu/source-manifest.json",
+  "stage_reference_comparisons": 864,
+  "isolated_stage_runs": 540,
+  "pipeline_stage_runs": 324,
+  "coverage": {
+    "geometries": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        147,
+        238
+      ],
+      [
+        176,
+        187
+      ]
+    ],
+    "roles": [
+      8,
+      9,
+      10
+    ],
+    "directions": [
+      -1,
+      1
+    ],
+    "generated_callback_modes": [
+      false,
+      true
+    ],
+    "padding_in_out": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "inputs": [
+      "sine/cosine scalar pattern",
+      "two nonzero scalar impulses",
+      "periodic signed ramp"
+    ],
+    "full_pipeline_geometries": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "checks": [
+      "all original scalar input components read exactly once",
+      "all original scalar output components written exactly once",
+      "nontrivial real/complex user callbacks exactly once per boundary element",
+      "middle callbacks suppressed",
+      "padding never read or written",
+      "NaN shared initialization detects unwritten shared reads",
+      "independent std::complex stage formulas",
+      "small full transforms against independent direct N-point DFT",
+      "AddressSanitizer and UndefinedBehaviorSanitizer"
+    ]
+  },
+  "local_phase_boundary": "Small tables contain exactly ceil(D/2) complex values from exp(-2*pi*i*k/(2D)); actual generated indices are executed under ASan. Repo table construction or device numeric bytes are not exercised.",
+  "reproduce": "python3 -B experiments/EXP-133/artifacts/preflight/emitted-transpose-cpu/validate_emitted.py",
+  "raw_stdout_field_note": "Raw run.out uses isolated_stage_comparisons for all 864 stage comparisons, including 324 inside the 108 complete pipelines; summary splits these explicitly.",
+  "evidence_sha256": {
+    "validate_emitted.py": "885930092f0033d49f4e4ce6d3f31f03e68d960d3cc3e35667f4acde487a6a2a",
+    "emitted_cpu.cpp": "ee823404b8993f8822acb2e4fd22379a48b45e6b5f9fdbc65f6a66518221cc1c",
+    "emitted_cpu": "69b71650421643ca3165b67971a1dcd117501d3d444f95efdf4414ad6cf38a4e",
+    "source-manifest.json": "6deedd19f000937ca022858e5926727531431ef67576d18e0bacaa75be62705f",
+    "compile.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.out": "0c340e0926bcdb8b6a0e0ea2025e16c9ad104557a73ef98962b03878930f115d",
+    "run.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tracked_reproduction_script": "experiments/EXP-133/scripts/validate_emitted.py",
+  "tracked_reproduction_script_sha256": "1ea4543152b7eb110541cccddf9dba0eeaa46ce7af1a973802dedb7298c4a027"
+}

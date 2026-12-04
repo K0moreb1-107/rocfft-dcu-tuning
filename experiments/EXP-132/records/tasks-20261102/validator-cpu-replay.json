@@ -1,0 +1,415 @@
+{
+  "complete": true,
+  "retained_real_RTC_wrappers": [
+    {
+      "kernel": "fft_rtc_fwd_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_2step_dirReg",
+      "exchanges": 0
+    },
+    {
+      "kernel": "fft_rtc_fwd_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_aligned",
+      "exchanges": 0
+    },
+    {
+      "kernel": "fft_rtc_back_len_256_factors_8_4_8_wgs_256_tpt_32_halfLds_dim_2_dp_op_CI_CI_sbcc_twdbase8_2step_dirReg",
+      "exchanges": 0
+    },
+    {
+      "kernel": "fft_rtc_back_len_256_factors_4_4_4_4_wgs_256_tpt_32_dp_op_CI_CI_unitstride_sbrc_aligned",
+      "exchanges": 0
+    }
+  ],
+  "current_emitted_shapes": [
+    {
+      "key": [
+        1248,
+        "52",
+        "1",
+        "CS_KERNEL_STOCKHAM"
+      ],
+      "exchanges": 3
+    },
+    {
+      "key": [
+        243,
+        "27",
+        "0",
+        "CS_KERNEL_STOCKHAM"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        243,
+        "27",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        243,
+        "27",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_CR"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        243,
+        "27",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        243,
+        "27",
+        "1",
+        "CS_KERNEL_STOCKHAM"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        243,
+        "27",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        243,
+        "27",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_CR"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        243,
+        "27",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        3125,
+        "125",
+        "1",
+        "CS_KERNEL_STOCKHAM"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        2401,
+        "49",
+        "1",
+        "CS_KERNEL_STOCKHAM"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        1024,
+        "64",
+        "0",
+        "CS_KERNEL_STOCKHAM"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        1024,
+        "64",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        1024,
+        "64",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_CR"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        1024,
+        "64",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        1024,
+        "64",
+        "1",
+        "CS_KERNEL_STOCKHAM"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        1024,
+        "64",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        1024,
+        "64",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_CR"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        1024,
+        "64",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        150,
+        "5",
+        "0",
+        "CS_KERNEL_STOCKHAM"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        150,
+        "5",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        150,
+        "5",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_CR"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        150,
+        "5",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        150,
+        "5",
+        "1",
+        "CS_KERNEL_STOCKHAM"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        150,
+        "5",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        150,
+        "5",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_CR"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        150,
+        "5",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        1664,
+        "208",
+        "0",
+        "CS_KERNEL_STOCKHAM"
+      ],
+      "exchanges": 2
+    },
+    {
+      "key": [
+        1664,
+        "208",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC"
+      ],
+      "exchanges": 2
+    },
+    {
+      "key": [
+        1664,
+        "208",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_CR"
+      ],
+      "exchanges": 2
+    },
+    {
+      "key": [
+        1664,
+        "208",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC"
+      ],
+      "exchanges": 2
+    },
+    {
+      "key": [
+        1664,
+        "208",
+        "1",
+        "CS_KERNEL_STOCKHAM"
+      ],
+      "exchanges": 2
+    },
+    {
+      "key": [
+        1664,
+        "208",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC"
+      ],
+      "exchanges": 2
+    },
+    {
+      "key": [
+        1664,
+        "208",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_CR"
+      ],
+      "exchanges": 2
+    },
+    {
+      "key": [
+        1664,
+        "208",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC"
+      ],
+      "exchanges": 2
+    },
+    {
+      "key": [
+        408,
+        "17",
+        "0",
+        "CS_KERNEL_STOCKHAM"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        408,
+        "17",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        408,
+        "17",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_CR"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        408,
+        "17",
+        "0",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        408,
+        "17",
+        "1",
+        "CS_KERNEL_STOCKHAM"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        408,
+        "17",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_CC"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        408,
+        "17",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_CR"
+      ],
+      "exchanges": 1
+    },
+    {
+      "key": [
+        408,
+        "17",
+        "1",
+        "CS_KERNEL_STOCKHAM_BLOCK_RC"
+      ],
+      "exchanges": 1
+    }
+  ],
+  "negative_checks": [
+    "missing exchange marker rejected",
+    "stale consumer LDS reload rejected"
+  ],
+  "gpu_execution": false
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "policy": "FFT-event-cufft261201-chunked-v4",
+  "official_commit": "dabb6df2b988f8eabed1e2fecefaaf4e818bc7ef",
+  "official_lib_sha256": "3a8f9b03c069b3ff6c3a2ff93d4a90028ad1c248c01c6db34f99a4d84038cea5",
+  "gpu_arch": "gfx936",
+  "warmups": 10,
+  "iters": 20,
+  "row_count": 40742,
+  "csv_file": "official_1d_v4_10_20.csv",
+  "csv_sha256": "1fe080b745f4ffa553c39199096efc382fb14d2b7d3a81cd70234fca299ef9f3",
+  "updated_utc": "2026-12-03T17:55:20.048016+00:00",
+  "append_history": [
+    {
+      "timestamp_utc": "2026-12-03T17:55:20.047974+00:00",
+      "source_run_id": "EXP-144-full-16-24-v4-20261203",
+      "source_job_id": "1316248",
+      "added": 40742,
+      "skipped_existing": 0,
+      "rejected": 0,
+      "total_after": 40742
+    }
+  ]
+}

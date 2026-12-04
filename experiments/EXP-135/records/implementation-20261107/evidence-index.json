@@ -1,0 +1,39 @@
+{
+  "experiment": "EXP-135",
+  "status": "host_preflight_complete",
+  "preceding_diagnostic_job": 1057943,
+  "source_baseline": "32259fdd684a66fb570e7a6826ed214f3e02a98f",
+  "reference_install": "experiments/EXP-133/artifacts/install/EXP-133-trtrt-real-20261103",
+  "reference_library_sha256": "f9873ad7b0299cfe4df28f01ecbb56dd64329ca26de4e55e0847345741826723",
+  "source_sha256": {
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/stockham_gen_base.h": "c3683b9ce044841ef0f5fec32623262e4a946898d8eab1742e9315132b169ddc",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/device/generator/stockham_gen_trtrt_real.h": "5582cbd883144c91407a609d2667a5d7598291175eed747188ad80cdec626636",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/rtc_stockham_gen.cpp": "24568aebdd50b4ee9649b8cc4e6e311a64f63183e0122cccdb1a04bd46aecde9",
+    "rocm-libraries-rocm-7.2.2/projects/rocfft/library/src/tree_node.cpp": "2e34dddf1e13b24c00337b2670e592fa9de2616cafef068cae21b072444414cb"
+  },
+  "record_sha256": {
+    "baseline.json": "4eda31eff94ed0b32abfb7443302845a2541c9bfb9112a822528c6f79434c06e",
+    "preflight.json": "15d4a501690ea84b13aa452b9cacb278eabeb676b2ce55946b561603fa4930ee",
+    "offline-comparison.json": "d5cc7598afeec7d649a7dda0062ff847db64e2656dbba4cd91568f4cd577aefa",
+    "store-address-model.json": "88647abb015a6212c0948e7ffdb015774929bc6dff92c93e13a8a01cb3a79c0f",
+    "validation-cases.json": "e5970affce7bb809d64bab51e1b99955b65f990ef4d112cd6f85c1bdc12cead0"
+  },
+  "host_scripts": [
+    "experiments/EXP-135/artifacts/preflight/preflight.py",
+    "experiments/EXP-135/artifacts/preflight/compare.py"
+  ],
+  "host_logs": [
+    "experiments/EXP-135/artifacts/preflight/attempt-03.log",
+    "experiments/EXP-135/artifacts/preflight/compare.log"
+  ],
+  "preserved_host_errors": [
+    "experiments/EXP-135/artifacts/preflight/attempt-01-host-rtc_stockham_gen.cpp.err",
+    "experiments/EXP-135/artifacts/preflight/attempt-02-host-rtc_stockham_gen.cpp.err"
+  ],
+  "top_level_check": {
+    "exit_code": 1,
+    "preexisting_unexpected_entry": ".exp130-role6.hip"
+  },
+  "device_validation": "pending",
+  "formal_performance": "pending"
+}

@@ -25,6 +25,7 @@
 #include "enum_printer.h"
 #include "logging.h"
 #include "node_factory.h"
+#include "tree_node_real.h"
 #include <numeric>
 #include <optional>
 #include <set>
@@ -267,7 +268,9 @@ bool AssignmentPolicy::ValidOutBuffer(ExecPlan&           execPlan,
         // if node's output is complex and buffer's format is real,
         // adjust output length to be 2x to make the units of
         // comparison match
-        bool kernelOutputIsReal = node.scheme == CS_KERNEL_COPY_CMPLX_TO_R;
+        bool kernelOutputIsReal
+            = node.scheme == CS_KERNEL_COPY_CMPLX_TO_R
+              || (node.real_io.role == RealBlockRole::OddTransposeOutput && node.direction == 1);
         bool outBufferIsReal
             = (buffer == OB_USER_OUT && execPlan.rootPlan->outArrayType == rocfft_array_type_real)
               || (buffer == OB_USER_IN && execPlan.rootPlan->inArrayType == rocfft_array_type_real);
@@ -601,9 +604,17 @@ void AssignmentPolicy::AssignBuffers_internal(ExecPlan& execPlan)
     // Start from a minimal requirement; // out buffer
     availableBuffers.insert(execPlan.rootPlan->obOut);
 
-    // real-inverse transforms are allowed to modify input
+    // The compact real pipeline uses only output and temporary workspaces.
+    const auto real_even = execPlan.rootPlan->scheme == CS_REAL_TRANSFORM_EVEN
+                               ? static_cast<const RealTransEvenNode*>(execPlan.rootPlan.get())
+                               : nullptr;
+    const auto real_cmplx = execPlan.rootPlan->scheme == CS_REAL_TRANSFORM_USING_CMPLX
+                                ? static_cast<const RealTransCmplxNode*>(execPlan.rootPlan.get())
+                                : nullptr;
     if(execPlan.rootPlan->direction == 1
-       && execPlan.rootPlan->outArrayType == rocfft_array_type_real)
+       && execPlan.rootPlan->outArrayType == rocfft_array_type_real
+       && !(real_even && real_even->trtrt_real_pipeline)
+       && !(real_cmplx && real_cmplx->trtrt_odd_real_pipeline))
     {
         availableBuffers.insert(execPlan.rootPlan->obIn);
     }
@@ -1239,6 +1250,9 @@ static bool IsPaddableTempBuffer(OperatingBuffer buf)
 
 void AssignmentPolicy::PadPlan(ExecPlan& execPlan)
 {
+    if(execPlan.rootPlan->scheme == CS_REAL_TRANSFORM_USING_CMPLX
+       && static_cast<const RealTransCmplxNode*>(execPlan.rootPlan.get())->trtrt_odd_real_pipeline)
+        return;
     // for strided FFTs with dist 1, we mess around with dimensions
     // in ways that confuse padding.  don't try.
     if(execPlan.rootPlan->iDist == 1 || execPlan.rootPlan->oDist == 1)

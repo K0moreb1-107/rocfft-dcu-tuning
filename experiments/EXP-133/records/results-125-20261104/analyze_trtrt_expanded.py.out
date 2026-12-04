@@ -1,0 +1,145 @@
+{
+  "complete": true,
+  "groups": [
+    {
+      "direction": "z2d",
+      "structure": "TRTRT-TR0-RT0",
+      "class_label": "首尾独立",
+      "count": 25,
+      "median_of_size_speedups": 1.08298760558411,
+      "min_speedup": 0.9941176023456728,
+      "max_speedup": 1.1966911769426443,
+      "clear_faster": 13,
+      "clear_slower": 0,
+      "unclear": 12
+    },
+    {
+      "direction": "z2d",
+      "structure": "TRTRT-TR0-RT1",
+      "class_label": "仅末合并（RT）",
+      "count": 25,
+      "median_of_size_speedups": 1.0181818508935616,
+      "min_speedup": 0.9499434596568795,
+      "max_speedup": 1.1210316928690445,
+      "clear_faster": 7,
+      "clear_slower": 1,
+      "unclear": 17
+    },
+    {
+      "direction": "z2d",
+      "structure": "TRTRT-TR1-RT0",
+      "class_label": "仅首合并（TR）",
+      "count": 25,
+      "median_of_size_speedups": 1.1469262332527566,
+      "min_speedup": 1.02596501835448,
+      "max_speedup": 1.3369057795353785,
+      "clear_faster": 8,
+      "clear_slower": 0,
+      "unclear": 17
+    },
+    {
+      "direction": "z2d",
+      "structure": "TRTRT-TR1-RT1",
+      "class_label": "首末合并",
+      "count": 25,
+      "median_of_size_speedups": 1.0382742654900818,
+      "min_speedup": 0.9434523656910185,
+      "max_speedup": 1.221519172229696,
+      "clear_faster": 2,
+      "clear_slower": 0,
+      "unclear": 23
+    },
+    {
+      "direction": "z2d",
+      "structure": "TRTRT-recursive-R1",
+      "class_label": "首段递归",
+      "count": 25,
+      "median_of_size_speedups": 1.103571547728222,
+      "min_speedup": 1.0337074682094376,
+      "max_speedup": 1.1413386689264375,
+      "clear_faster": 25,
+      "clear_slower": 0,
+      "unclear": 0
+    },
+    {
+      "direction": "d2z",
+      "structure": "TRTRT-TR0-RT0",
+      "class_label": "首尾独立",
+      "count": 25,
+      "median_of_size_speedups": 1.0453788334466434,
+      "min_speedup": 0.9400324106296359,
+      "max_speedup": 1.192821930773796,
+      "clear_faster": 14,
+      "clear_slower": 0,
+      "unclear": 11
+    },
+    {
+      "direction": "d2z",
+      "structure": "TRTRT-TR0-RT1",
+      "class_label": "仅末合并（RT）",
+      "count": 25,
+      "median_of_size_speedups": 1.0322630070425707,
+      "min_speedup": 0.9150943495691272,
+      "max_speedup": 1.1829994951091949,
+      "clear_faster": 7,
+      "clear_slower": 0,
+      "unclear": 18
+    },
+    {
+      "direction": "d2z",
+      "structure": "TRTRT-TR1-RT0",
+      "class_label": "仅首合并（TR）",
+      "count": 25,
+      "median_of_size_speedups": 1.072905277958995,
+      "min_speedup": 0.9769230449605277,
+      "max_speedup": 1.2950262097160514,
+      "clear_faster": 11,
+      "clear_slower": 0,
+      "unclear": 14
+    },
+    {
+      "direction": "d2z",
+      "structure": "TRTRT-TR1-RT1",
+      "class_label": "首末合并",
+      "count": 25,
+      "median_of_size_speedups": 1.0733944684671204,
+      "min_speedup": 0.9760101234296426,
+      "max_speedup": 1.241164294601543,
+      "clear_faster": 3,
+      "clear_slower": 0,
+      "unclear": 22
+    },
+    {
+      "direction": "d2z",
+      "structure": "TRTRT-recursive-R1",
+      "class_label": "首段递归",
+      "count": 25,
+      "median_of_size_speedups": 1.1296217534161985,
+      "min_speedup": 1.0411910448066324,
+      "max_speedup": 1.1915312787182553,
+      "clear_faster": 25,
+      "clear_slower": 0,
+      "unclear": 0
+    }
+  ],
+  "worst": 135252,
+  "report": "/public/home/zhangkewei/zr/experiments/EXP-133/records/results-125-20261104",
+  "bundle": "/public/home/zhangkewei/zr/experiments/EXP-133/artifacts/EXP133-125-results-20261104.tar.gz",
+  "bundle_bytes": 729616,
+  "directions": {
+    "z2d": {
+      "median_speedup": 1.08022761464159,
+      "faster": 110,
+      "clear_faster": 55,
+      "clear_slower": 1,
+      "unclear": 69
+    },
+    "d2z": {
+      "median_speedup": 1.0777385347975283,
+      "faster": 103,
+      "clear_faster": 60,
+      "clear_slower": 0,
+      "unclear": 65
+    }
+  }
+}

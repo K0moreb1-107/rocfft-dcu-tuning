@@ -1,0 +1,71 @@
+{
+  "outputs": [
+    {
+      "direction": "z2d",
+      "raw_points_shown": 8698,
+      "raw_points_hidden_below_0p5": 2,
+      "median_points": 290,
+      "files": [
+        "EXP131-radix-compact-logN-z2d.png",
+        "EXP131-radix-compact-logN-z2d.svg",
+        "EXP131-radix-compact-logN-z2d.pdf"
+      ]
+    },
+    {
+      "direction": "d2z",
+      "raw_points_shown": 8697,
+      "raw_points_hidden_below_0p5": 3,
+      "median_points": 290,
+      "files": [
+        "EXP131-radix-compact-logN-d2z.png",
+        "EXP131-radix-compact-logN-d2z.svg",
+        "EXP131-radix-compact-logN-d2z.pdf"
+      ]
+    }
+  ],
+  "source_data": "/public/home/zhangkewei/zr/experiments/EXP-131/records/results-1011530/radix-all-samples-20261101/combined-data.json",
+  "source_data_sha256": "5c195ccf54adb9174ce4f922d8ccc68d057abad52c798e9d82daf537b450e3eb",
+  "x_range": [
+    64500,
+    2800000
+  ],
+  "N_axis_scale": "log base 2",
+  "N_tick_labels": "original integer N",
+  "figure_inches": [
+    13.2,
+    7.3
+  ],
+  "y_range": [
+    0.5,
+    1.5
+  ],
+  "display_minimum_speedup": 0.5,
+  "raw_point_area_pt2": 8.0,
+  "raw_point_opacity": 0.45,
+  "files": {
+    "EXP131-radix-compact-logN-z2d.png": {
+      "bytes": 428997,
+      "sha256": "603825eb22afe15ad0f7af26955f7a9a0be489bb6d634b6c47ed609b3e414404"
+    },
+    "EXP131-radix-compact-logN-z2d.svg": {
+      "bytes": 2064759,
+      "sha256": "db4ced7614296b2a0a8eb065f2327cec89f8adc6781a36cda4019e63f12ee83c"
+    },
+    "EXP131-radix-compact-logN-z2d.pdf": {
+      "bytes": 110598,
+      "sha256": "ff38a805fcbeb3d888ddf5e29b64ef8c37aa78bb5d37aaaf33654eb727ffe466"
+    },
+    "EXP131-radix-compact-logN-d2z.png": {
+      "bytes": 432683,
+      "sha256": "b2088b4372c63c08d2443d6f45e02efa10c50d30df65f5ad392f496da53aa9ba"
+    },
+    "EXP131-radix-compact-logN-d2z.svg": {
+      "bytes": 2064023,
+      "sha256": "b372a3d8addb6a12b0a448f11147d819118d86721fb4a5dd3d619cdf98042606"
+    },
+    "EXP131-radix-compact-logN-d2z.pdf": {
+      "bytes": 112069,
+      "sha256": "9ccb5ac9b4c56048dd4577b91ecde42664c7644681a49aa519e2caadb7ce12ab"
+    }
+  }
+}

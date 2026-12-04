@@ -38,8 +38,12 @@ protected:
     }
     void AssignParams_internal() override;
     void BuildTree_internal(SchemeTreeVec& child_scheme_trees = EmptySchemeTreeVec) override;
+    bool TryBuildTRTRTOddRealTree(const TreeNode& fftPlan, size_t n);
+    void AssignTRTRTOddRealParams();
 
 public:
+    bool trtrt_odd_real_pipeline = false;
+
     bool UseOutputLengthForPadding() override
     {
         return true;
@@ -59,7 +63,7 @@ protected:
     {
         scheme = CS_REAL_TRANSFORM_EVEN;
     }
-    bool CanFuseCCReal() const;
+    bool CanFuseLocalReal() const;
     bool CCRealKernelsAvailable(size_t columns, size_t rows) const;
 
     void AssignParams_internal() override;
@@ -67,9 +71,12 @@ protected:
 
     bool TryBuildCCLocalTree(const TreeNode& cfft, size_t n);
     void AssignCCLocalParams();
+    bool TryBuildTRTRTRealTree(std::unique_ptr<TreeNode>& cfft, size_t n);
+    void AssignTRTRTRealParams();
 
 public:
     bool cc_local_pipeline = false;
+    bool trtrt_real_pipeline = false;
 
     // 3D Even can possibly set this
     bool try_fuse_pre_post_processing = false;

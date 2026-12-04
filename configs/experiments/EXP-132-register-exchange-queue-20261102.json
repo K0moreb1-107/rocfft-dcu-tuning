@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-132",
+  "run_id": "EXP-132-register-exchange-queue-20261102",
+  "gpu_arch": "gfx936",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "03:00:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "dependency": "afterok:1019356"
+  },
+  "revalidated_measurement": {
+    "validation_arm": "candidate",
+    "validation_config": "/public/home/zhangkewei/zr/experiments/EXP-132/runs/EXP-132-register-exchange-validate-20261102-r2/submit-manifest.json",
+    "validation_job_id": "1019356",
+    "measurement_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-132-register-exchange-performance-20261102.json",
+    "measurement_config_sha256": "3bd1cf0c26a247cf96317c6b6125aa77ab50d6f58e60aa8d12a8c5e5d2ff84a5"
+  }
+}

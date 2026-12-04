@@ -1,0 +1,77 @@
+{
+  "approved": true,
+  "date": "2026-12-04",
+  "stable_branch": "main",
+  "stable_tag": "stable-main-exp144-real-fusion-20261204",
+  "experiment_branch": "exp-144-trtrt-real-odd-fusion",
+  "previous_stable_main": "ed2204a1643a617665a01dc0549de1a80d16f7c3",
+  "source_commit": "977df28d6814011a3710cb77c8637c42df44185d",
+  "implementation_commit": "a1fbe062bcedd7c9205b7e661b1607327d0a36fc",
+  "rocfft_source_tree": "767f89c269b2d5af66633b750cc43eaffef40199",
+  "candidate_arm": {
+    "install": "/public/home/zhangkewei/zr/experiments/EXP-144/artifacts/install/EXP-144-trtrt-real-odd-v4b-build-20261204",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_commit": "977df28d6814011a3710cb77c8637c42df44185d",
+    "source_state": "{\"commit\": \"977df28d6814011a3710cb77c8637c42df44185d\", \"repo\": \"/public/home/zhangkewei/zr\", \"requested_commit\": \"a1fbe062bcedd7c9205b7e661b1607327d0a36fc\", \"source\": \"/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft\", \"source_status\": \"not checked by user policy\", \"task_input_sha256\": {\"/public/home/zhangkewei/zr/jobs/workspace_task.slurm\": \"a96f676dc98502aafe3d78f0f4533833d195e6e7aafe0bd797491489d9c2009d\", \"/public/home/zhangkewei/zr/manage.py\": \"e45dea313a931a10575d57684568a5ee0629c95da1272442274674b04457a223\", \"/public/home/zhangkewei/zr/tools/fft_measurement/common.py\": \"9364629fa1672d923f0f542e0f4a3b54d0845b2a4923ab00fc3b4ecd8e2c9978\", \"/public/home/zhangkewei/zr/tools/workspace_manager/__init__.py\": \"2159044b06526336a64fcc63c6f2e2a45336f1915fef1468d2949d7a3e243430\", \"/public/home/zhangkewei/zr/tools/workspace_manager/deferred.py\": \"ed8f26b32f78a49144468eb9f62759f4fe4e18ae8df5ebf0723a41924f8dd19f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/diagnostics.py\": \"dff3fd98e889b5ce426a6b931b3297b902f8019630ee197871fa3b6319bea77a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/manager.py\": \"c16a83799c21bc5008588e072513dad87761bdb767f34734473332ec2fb4bde4\", \"/public/home/zhangkewei/zr/tools/workspace_manager/pending_build_validation.py\": \"116d6ef1fce5ac06490e299dc8391015150ba79ad7c2083445d37012aa296a0a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/revalidate.py\": \"8eb32c869950833637bce01bac1567e041e1df3af9f5a195e4147c5f697508f2\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_cc_diagnostic_runner.py\": \"5d3585c63d5b6e3b240c1f6be473cc80edd21d21f341c38b73395981bdfbb9a3\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_diagnostics.py\": \"dd95d3dcf71e0cc7518d6ccc16068e68af4e946d6ac3c59c4bcb66b330385fed\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_dual_revalidate.py\": \"1c9b60a2bec2ac7b6571a33fc1b0b1969dcb8274ec2a49036bc01a164b89229c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_job_gpu_step.py\": \"db176605f6bfa59f4b2d6bbda8df870ac89c29338ca4b006352b32827b884781\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_manager.py\": \"1686cd8b530bdf6d953d33ec8f0cc4e699483ba4f8d69784346f14d8c7252c1c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_build_validation.py\": \"922169d078998501318319560221c2821dfb8016f0a83e85578838d1b46cb812\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_reference.py\": \"e3eaa683910c69db878755633aeae5670da3c1f6bcd23bf21a87dede83125274\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_reference_only_revalidate.py\": \"32a7c928f95abacd506ba21bca926bb8da83a9076fecf92745e3ea750ddd1359\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_revalidate.py\": \"a70264119ccd7b0c96d8167913954b37175ddce887030f9d092ccb79f6475e77\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_source_identity.py\": \"b2785a1750c03e2fd9ef72797e7de89cd32df5f1f9322696d03e3d0adff1863f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_validation_resume.py\": \"94a5097a6178fc9f50e1910b1f1097658ced1ce0d538fe3c713004ed3e2b1460\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_finish.py\": \"2f16de0901d8f5a132516de07d46d50311b3424e4817d03edd7f2cc92b3c71f0\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_resume.py\": \"764768d342bbd1b342f789e4585273ef69a3df55879652e3cdd32e50c4bcc6f5\"}, \"tracked_state\": \"not checked by user policy\"}",
+    "library_sha256": "16485ae95ca1f2805118a5f52604328091fcd731097526c5efc6fb49c0586a50",
+    "build_provenance": "/public/home/zhangkewei/zr/experiments/EXP-144/runs/EXP-144-trtrt-real-odd-v4b-build-20261204/build-provenance.json"
+  },
+  "full_validation_job": "1322496",
+  "full_validation_record": "experiments/EXP-144/records/stable-promotion-20261204/full-release-validation.json",
+  "full_validation_sha256": "1f36f71679354c38ff7f5330059f40d5fb340544f751d289778d5dc820c171f3",
+  "validation_counts": {
+    "smoke": "2/2",
+    "matrix": "244/244",
+    "callbacks_all_ones": "42/42",
+    "dispatch_checks": "13/13",
+    "errors": 0,
+    "max_err_dp": 1.907e-15,
+    "max_err_sp": 1.64e-07
+  },
+  "calibration_job": "1316247",
+  "calibration_summary": "experiments/EXP-144/runs/EXP-144-v4-calibration-60pts-20261203/calibration_summary.json",
+  "performance_job_v3_346": "1295369",
+  "performance_summary_v3_346": {
+    "policy": "FFT-event-cufft261012-single-v3",
+    "cases": 346,
+    "speedup_vs_exp143_v4_geomean": 1.7667,
+    "speedup_vs_official_geomean": 2.1881,
+    "a800_geomean_pct_n38": 131.66,
+    "odd_real_n342_vs_exp143_v4_geomean": 1.7787,
+    "odd_real_n342_vs_official_geomean": 2.2011,
+    "summary_json": "experiments/EXP-144/runs/EXP-144-trtrt-real-odd-v3-perf-20261201/summary.json"
+  },
+  "performance_job_v4_full_40743": "1316248",
+  "performance_summary_v4_full_40743": {
+    "policy": "FFT-event-cufft261201-chunked-v4",
+    "benchmarked_build": "EXP-144-trtrt-real-odd-v3-build-20261201",
+    "note": "v4b adds only the BFT_NONE Bluestein SBRC static-load guard (not triggered by 17-smooth 1D FFTs) and odd z2d row-0 self-conjugate single-load deduplication (row 0 of K1) over benchmarked v3.",
+    "cases": 40743,
+    "candidate_pass": 40743,
+    "official_matched": 40742,
+    "speedup_official_geomean": 1.462154,
+    "speedup_official_median": 1.164732,
+    "wins_vs_official": 39046,
+    "a800_perf_geomean_pct": 64.4632,
+    "a800_perf_median_pct": 62.9066,
+    "d2z_1d_odd_vs_official_geomean": 2.083336,
+    "z2d_1d_odd_vs_official_geomean": 2.066031,
+    "d2z_1d_odd_a800_median_pct": 100.7171,
+    "z2d_1d_odd_a800_median_pct": 105.1505,
+    "summary_json": "experiments/EXP-144/runs/EXP-144-full-16-24-v4-20261203/summary.json"
+  },
+  "official_archive": {
+    "dir": "results/reference/official_rocm722/gfx936",
+    "manifest": "results/reference/official_rocm722/gfx936/manifest.json",
+    "row_count": 40742,
+    "csv_sha256": "1fe080b745f4ffa553c39199096efc382fb14d2b7d3a81cd70234fca299ef9f3",
+    "official_lib_sha256": "3a8f9b03c069b3ff6c3a2ff93d4a90028ad1c248c01c6db34f99a4d84038cea5"
+  },
+  "prior_stable_source": {
+    "branch": "main",
+    "tag": "stable-main-exp129-cc-generic-clean-20261031",
+    "source_commit": "842b98916033e212ca9fe0e327381e6d33eb8080",
+    "approval_record": "experiments/EXP-129/records/stable-promotion-20261031/promotion.json"
+  },
+  "cloud_push_authorized": true
+}

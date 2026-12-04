@@ -1,0 +1,521 @@
+{
+  "status": "complete",
+  "device_validation": false,
+  "matched": 18,
+  "rejected_negative_controls": 16,
+  "replay": [
+    {
+      "N": 4941258,
+      "func": "z2d_1d",
+      "validated_replay": {
+        "expectation": "interleaved_last_pass",
+        "interleaved_last_pass": true
+      }
+    },
+    {
+      "N": 4343092,
+      "func": "z2d_1d",
+      "validated_replay": {
+        "expectation": "interleaved_last_pass",
+        "interleaved_last_pass": true
+      }
+    },
+    {
+      "N": 343332,
+      "func": "z2d_1d",
+      "validated_replay": {
+        "expectation": "interleaved_last_pass",
+        "interleaved_last_pass": true
+      }
+    },
+    {
+      "N": 400554,
+      "func": "z2d_1d",
+      "validated_replay": {
+        "expectation": "interleaved_last_pass",
+        "interleaved_last_pass": true
+      }
+    },
+    {
+      "N": 67228,
+      "func": "z2d_1d",
+      "validated_replay": {
+        "expectation": "interleaved_last_pass",
+        "interleaved_last_pass": true
+      }
+    },
+    {
+      "N": 135252,
+      "func": "d2z_1d",
+      "validated_replay": {
+        "expectation": "folded_first_stockham",
+        "interleaved_last_pass": false,
+        "first_fft_launch": "fft_rtc_fwd_len_234_factors_13_9_2_wgs_52_tpt_26_dim_1_dp_op_CI_CI_unitstride_sbrr",
+        "first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            234
+          ],
+          "batch": [
+            289
+          ],
+          "iStrides": [
+            1
+          ],
+          "oStrides": [
+            1
+          ],
+          "iDist": [
+            234
+          ],
+          "oDist": [
+            234
+          ]
+        },
+        "reference_first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            234,
+            289
+          ],
+          "batch": [
+            1
+          ],
+          "iStrides": [
+            1,
+            234
+          ],
+          "oStrides": [
+            1,
+            234
+          ],
+          "iDist": [
+            67626
+          ],
+          "oDist": [
+            67627
+          ]
+        }
+      }
+    },
+    {
+      "N": 67914,
+      "func": "d2z_1d",
+      "validated_replay": {
+        "expectation": "folded_first_stockham",
+        "interleaved_last_pass": false,
+        "first_fft_launch": "fft_rtc_fwd_len_147_factors_7_7_3_wgs_63_tpt_21_dim_1_dp_op_CI_CI_unitstride_sbrr",
+        "first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            147
+          ],
+          "batch": [
+            231
+          ],
+          "iStrides": [
+            1
+          ],
+          "oStrides": [
+            1
+          ],
+          "iDist": [
+            147
+          ],
+          "oDist": [
+            147
+          ]
+        },
+        "reference_first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            147,
+            231
+          ],
+          "batch": [
+            1
+          ],
+          "iStrides": [
+            1,
+            147
+          ],
+          "oStrides": [
+            1,
+            147
+          ],
+          "iDist": [
+            33957
+          ],
+          "oDist": [
+            33958
+          ]
+        }
+      }
+    },
+    {
+      "N": 79200,
+      "func": "d2z_1d",
+      "validated_replay": {
+        "expectation": "folded_first_stockham",
+        "interleaved_last_pass": false,
+        "first_fft_launch": "fft_rtc_fwd_len_200_factors_10_10_2_wgs_60_tpt_20_halfLds_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            200
+          ],
+          "batch": [
+            198
+          ],
+          "iStrides": [
+            1
+          ],
+          "oStrides": [
+            1
+          ],
+          "iDist": [
+            200
+          ],
+          "oDist": [
+            200
+          ]
+        },
+        "reference_first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            200,
+            198
+          ],
+          "batch": [
+            1
+          ],
+          "iStrides": [
+            1,
+            200
+          ],
+          "oStrides": [
+            1,
+            200
+          ],
+          "iDist": [
+            39600
+          ],
+          "oDist": [
+            39601
+          ]
+        }
+      }
+    },
+    {
+      "N": 96040,
+      "func": "d2z_1d",
+      "validated_replay": {
+        "expectation": "folded_first_stockham",
+        "interleaved_last_pass": false,
+        "first_fft_launch": "fft_rtc_fwd_len_196_factors_4_7_7_wgs_56_tpt_28_dim_1_dp_op_CI_CI_unitstride_sbrr",
+        "first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            196
+          ],
+          "batch": [
+            245
+          ],
+          "iStrides": [
+            1
+          ],
+          "oStrides": [
+            1
+          ],
+          "iDist": [
+            196
+          ],
+          "oDist": [
+            196
+          ]
+        },
+        "reference_first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            196,
+            245
+          ],
+          "batch": [
+            1
+          ],
+          "iStrides": [
+            1,
+            196
+          ],
+          "oStrides": [
+            1,
+            196
+          ],
+          "iDist": [
+            48020
+          ],
+          "oDist": [
+            48021
+          ]
+        }
+      }
+    },
+    {
+      "N": 2129920,
+      "func": "d2z_1d",
+      "validated_replay": {
+        "expectation": "folded_first_stockham",
+        "interleaved_last_pass": false,
+        "first_fft_launch": "fft_rtc_fwd_len_1040_factors_13_16_5_wgs_208_tpt_208_halfLds_dim_1_dp_op_CI_CI_unitstride_sbrr_dirReg",
+        "first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            1040
+          ],
+          "batch": [
+            1024
+          ],
+          "iStrides": [
+            1
+          ],
+          "oStrides": [
+            1
+          ],
+          "iDist": [
+            1040
+          ],
+          "oDist": [
+            1040
+          ]
+        },
+        "reference_first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            1040,
+            1024
+          ],
+          "batch": [
+            1
+          ],
+          "iStrides": [
+            1,
+            1040
+          ],
+          "oStrides": [
+            1,
+            1040
+          ],
+          "iDist": [
+            1064960
+          ],
+          "oDist": [
+            1064961
+          ]
+        }
+      }
+    },
+    {
+      "N": 87360,
+      "func": "z2d_1d",
+      "validated_replay": {
+        "expectation": "single_wave",
+        "interleaved_last_pass": false
+      }
+    },
+    {
+      "N": 78336,
+      "func": "z2d_1d",
+      "validated_replay": {
+        "expectation": "register_local_exchange",
+        "interleaved_last_pass": false
+      }
+    },
+    {
+      "N": 14198570,
+      "func": "z2d_1d",
+      "validated_replay": {
+        "expectation": "separate_rt",
+        "interleaved_last_pass": false
+      }
+    },
+    {
+      "N": 140250,
+      "func": "d2z_1d",
+      "validated_replay": {
+        "expectation": "packed_first_stockham",
+        "interleaved_last_pass": false,
+        "first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            255
+          ],
+          "batch": [
+            275
+          ],
+          "iStrides": [
+            1
+          ],
+          "oStrides": [
+            1
+          ],
+          "iDist": [
+            255
+          ],
+          "oDist": [
+            255
+          ]
+        },
+        "reference_first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            255
+          ],
+          "batch": [
+            275
+          ],
+          "iStrides": [
+            1
+          ],
+          "oStrides": [
+            1
+          ],
+          "iDist": [
+            255
+          ],
+          "oDist": [
+            255
+          ]
+        }
+      }
+    },
+    {
+      "N": 4941258,
+      "func": "d2z_1d",
+      "validated_replay": {
+        "expectation": "recursive_first",
+        "interleaved_last_pass": false,
+        "first_fft": {
+          "scheme": "CS_L1D_TRTRT",
+          "length": [
+            7203,
+            343
+          ],
+          "batch": [
+            1
+          ],
+          "iStrides": [
+            1,
+            7203
+          ],
+          "oStrides": [
+            1,
+            7203
+          ],
+          "iDist": [
+            2470629
+          ],
+          "oDist": [
+            2470630
+          ]
+        },
+        "reference_first_fft": {
+          "scheme": "CS_L1D_TRTRT",
+          "length": [
+            7203,
+            343
+          ],
+          "batch": [
+            1
+          ],
+          "iStrides": [
+            1,
+            7203
+          ],
+          "oStrides": [
+            1,
+            7203
+          ],
+          "iDist": [
+            2470629
+          ],
+          "oDist": [
+            2470630
+          ]
+        }
+      }
+    },
+    {
+      "N": 71500,
+      "func": "d2z_1d",
+      "validated_replay": {
+        "expectation": "merged_tr",
+        "interleaved_last_pass": false,
+        "first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            143,
+            250
+          ],
+          "batch": [
+            1
+          ],
+          "iStrides": [
+            250,
+            1
+          ],
+          "oStrides": [
+            1,
+            143
+          ],
+          "iDist": [
+            35750
+          ],
+          "oDist": [
+            35751
+          ]
+        },
+        "reference_first_fft": {
+          "scheme": "CS_KERNEL_STOCKHAM",
+          "length": [
+            143,
+            250
+          ],
+          "batch": [
+            1
+          ],
+          "iStrides": [
+            250,
+            1
+          ],
+          "oStrides": [
+            1,
+            143
+          ],
+          "iDist": [
+            35750
+          ],
+          "oDist": [
+            35751
+          ]
+        }
+      }
+    },
+    {
+      "N": 65536,
+      "func": "z2d_1d",
+      "validated_replay": {
+        "expectation": "unchanged_cc",
+        "interleaved_last_pass": false
+      }
+    },
+    {
+      "N": 65536,
+      "func": "d2z_1d",
+      "validated_replay": {
+        "expectation": "unchanged_cc",
+        "interleaved_last_pass": false
+      }
+    }
+  ],
+  "note": "Replay uses accepted EXP133 device plans. Candidate markers are generated on host; fold layouts are expected-input fixtures."
+}

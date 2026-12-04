@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-142",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "812615d2f3f7cf5691a839f82513b550eeac87d7",
+  "starting_experiment_commit": "42f776897da1bca32beb8e8e493fd6a2ccbf3c32",
+  "candidate_branch": "exp-142-pingpong-streaming",
+  "reference_policy": "Compare with the verified EXP141 parent that exposed the spills and the fixed official ROCm 7.2.2 baseline.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-142-leaf-map-build-20261125",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "31657aab432851be22a4f9379d101f69d1ea3ef7",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-142-leaf-map-validate-20261125",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "01:00:00",
+    "dependency": "afterok:1213565"
+  },
+  "acceptance": "One strict <1e-9 GPU validation pass per case and actual DP dispatch checks covering all 36 previously confirmed spilled RTC variants and real-fusion controls.",
+  "existing_build_validation": {
+    "build_record": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-build-20261125/build-provenance.json",
+    "evidence_record": "sbrr-validation.json"
+  },
+  "pending_build_validation": {
+    "build_config": "/public/home/zhangkewei/zr/experiments/EXP-142/runs/EXP-142-leaf-map-build-20261125/submit-manifest.json",
+    "build_config_sha256": "a72992741c412f5a057ced5c47ff52e62a7e75b190a5bea8d3622637a36ef37e",
+    "build_job_id": "1213565"
+  },
+  "post_build_validation": {
+    "script": "/public/home/zhangkewei/zr/experiments/EXP-142/scripts/validate_leaf_map.py",
+    "sha256": "ec2bde55aa8361a9a511019a4be6fbad7de49ae2ee44c24ddf7918c940fb724c",
+    "inputs": [
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-142/scripts/validate_device.cpp",
+        "sha256": "14c5e1b29d4574a4c36709124daf3ec390f70725de70da27214f769e11e48a06"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-142/scripts/validate_device.py",
+        "sha256": "39a8e5cf600e41fc54d61665a88c8f302e9d54e7562c4b5444bef1eaa6d47193"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-142/records/submission-20261125-v3/validation-matrix.json",
+        "sha256": "789bd9d7d544e8a08049713334ff7aa50c11ba274c87f70289b5f26d7def0e91"
+      }
+    ]
+  },
+  "sbrr_validation": {
+    "arm": "candidate",
+    "source": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-142/scripts/validate_device.cpp",
+      "sha256": "14c5e1b29d4574a4c36709124daf3ec390f70725de70da27214f769e11e48a06"
+    },
+    "support": {
+      "path": "/public/home/zhangkewei/zr/tools/fft_measurement/rocfft_measurement_support_v3.h",
+      "sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6"
+    },
+    "dispatch_parser": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-129/scripts/cc_dispatch.py",
+      "sha256": "45760678dd782e4cd8325936b811945211cd1830d3120608bb00a7e6c131fbd3"
+    },
+    "identity": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-139/artifacts/build/measurement/EXP-139-cc-precision-performance-built-20261119/device_identity",
+      "sha256": "c210e3db10d95706ffd328bdbfbbfc5e74d7beb8dad92716d86df6c6991e9a08"
+    },
+    "matrix": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-142/records/submission-20261125-v3/validation-matrix.json",
+      "sha256": "789bd9d7d544e8a08049713334ff7aa50c11ba274c87f70289b5f26d7def0e91"
+    }
+  }
+}

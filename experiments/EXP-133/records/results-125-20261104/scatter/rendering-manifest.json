@@ -1,0 +1,84 @@
+{
+  "complete": true,
+  "measurement_job": "1031614",
+  "source_report": "/public/home/zhangkewei/zr/experiments/EXP-133/records/results-125-20261104/审计与分析.json",
+  "source_report_sha256": "954d28b8b8d1e89a228615791ced319ca5764a0846e9e123ee1dddde9351ea4c",
+  "source_points": 15000,
+  "shown": 14984,
+  "statistically_removed_samples": 0,
+  "x_scale": "log2 N, original integer labels",
+  "y_range": [
+    0.5,
+    1.5
+  ],
+  "outputs": [
+    {
+      "direction": "z2d",
+      "sizes": 125,
+      "source_samples": 7500,
+      "shown": 7491,
+      "hidden_below_0p5": 9,
+      "median_points": 250,
+      "files": [
+        "EXP133-TRTRT-125-fusion-z2d.png",
+        "EXP133-TRTRT-125-fusion-z2d.svg",
+        "EXP133-TRTRT-125-fusion-z2d.pdf"
+      ]
+    },
+    {
+      "direction": "d2z",
+      "sizes": 125,
+      "source_samples": 7500,
+      "shown": 7493,
+      "hidden_below_0p5": 7,
+      "median_points": 250,
+      "files": [
+        "EXP133-TRTRT-125-fusion-d2z.png",
+        "EXP133-TRTRT-125-fusion-d2z.svg",
+        "EXP133-TRTRT-125-fusion-d2z.pdf"
+      ]
+    }
+  ],
+  "files": {
+    "EXP133-TRTRT-125-fusion-z2d.png": {
+      "bytes": 249990,
+      "sha256": "342da69e85ada563e5d27b8f650fd71c8d784e5abe2923521368948253b8c5df"
+    },
+    "EXP133-TRTRT-125-fusion-z2d.svg": {
+      "bytes": 1763941,
+      "sha256": "2ffd377b4feee66d14db1f00980881d80a80916ef8991a8f5416d639b8adfbe7"
+    },
+    "EXP133-TRTRT-125-fusion-z2d.pdf": {
+      "bytes": 85670,
+      "sha256": "44f7823722a8e0a52f411591d62daf6dec8bb6a98b09a9ac7908cc7eb180aad1"
+    },
+    "EXP133-TRTRT-125-fusion-d2z.png": {
+      "bytes": 249808,
+      "sha256": "3065fd6e221fcd91c822e87a3647dee02911096ff91b6b54d349dfc096a9ecb3"
+    },
+    "EXP133-TRTRT-125-fusion-d2z.svg": {
+      "bytes": 1764300,
+      "sha256": "3f0083b3daf53e9046317c6ea4523ae46907681b6db649db218004c339d7b47d"
+    },
+    "EXP133-TRTRT-125-fusion-d2z.pdf": {
+      "bytes": 86114,
+      "sha256": "de3bee02a6ba3503ae48b3b554c3c5132f035c31e72cadd7726d13113ee634f1"
+    },
+    "raw-samples.csv": {
+      "bytes": 1527349,
+      "sha256": "3d24bbfd0c41338e261d0b99afb98bac41ffa4f026f03571fd2fc630162cb7eb"
+    },
+    "medians.csv": {
+      "bytes": 80482,
+      "sha256": "c57f9a68a902fffdcbf74f429f17c4a2a9f19f2dba3eb548b3b1cbf6d7a8d9f0"
+    },
+    "README.md": {
+      "bytes": 1223,
+      "sha256": "e8761245982ba60676a698208274754a219e288752a7d4a01a8ca69b342a98d1"
+    },
+    "plot_trtrt_expanded.py": {
+      "bytes": 11207,
+      "sha256": "50e5e899f896e2c371c3697b8c28cbf70587f0d54fd8c30bd45aff5f5ed457d1"
+    }
+  }
+}

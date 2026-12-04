@@ -1,0 +1,107 @@
+{
+  "submissions": {
+    "pilot": "1169318",
+    "screen": "1169320",
+    "build": "1169372",
+    "validation": "1170006",
+    "performance": {
+      "performance-01": "1170007",
+      "performance-02": "1170008"
+    },
+    "parents": 300,
+    "directional_cases": 552
+  },
+  "source_before": "69e23122271946d9d572801153c0ce444d8a20e9",
+  "source_after": "a75c17aae4db022c461198720eb51ed6ee374b3f",
+  "numerical_validated": 553,
+  "extra_validated": 11,
+  "unique_parents": 300,
+  "directional_cases": 552,
+  "devices": {
+    "1170007": {
+      "count": 1,
+      "uuid": "30303134633035323431343232383631",
+      "arch": "gfx936:sramecc+:xnack-",
+      "runtime_version": 60326113,
+      "driver_version": 60326113
+    },
+    "1170008": {
+      "count": 1,
+      "uuid": "30303134633035323431343232383631",
+      "arch": "gfx936:sramecc+:xnack-",
+      "runtime_version": 60326113,
+      "driver_version": 60326113
+    }
+  },
+  "performance_by_type": {
+    "z2z_1d": {
+      "count": 232,
+      "speedup_median": 3.2522358793586257,
+      "speedup_min": 2.2021476240324085,
+      "speedup_max": 7.058811964937675,
+      "faster": 232,
+      "separated_slower": 0
+    },
+    "d2z_1d": {
+      "count": 160,
+      "speedup_median": 3.232319943412855,
+      "speedup_min": 2.0694980611679377,
+      "speedup_max": 6.237081167042835,
+      "faster": 160,
+      "separated_slower": 0
+    },
+    "z2d_1d": {
+      "count": 160,
+      "speedup_median": 3.173196536620157,
+      "speedup_min": 2.1190019296788902,
+      "speedup_max": 6.020240402231691,
+      "faster": 160,
+      "separated_slower": 0
+    }
+  },
+  "speedup_previous_median": 3.2200818175720687,
+  "speedup_official_median": 3.692662775011247,
+  "direction_counts": {
+    "z2z_1d": 232,
+    "d2z_1d": 160,
+    "z2d_1d": 160
+  },
+  "separated_slower": [],
+  "strongest": [
+    {
+      "N": 14745600,
+      "func": "z2z_1d",
+      "speedup_previous_median": 7.058811964937675,
+      "previous_median_ms": 17.90847396850586,
+      "candidate_median_ms": 2.537037968635559
+    },
+    {
+      "N": 2544696,
+      "func": "z2z_1d",
+      "speedup_previous_median": 6.737775559865588,
+      "previous_median_ms": 3.052478551864624,
+      "candidate_median_ms": 0.4530395120382309
+    },
+    {
+      "N": 5904900,
+      "func": "z2z_1d",
+      "speedup_previous_median": 6.384802113222275,
+      "previous_median_ms": 7.083037853240967,
+      "candidate_median_ms": 1.1093590259552002
+    },
+    {
+      "N": 11809800,
+      "func": "d2z_1d",
+      "speedup_previous_median": 6.237081167042835,
+      "previous_median_ms": 7.132719993591309,
+      "candidate_median_ms": 1.143599033355713
+    },
+    {
+      "N": 16402500,
+      "func": "z2z_1d",
+      "speedup_previous_median": 6.030659643273477,
+      "previous_median_ms": 18.835912704467773,
+      "candidate_median_ms": 3.1233586072921753
+    }
+  ]
+}

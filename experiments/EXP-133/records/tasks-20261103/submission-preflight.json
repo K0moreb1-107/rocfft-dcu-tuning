@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "trtrt_cases": 50,
+  "unique_N": 25,
+  "regressions": 3,
+  "performance_processes": 100,
+  "formal_samples": 3000,
+  "validation_script_sha256": "98bd7471897a7182f5635af5efbcf71c442b1378a7cfeb28cdf8a7cca54d6638",
+  "validation_input_keys": [
+    "profile",
+    "cases",
+    "sample_N",
+    "regressions",
+    "binary",
+    "binary_sha256",
+    "identity_binary",
+    "identity_binary_sha256",
+    "plan_probe_source",
+    "plan_probe_source_sha256",
+    "reference_build_record",
+    "reference_source_commit",
+    "reference_library_sha256",
+    "scope",
+    "dependency_manifest",
+    "dependency_manifest_sha256"
+  ],
+  "build_source_commit": "32259fdd684a66fb570e7a6826ed214f3e02a98f",
+  "build_library_sha256": "f9873ad7b0299cfe4df28f01ecbb56dd64329ca26de4e55e0847345741826723",
+  "manager_validation_preview_passed": true
+}

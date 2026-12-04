@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-137",
+  "gpu_arch": "gfx936",
+  "run_id": "EXP-137-cc-odd-inverse-rows-queue-20261111",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "01:00:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "dependency": "afterok:1096554"
+  },
+  "revalidated_measurement": {
+    "validation_arm": "candidate",
+    "validation_config": "/public/home/zhangkewei/zr/experiments/EXP-137/runs/EXP-137-cc-odd-inverse-rows-validate-20261111/submit-manifest.json",
+    "validation_job_id": "1096554",
+    "measurement_config": "/public/home/zhangkewei/zr/configs/experiments/EXP-137-cc-odd-inverse-rows-performance-20261111.json",
+    "measurement_config_sha256": "9dfbb1e7578b0fd84ba9d0e1307b36c710091c895f24a9ef402dd281cba770cd"
+  }
+}
