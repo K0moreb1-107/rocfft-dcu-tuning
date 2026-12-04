@@ -171,8 +171,8 @@ struct StockhamKernelTRTRTReal : StockhamKernelRR
             StatementList stage_row0{
                 Assign{lds_complex[idx], LoadGlobal{buf, (idx + Literal{1}) * Literal{l}}}};
             s += If{block_id == 0,
-                    {For{idx, thread_id, idx < Literal{half_r}, workgroup_size, stage_row0},
-                     sync_threads()}};
+                    {For{idx, thread_id, idx < Literal{half_r}, workgroup_size, stage_row0}}};
+            s += If{block_id == 0, sync_threads()};
 
             auto load_row0 = [&](Expression j, unsigned int reg) -> StatementList {
                 Variable ridx{"trtrt_odd_j_" + std::to_string(reg), "const unsigned int"};
