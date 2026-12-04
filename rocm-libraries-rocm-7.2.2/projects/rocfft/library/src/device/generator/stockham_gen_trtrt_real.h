@@ -144,7 +144,62 @@ struct StockhamKernelTRTRTReal : StockhamKernelRR
                     Assign{target, val}};
         };
 
-        s += If{active, pass_io(true, lane, load)};
+        if(direction == -1)
+        {
+            s += If{active, pass_io(true, lane, load)};
+            return s;
+        }
+
+        // Row 0 of odd z2d K1 is self-conjugate; load each unique Hermitian bin once.
+        if(registers && factors.size() == 1 && threads_per_transform == 1)
+        {
+            StatementList row0{Assign{R[0], LoadGlobal{buf, Literal{0}}}};
+            for(unsigned int j = 1; j <= half_r; ++j)
+            {
+                Variable v{"trtrt_odd_r0_v_" + std::to_string(j), "scalar_type"};
+                row0 += Declaration{v, LoadGlobal{buf, Literal{j} * Literal{l}}};
+                row0 += Assign{R[j], v};
+                row0 += Assign{R[r - j], ComplexLiteral{v.x(), -v.y()}};
+            }
+            s += If{active, {If{row == Literal{0}, row0}, Else{pass_io(true, lane, load)}}};
+            return s;
+        }
+
+        if(registers)
+        {
+            Variable idx{"trtrt_odd_r0_idx", "unsigned int"};
+            StatementList stage_row0{
+                Assign{lds_complex[idx], LoadGlobal{buf, (idx + Literal{1}) * Literal{l}}}};
+            s += If{block_id == 0,
+                    {For{idx, thread_id, idx < Literal{half_r}, workgroup_size, stage_row0},
+                     sync_threads()}};
+
+            auto load_row0 = [&](Expression j, unsigned int reg) -> StatementList {
+                Variable ridx{"trtrt_odd_j_" + std::to_string(reg), "const unsigned int"};
+                Variable val{"trtrt_odd_v0_" + std::to_string(reg), "scalar_type"};
+                return {Declaration{ridx, j},
+                        Declaration{val},
+                        If{ridx == Literal{0}, {Assign{val, LoadGlobal{buf, Literal{0}}}}},
+                        ElseIf{ridx <= Literal{half_r}, {Assign{val, lds_complex[ridx - Literal{1}]}}},
+                        Else{{Assign{val, lds_complex[Literal{r} - ridx - Literal{1}]},
+                              Assign{val.y(), -val.y()}}},
+                        Assign{R[reg], val}};
+            };
+            s += If{active,
+                    {If{row == Literal{0}, pass_io(true, lane, load_row0)},
+                     Else{pass_io(true, lane, load)}}};
+            s += If{block_id == 0, sync_threads()};
+            return s;
+        }
+
+        Variable j{"trtrt_odd_r0_j", "unsigned int"};
+        Variable val{"trtrt_odd_r0_v", "scalar_type"};
+        StatementList stage_row0{
+            Declaration{val, LoadGlobal{buf, j * Literal{l}}},
+            Assign{lds_complex[j], val},
+            If{j > Literal{0}, {Assign{lds_complex[Literal{r} - j], ComplexLiteral{val.x(), -val.y()}}}}};
+        s += If{block_id == 0, {For{j, thread_id, j <= Literal{half_r}, workgroup_size, stage_row0}}};
+        s += If{And{active, row != Literal{0}}, pass_io(true, lane, load)};
         return s;
     }
 

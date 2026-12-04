@@ -134,7 +134,8 @@ RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&   
         const bool ordinary_sbrc
             = node.scheme == CS_KERNEL_STOCKHAM_BLOCK_RC && node.sbrcTranstype == TILE_ALIGNED
               && node.precision == rocfft_precision_double && node.ebtype == EmbeddedType::NONE
-              && callback_type == CallbackType::NONE && specs->direct_to_from_reg;
+              && node.fuseBlue == BFT_NONE && callback_type == CallbackType::NONE
+              && specs->direct_to_from_reg;
 
         specs->real_io         = node.real_io;
         specs->packed_tr_input = packed_tr_input_available(node, *specs, callback_type);
