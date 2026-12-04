@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-144",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp129-cc-generic-clean-20261031",
+  "starting_stable_commit": "812615d2f3f7cf5691a839f82513b550eeac87d7",
+  "starting_experiment_commit": "83a904bb",
+  "candidate_branch": "exp-144-trtrt-real-odd-fusion",
+  "reference_policy": "Compare with EXP143 v4 (4d0fe617, archive 83a904bb), official ROCm 7.2.2, and latest A800 reference test_fft_261201.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-144-trtrt-real-odd-v4b-build-20261204",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "a1fbe062bcedd7c9205b7e661b1607327d0a36fc",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_ODD_REAL_FUSION": "ON"
+    }
+  },
+  "run_id": "EXP-144-trtrt-real-odd-v4b-build-20261204",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 16,
+    "time_limit": "02:00:00",
+    "exclude": "a01r4n05"
+  },
+  "acceptance": "Build EXP144 v4 gfx936 library adding BFT_NONE Bluestein SBRC static-load guard and odd z2d row-0 single-load deduplication."
+}
