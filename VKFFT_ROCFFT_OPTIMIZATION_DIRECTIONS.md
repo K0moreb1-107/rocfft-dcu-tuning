@@ -8021,3 +8021,14 @@ z2d 在合并末段的半容量共享存储路径中，复用末轮前已有的�
   - 40,743 例 `v4` 汇总：`experiments/EXP-144/runs/EXP-144-full-16-24-v4-20261203/summary.json`
   - 官方静态存档：`results/reference/official_rocm722/gfx936/manifest.json`（`40,742` 行）
 - **最终决定**：**晋升 `EXP-144 v4b` 为最新稳定版本**，以 `--no-ff` 合并 `exp-144-trtrt-real-odd-fusion` 至 `main`，打不可变标签 `stable-main-exp144-real-fusion-20261204` 并推送 `origin`。
+
+## EXP-145　递归半谱与大尺寸复数 FFT 的块列分解（2026-12-06）
+
+从稳定标签 `stable-main-exp144-real-fusion-20261204`、提交 `a0b22ddb41d9df7f36a43c7cfe5c8e1834d54571` 建立 `exp-145-recursive-fft-layout`。首轮在 gfx936、FP64、1D、batch 1、非原位、单位步长、`2^22 ≤ N < 2^24` 的默认计划中试验两条独立路径。
+
+- 奇数 `d2z/z2d` 保留直接 Stockham 首核，按变换方向排列两条轴，在半谱临时缓冲上递归执行后续复数行变换。`N=4204629` 使用直接轴 1573、递归轴 2673。已有直接因子对的长度保留四核路径。
+- 大尺寸 `z2z` 在原本需要递归 TRTRT 的内层子问题中选择 SBCC，吸收列变换和中间 twiddle。第二阶段有对应 SBRC 时采用 CC/RC，否则采用 CC/行 FFT/转置。`9828000` 的内层为 `52×63`，`8396640` 的内层为 `84×49`。
+- 修改入口为 rocFFT 的 `library/src/{CMakeLists.txt,tree_node_real.cpp,node_factory.cpp}`。两个构建开关分别为 `ROCFFT_RECURSIVE_ODD_REAL`、`ROCFFT_RECURSIVE_BLOCK_ROW`。实现提交由 `configs/experiments/EXP-145-recursive-layout-v1-build-20261206.json` 的 `build.source_commit` 定位。
+- 上一有效库为 EXP-144 v4b，SHA-256 `16485ae95ca1f2805118a5f52604328091fcd731097526c5efc6fb49c0586a50`。固定基线取 gfx936 官方 7.2.2 静态归档，A800 取 `test_fft_261201`，按相同变换、N 和 batch 比较 10/20 FFT 事件中位数。
+- CPU 索引与数值检查见 `experiments/EXP-145/records/cpu-layout.json`。GPU 验收矩阵见同目录 `validation-matrix.json`，先跑两个 smoke，再覆盖两个方向、CC/RC、CRT 和直接路径对照。要求误差小于 `1e-9` 且实际 GPU 派发符合矩阵，随后按 v4 协议报告 `T_prev/T_exp`、`T_official/T_exp`、相对 A800 性能及过线数。
+- 构建作业编号及日志由 `experiments/EXP-145/runs/EXP-145-recursive-layout-v1-build-20261206/` 的提交记录保存。当前阶段为实验实现，GPU 正确性、逐例中位数、加速比和晋升决定待后续作业。

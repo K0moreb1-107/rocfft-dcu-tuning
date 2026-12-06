@@ -147,16 +147,28 @@ bool RealTransCmplxNode::TryBuildTRTRTOddRealTree(const TreeNode& fftPlan, size_
        || deviceProp.sharedMemPerBlock < tileX * (tileX + 1) * 2 * sizeof(double))
         return false;
 
-    if(fftPlan.length.size() < 2)
+    if(fftPlan.length.size() < 2 || fftPlan.length.back() <= 1)
         return false;
-    const size_t l = fftPlan.length.back();
-    const size_t r = fftPlan.length.front() / l;
-    if(l <= 1 || r <= 1 || l * r != n || (l % 2 == 0) || (r % 2 == 0))
+    size_t l = fftPlan.length.back();
+    size_t r = fftPlan.length.front() / l;
+    if(r <= 1 || l * r != n || (l % 2 == 0) || (r % 2 == 0))
         return false;
 
-    if(!pool.has_function(FMKey(l, precision, CS_KERNEL_STOCKHAM))
-       || !pool.has_function(FMKey(r, precision, CS_KERNEL_STOCKHAM)))
-        return false;
+    const bool inv      = direction == 1;
+    const bool direct_l = pool.has_function(FMKey(l, precision));
+    const bool direct_r = pool.has_function(FMKey(r, precision));
+    const bool recurse  = !direct_l || !direct_r;
+    if(recurse)
+    {
+        if(!ROCFFT_RECURSIVE_ODD_REAL || !is_device_gcn_arch(deviceProp, "gfx936")
+           || n < (1u << 22) || n >= (1u << 24) || (!direct_l && !direct_r))
+            return false;
+
+        // Only K1 does special Hermitian I/O.  Leave the composite axis to K3,
+        // which operates on contiguous complex rows of the compact workspace.
+        if(inv ? !direct_r : !direct_l)
+            std::swap(l, r);
+    }
 
     const size_t hl = (l + 1) / 2;
     const size_t p  = (r + 1) / 2;
@@ -169,8 +181,7 @@ bool RealTransCmplxNode::TryBuildTRTRTOddRealTree(const TreeNode& fftPlan, size_
     if(gMid.first * gMid.second > maxGrid || gOut.first * gOut.second > maxGrid)
         return false;
 
-    const bool inv = direction == 1;
-    auto       k1  = NodeFactory::CreateNodeFromScheme(CS_KERNEL_STOCKHAM, this);
+    auto k1        = NodeFactory::CreateNodeFromScheme(CS_KERNEL_STOCKHAM, this);
     k1->dimension  = 1;
     k1->length     = inv ? std::vector<size_t>{r, hl} : std::vector<size_t>{l, p};
     k1->outputLength = k1->length;
@@ -193,15 +204,28 @@ bool RealTransCmplxNode::TryBuildTRTRTOddRealTree(const TreeNode& fftPlan, size_
     k2->allowedOutArrayTypes = {rocfft_array_type_complex_interleaved};
     k2->comments.push_back("EXP144 compact odd TRTRT half-spectrum K2");
 
-    auto k3        = NodeFactory::CreateNodeFromScheme(CS_KERNEL_STOCKHAM, this);
-    k3->dimension  = 1;
-    k3->length     = k2->outputLength;
-    k3->outputLength = k3->length;
-    k3->allowInplace = true;
-    k3->allowOutofplace = true;
-    k3->allowedOutBuf = OB_TEMP | OB_TEMP_CMPLX_FOR_REAL;
-    k3->allowedOutArrayTypes = {rocfft_array_type_complex_interleaved};
+    NodeMetaData row(this);
+    row.dimension = 1;
+    row.length    = k2->outputLength;
+    auto k3 = NodeFactory::CreateExplicitNode(row, this, recurse ? CS_NONE : CS_KERNEL_STOCKHAM);
+    if(recurse && k3->scheme != CS_L1D_TRTRT && k3->scheme != CS_L1D_CC
+       && k3->scheme != CS_L1D_CRT)
+        return false;
+    k3->RecursiveBuildTree();
+    k3->outputLength = k2->outputLength;
+    // Assignment runs on leaves.  Keep every intermediate in the two complex
+    // workspaces and reserve the public output for K4 and its store callback.
+    std::vector<TreeNode*> leaves;
+    std::vector<FuseShim*> shims;
+    k3->CollectLeaves(leaves, shims);
+    for(auto* leaf : leaves)
+    {
+        leaf->allowedOutBuf &= OB_TEMP | OB_TEMP_CMPLX_FOR_REAL;
+        leaf->allowedOutArrayTypes = {rocfft_array_type_complex_interleaved};
+    }
     k3->comments.push_back("EXP144 compact odd TRTRT half-spectrum K3");
+    if(recurse)
+        k3->comments.push_back("recursive complex rows of the odd half-spectrum");
 
     auto k4        = NodeFactory::CreateNodeFromScheme(CS_KERNEL_TRANSPOSE, this);
     k4->dimension  = 2;

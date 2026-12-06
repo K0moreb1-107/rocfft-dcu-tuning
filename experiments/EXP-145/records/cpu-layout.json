@@ -1,0 +1,19 @@
+{
+  "device": "local CPU",
+  "reference": "numpy.fft",
+  "numpy": "2.3.5",
+  "precision": "FP64",
+  "seed": 145,
+  "metric": "max absolute difference / max absolute reference",
+  "tolerance": 1e-12,
+  "errors": {
+    "complex_row_121x32_back": 4.439332296045305e-16,
+    "complex_row_121x32_fwd": 4.086168990423269e-16,
+    "complex_row_52x63_back": 4.372602443550974e-16,
+    "complex_row_52x63_fwd": 3.973112163452756e-16,
+    "complex_row_84x49_back": 4.886628903478364e-16,
+    "complex_row_84x49_fwd": 4.525453460670396e-16,
+    "d2z_4204629": 7.783852793281405e-16,
+    "z2d_4204629": 7.714441196762602e-16
+  }
+}
