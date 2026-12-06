@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-145",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp144-real-fusion-20261204",
+  "starting_stable_commit": "a0b22ddb41d9df7f36a43c7cfe5c8e1834d54571",
+  "starting_experiment_commit": "a0b22ddb41d9df7f36a43c7cfe5c8e1834d54571",
+  "candidate_branch": "exp-145-recursive-fft-layout",
+  "reference_policy": "Compare against stable EXP-144 v4b (16485ae95ca1f2805118a5f52604328091fcd731097526c5efc6fb49c0586a50), archived official ROCm 7.2.2 and the exact A800 10/20 case. Use adjacent exclusive-card runs for v4b and EXP-145.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-145-recursive-layout-v1-build-20261206",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "1d9f364ce9ab527dc154c73f3115ba393fa5c370",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_ODD_REAL_FUSION": "ON",
+      "ROCFFT_RECURSIVE_ODD_REAL": "ON",
+      "ROCFFT_RECURSIVE_BLOCK_ROW": "ON"
+    }
+  },
+  "run_id": "EXP-145-recursive-layout-v1-validate-20261206",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "01:00:00"
+  },
+  "acceptance": "Two smoke cases first. Require strict numerical error <1e-9 and actual dispatch of recursive half-spectrum, block CC or CRT, and explicit direct-path controls. Record all errors in the remaining matrix.",
+  "existing_build_validation": {
+    "build_record": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-recursive-layout-v1-build-20261206/build-provenance.json",
+    "evidence_record": "recursive-validation.json"
+  },
+  "sbrr_validation": {
+    "arm": "candidate",
+    "source": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-144/scripts/validate_device.cpp",
+      "sha256": "14c5e1b29d4574a4c36709124daf3ec390f70725de70da27214f769e11e48a06"
+    },
+    "support": {
+      "path": "/public/home/zhangkewei/zr/tools/fft_measurement/rocfft_measurement_support_v3.h",
+      "sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6"
+    },
+    "dispatch_parser": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-129/scripts/cc_dispatch.py",
+      "sha256": "45760678dd782e4cd8325936b811945211cd1830d3120608bb00a7e6c131fbd3"
+    },
+    "identity": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-139/artifacts/build/measurement/EXP-139-cc-precision-performance-built-20261119/device_identity",
+      "sha256": "c210e3db10d95706ffd328bdbfbbfc5e74d7beb8dad92716d86df6c6991e9a08"
+    },
+    "matrix": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-145/records/validation-matrix.json",
+      "sha256": "69a858bbbfcb8e64fc58e1063729fa5c74121928f7a003f74bf38582ad4784a8"
+    }
+  },
+  "post_build_validation": {
+    "script": "/public/home/zhangkewei/zr/experiments/EXP-145/scripts/validate_recursive.py",
+    "sha256": "0b12f295538ad7bcf8f2f005ffc24cfe6de6cb109486c0b2d5a39eaa221d7a36",
+    "inputs": [
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-144/scripts/validate_device.py",
+        "sha256": "39a8e5cf600e41fc54d61665a88c8f302e9d54e7562c4b5444bef1eaa6d47193"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-144/scripts/validate_device.cpp",
+        "sha256": "14c5e1b29d4574a4c36709124daf3ec390f70725de70da27214f769e11e48a06"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/tools/fft_measurement/rocfft_measurement_support_v3.h",
+        "sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-129/scripts/cc_dispatch.py",
+        "sha256": "45760678dd782e4cd8325936b811945211cd1830d3120608bb00a7e6c131fbd3"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/records/validation-matrix.json",
+        "sha256": "69a858bbbfcb8e64fc58e1063729fa5c74121928f7a003f74bf38582ad4784a8"
+      }
+    ]
+  }
+}
