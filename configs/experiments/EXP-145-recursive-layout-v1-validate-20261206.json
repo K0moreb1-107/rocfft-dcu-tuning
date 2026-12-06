@@ -29,7 +29,8 @@
     "cpus": 8,
     "node_exclusive": true,
     "exclude": "a01r4n05",
-    "time_limit": "01:00:00"
+    "time_limit": "01:00:00",
+    "dependency": "afterok:1357738"
   },
   "acceptance": "Two smoke cases first. Require strict numerical error <1e-9 and actual dispatch of recursive half-spectrum, block CC or CRT, and explicit direct-path controls. Record all errors in the remaining matrix.",
   "existing_build_validation": {
@@ -84,5 +85,10 @@
         "sha256": "69a858bbbfcb8e64fc58e1063729fa5c74121928f7a003f74bf38582ad4784a8"
       }
     ]
+  },
+  "pending_build_validation": {
+    "build_config": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-recursive-layout-v1-build-20261206/submit-manifest.json",
+    "build_config_sha256": "1edae7a1a0bbfc6013c2dd337c99780d2afb13753122335e6a8675c8befaadff",
+    "build_job_id": "1357738"
   }
 }
