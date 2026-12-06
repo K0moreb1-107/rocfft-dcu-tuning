@@ -70,8 +70,8 @@ def main():
     mgr = device.mgr
     cfg = mgr.load(args.config)
     spec = cfg["sbrr_validation"]
-    for item in cfg["post_build_validation"]["inputs"]:
-        device.checked(item)
+    device.checked({"path": __file__, "sha256": cfg["post_build_validation"]["sha256"]})
+    device.checked(spec["driver"])
     built = device.read(mgr.inside(args.build_record))
     requested = built["plan"]["source_identity"]["requested_commit"]
     mgr.require(built["complete"] and requested == cfg["build"]["source_commit"],

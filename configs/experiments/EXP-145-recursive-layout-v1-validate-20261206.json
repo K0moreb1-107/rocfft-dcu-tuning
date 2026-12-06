@@ -58,28 +58,16 @@
     "matrix": {
       "path": "/public/home/zhangkewei/zr/experiments/EXP-145/records/validation-matrix.json",
       "sha256": "69a858bbbfcb8e64fc58e1063729fa5c74121928f7a003f74bf38582ad4784a8"
+    },
+    "driver": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-144/scripts/validate_device.py",
+      "sha256": "39a8e5cf600e41fc54d61665a88c8f302e9d54e7562c4b5444bef1eaa6d47193"
     }
   },
   "post_build_validation": {
     "script": "/public/home/zhangkewei/zr/experiments/EXP-145/scripts/validate_recursive.py",
-    "sha256": "0b12f295538ad7bcf8f2f005ffc24cfe6de6cb109486c0b2d5a39eaa221d7a36",
+    "sha256": "9a80892a33db087d476b0e8930ff950ec94392845903ebaa2dd42d65b3336d7e",
     "inputs": [
-      {
-        "path": "/public/home/zhangkewei/zr/experiments/EXP-144/scripts/validate_device.py",
-        "sha256": "39a8e5cf600e41fc54d61665a88c8f302e9d54e7562c4b5444bef1eaa6d47193"
-      },
-      {
-        "path": "/public/home/zhangkewei/zr/experiments/EXP-144/scripts/validate_device.cpp",
-        "sha256": "14c5e1b29d4574a4c36709124daf3ec390f70725de70da27214f769e11e48a06"
-      },
-      {
-        "path": "/public/home/zhangkewei/zr/tools/fft_measurement/rocfft_measurement_support_v3.h",
-        "sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6"
-      },
-      {
-        "path": "/public/home/zhangkewei/zr/experiments/EXP-129/scripts/cc_dispatch.py",
-        "sha256": "45760678dd782e4cd8325936b811945211cd1830d3120608bb00a7e6c131fbd3"
-      },
       {
         "path": "/public/home/zhangkewei/zr/experiments/EXP-145/records/validation-matrix.json",
         "sha256": "69a858bbbfcb8e64fc58e1063729fa5c74121928f7a003f74bf38582ad4784a8"
