@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "policy": "FFT-event-cufft261012-single-v3",
+  "gpu_arch": "gfx936",
+  "timing_source_sha256": "b28fe276cf55c917c621820da9d0686289936434edbbb8bb25c40f89d28af771",
+  "timing_support_sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6",
+  "timing_warmups": 10,
+  "event_iterations": 30,
+  "a100_reference": {
+    "dataset": "test_fft_261012",
+    "manifest": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/manifest.json",
+    "manifest_sha256": "9ff261260c8b8a3f96baff9746c962e7a10a07bbed3b417e8176a8564d208c5c",
+    "median_table": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/medians.csv",
+    "median_table_sha256": "4153c23ffd6c59328a813360180ea77c3594f62d7489ecc60d193ad117e645b6",
+    "source": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/test_fft/src/fft_test_1d.cu",
+    "source_sha256": "f48f52127a94e682da854cb4036ffbbaf150bd2de18753c3f0c8f426916e6f35",
+    "warmups": 10,
+    "event_iterations": 30,
+    "input_pattern": "linear_index_real_imaginary_zero",
+    "comparison": "cross_device_reference",
+    "source_binary_correspondence_verified": false
+  },
+  "experiment": "EXP-145",
+  "run_id": "EXP-145-layout-counters-v1-20261208",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "02:00:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05"
+  },
+  "cases": [
+    {
+      "N": 4298008,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 5173389,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 8646880,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 8656128,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 9828000,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 8388608,
+      "func": "z2z_1d"
+    },
+    {
+      "N": 15132040,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 15132040,
+      "func": "z2d_1d"
+    }
+  ],
+  "case_scope": "Matched dispatch and cache/scratch counters on previously measured full-v4 cases.",
+  "arms": {
+    "official": {
+      "registry_id": "install-exp096-official"
+    },
+    "previous": {
+      "registry_id": "EXP-144-trtrt-real-odd-v4b-build-20261204"
+    },
+    "candidate": {
+      "build_record": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-recursive-layout-v1-build-20261206/build-provenance.json"
+    }
+  },
+  "arm_labels": {
+    "official": "ROCm 7.2.2 archive identity",
+    "previous": "EXP-144 v4b",
+    "candidate": "EXP-145 v1"
+  },
+  "comparison_kind": "layout_counter_diagnostic",
+  "acceptance": "Verify both measured libraries and numerical outputs. Record matched default kernels, registers, scratch, LDS and L2 reads/writes. Formal timings are in job 1357787.",
+  "layout_profile": {
+    "formal": false,
+    "timing_job": "1357787",
+    "mode_count": 4,
+    "cases": [
+      {
+        "N": 4298008,
+        "func": "z2z_1d",
+        "reason": "CRT 289x8 loss"
+      },
+      {
+        "N": 5173389,
+        "func": "z2z_1d",
+        "reason": "CRT 289x9 loss"
+      },
+      {
+        "N": 8646880,
+        "func": "z2z_1d",
+        "reason": "CRT 289x16 loss"
+      },
+      {
+        "N": 8656128,
+        "func": "z2z_1d",
+        "reason": "CRT 289x13 gain"
+      },
+      {
+        "N": 9828000,
+        "func": "z2z_1d",
+        "reason": "CRT 52x63 gain"
+      },
+      {
+        "N": 8388608,
+        "func": "z2z_1d",
+        "reason": "direct-plan control"
+      },
+      {
+        "N": 15132040,
+        "func": "d2z_1d",
+        "reason": "even real forward near threshold"
+      },
+      {
+        "N": 15132040,
+        "func": "z2d_1d",
+        "reason": "same even length inverse"
+      }
+    ],
+    "profile_arms": [
+      "candidate",
+      "previous"
+    ],
+    "capture_processes": 64,
+    "binary": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-145/artifacts/cache/EXP-145-recursive-layout-v1-validate-20261206/validate_device",
+      "sha256": "927400d0e79cfacb6382b048d223e4a83c0c5ed1d3d5cf4e808e3d9a70e8c1f6"
+    },
+    "identity": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-139/artifacts/build/measurement/EXP-139-cc-precision-performance-built-20261119/device_identity",
+      "sha256": "c210e3db10d95706ffd328bdbfbbfc5e74d7beb8dad92716d86df6c6991e9a08"
+    },
+    "paired_preregistration": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-recursive-layout-v1-paired-full-v4-20261206/preregistration.json",
+      "sha256": "c90068df359d77558553b0d5d2c04e7583cd4dc01d52741566901e2abfcedef8"
+    }
+  },
+  "diagnostic": {
+    "script": "/public/home/zhangkewei/zr/experiments/EXP-145/scripts/profile_layout.py",
+    "sha256": "0406ea7c64cfdf2f981b1668446649e53f7642084f7aa697497cec321586d17d",
+    "inputs": [
+      {
+        "path": "/public/home/zhangkewei/zr/manage.py",
+        "sha256": "e45dea313a931a10575d57684568a5ee0629c95da1272442274674b04457a223"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/jobs/workspace_task.slurm",
+        "sha256": "a96f676dc98502aafe3d78f0f4533833d195e6e7aafe0bd797491489d9c2009d"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/tools/workspace_manager/__init__.py",
+        "sha256": "2159044b06526336a64fcc63c6f2e2a45336f1915fef1468d2949d7a3e243430"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/tools/workspace_manager/manager.py",
+        "sha256": "b5f6acde7e9fe27ea2960e5c92dfd893689a1fb5e7ac52c0f1b635364d209619"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/tools/workspace_manager/diagnostics.py",
+        "sha256": "dff3fd98e889b5ce426a6b931b3297b902f8019630ee197871fa3b6319bea77a"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/tools/fft_measurement/common.py",
+        "sha256": "9364629fa1672d923f0f542e0f4a3b54d0845b2a4923ab00fc3b4ecd8e2c9978"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/tools/fft_measurement/sample_contract.py",
+        "sha256": "ca53fcfb20758b3253433fbeefe55db050a9c94f884ceee68700f1d750babc6e"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/tools/fft_measurement/cufft261012_contract.py",
+        "sha256": "cb517840710ae90516fb2a0e8f874a7792296fafee84a28b08471818389b9e2d"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-128/scripts/cc_regression_evidence.py",
+        "sha256": "2d4a832d66e6a10645e5e803033ae78593d5c52d24312e47f23c8461edcef9da"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-129/scripts/cc_dispatch.py",
+        "sha256": "45760678dd782e4cd8325936b811945211cd1830d3120608bb00a7e6c131fbd3"
+      }
+    ],
+    "tool_source_commit": "1ef1e94d50503ae527822d8de227140a1378a32c",
+    "reason": "解释 289 点列回退、外层独立转置与偶数实变换读写，比较同卡双库的实际内核及硬件计数器。"
+  }
+}
