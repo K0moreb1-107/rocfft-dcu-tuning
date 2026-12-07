@@ -1,0 +1,153 @@
+{
+  "timing_job": "1357787",
+  "gpu_target": "gfx936:sramecc+:xnack-",
+  "description": "Offline HIPCC code objects for modelled SBCC variants using the RTC generator and -O3 -std=c++14 -mcumode. Column-52 and column-121 names checked against actual dispatches. Runtime HIPRTC is a separate compiler entry point. Not hardware counters from job 1371897.",
+  "compiler": "/public/software/compiler/dtk-26.04",
+  "rtc_helper_sha256": "a79a727c4c27f572cfb1bba6464ee995b85e4f7f03773de4a0c7d7ce584f5072",
+  "variants": [
+    {
+      "name": "fft_rtc_fwd_len_52_factors_13_4_wgs_208_tpt_13_dp_ip_CI_sbcc_twdbase4_3step_dirReg",
+      "workgroup": 208,
+      "transforms_per_block": 16,
+      "twiddle_base": 4,
+      "source_sha256": "54c9fd3e6912cc37bb8f3c2c3b20c058b544c39ef7406745a1a37dcc2359d41c",
+      "code_object_sha256": "387104ba72212a2cf78faa5dba64c1860dd0ec9c5acea76c0c02c247a69d9396",
+      "metadata": {
+        ".vgpr_count": 107,
+        ".sgpr_count": 48,
+        ".private_segment_fixed_size": 0,
+        ".group_segment_fixed_size": 0,
+        ".wavefront_size": 64,
+        ".vgpr_spill_count": 0,
+        ".sgpr_spill_count": 0,
+        ".max_flat_workgroup_size": 208
+      }
+    },
+    {
+      "name": "fft_rtc_fwd_len_121_factors_11_11_wgs_121_tpt_11_dim_2_dp_ip_CI_sbcc_twdbase4_3step_dirReg",
+      "workgroup": 121,
+      "transforms_per_block": 11,
+      "twiddle_base": 4,
+      "source_sha256": "95d8321abf131a460c9872124cfde624db40676b9c127f4993bc4773b568a800",
+      "code_object_sha256": "36c8962ea6daca6c926547c3bd61314c911de479b5cf4ecfc42f2018229937e9",
+      "metadata": {
+        ".vgpr_count": 129,
+        ".sgpr_count": 46,
+        ".private_segment_fixed_size": 0,
+        ".group_segment_fixed_size": 0,
+        ".wavefront_size": 64,
+        ".vgpr_spill_count": 0,
+        ".sgpr_spill_count": 0,
+        ".max_flat_workgroup_size": 121
+      }
+    },
+    {
+      "name": "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_ip_CI_sbcc_twdbase4_3step_dirReg",
+      "workgroup": 119,
+      "transforms_per_block": 7,
+      "twiddle_base": 4,
+      "source_sha256": "4caae0aafc14f5b861b3cd723df664dc97daf6c741a75951a2bc101ec8c2b988",
+      "code_object_sha256": "e677f0e76d83c5977feaed7da5b23558ef390f2ab635295accb9e13fe2e463a6",
+      "metadata": {
+        ".vgpr_count": 196,
+        ".sgpr_count": 66,
+        ".private_segment_fixed_size": 0,
+        ".group_segment_fixed_size": 0,
+        ".wavefront_size": 64,
+        ".vgpr_spill_count": 0,
+        ".sgpr_spill_count": 0,
+        ".max_flat_workgroup_size": 119
+      }
+    },
+    {
+      "name": "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_ip_CI_sbcc_twdbase5_3step_dirReg",
+      "workgroup": 119,
+      "transforms_per_block": 7,
+      "twiddle_base": 5,
+      "source_sha256": "60430056ec495a7350eb02812f18fe2f0a4e9ba98687a9623cea4ad938dab502",
+      "code_object_sha256": "f2cbf604803b76aed23b83952fb59639a94497eeb768a44d90f7e35c7a58055b",
+      "metadata": {
+        ".vgpr_count": 196,
+        ".sgpr_count": 66,
+        ".private_segment_fixed_size": 0,
+        ".group_segment_fixed_size": 0,
+        ".wavefront_size": 64,
+        ".vgpr_spill_count": 0,
+        ".sgpr_spill_count": 0,
+        ".max_flat_workgroup_size": 119
+      }
+    },
+    {
+      "name": "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase4_3step_dirReg",
+      "workgroup": 119,
+      "transforms_per_block": 7,
+      "twiddle_base": 4,
+      "source_sha256": "a0463af1af74932a686c9561252a6200fb9ffe1fafb463afc935c8f5dfeb7116",
+      "code_object_sha256": "62296a41e63fdeedfd6e346631733396c62b32ddd2e1023f96ebf350bbe162ab",
+      "metadata": {
+        ".vgpr_count": 195,
+        ".sgpr_count": 64,
+        ".private_segment_fixed_size": 0,
+        ".group_segment_fixed_size": 0,
+        ".wavefront_size": 64,
+        ".vgpr_spill_count": 0,
+        ".sgpr_spill_count": 0,
+        ".max_flat_workgroup_size": 119
+      }
+    },
+    {
+      "name": "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase5_3step_dirReg",
+      "workgroup": 119,
+      "transforms_per_block": 7,
+      "twiddle_base": 5,
+      "source_sha256": "162dd9e1d1bc2818ea062bfd53b65564ce0dcbaba80e851d8c8b576df7ee69f3",
+      "code_object_sha256": "089c00033c8308216b1171106f443976d7ad04fe5710171e35e46f60a1177799",
+      "metadata": {
+        ".vgpr_count": 195,
+        ".sgpr_count": 64,
+        ".private_segment_fixed_size": 0,
+        ".group_segment_fixed_size": 0,
+        ".wavefront_size": 64,
+        ".vgpr_spill_count": 0,
+        ".sgpr_spill_count": 0,
+        ".max_flat_workgroup_size": 119
+      }
+    },
+    {
+      "name": "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg",
+      "workgroup": 119,
+      "transforms_per_block": 7,
+      "twiddle_base": 6,
+      "source_sha256": "ffab07259e4c1d050415a9fffc25ed1accefe2778261882757dab2a24c0937b6",
+      "code_object_sha256": "5140bc2c4f74053910e05e384d8869359d4766d34f52f89b0ed2da4e2de75bc4",
+      "metadata": {
+        ".vgpr_count": 194,
+        ".sgpr_count": 67,
+        ".private_segment_fixed_size": 0,
+        ".group_segment_fixed_size": 0,
+        ".wavefront_size": 64,
+        ".vgpr_spill_count": 0,
+        ".sgpr_spill_count": 0,
+        ".max_flat_workgroup_size": 119
+      }
+    },
+    {
+      "name": "fft_rtc_back_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+      "workgroup": 119,
+      "transforms_per_block": 7,
+      "twiddle_base": 8,
+      "source_sha256": "242efcdbf7fb5f3c73f912605d011e38de05ec0eee468e6e08b0bb16b06263be",
+      "code_object_sha256": "771ee362148530af684f63459e126318ff8cd5953ce09653aa0946daf9853b9d",
+      "metadata": {
+        ".vgpr_count": 246,
+        ".sgpr_count": 65,
+        ".private_segment_fixed_size": 0,
+        ".group_segment_fixed_size": 0,
+        ".wavefront_size": 64,
+        ".vgpr_spill_count": 0,
+        ".sgpr_spill_count": 0,
+        ".max_flat_workgroup_size": 119
+      }
+    }
+  ]
+}

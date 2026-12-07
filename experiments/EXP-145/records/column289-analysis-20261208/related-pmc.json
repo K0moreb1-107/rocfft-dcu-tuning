@@ -1,0 +1,67 @@
+{
+  "description": "Measured historical 289-point gfx936 kernels, out-of-place real-transform subplans with different twiddle bases. Keep separate from current EXP-145 captures.",
+  "related": [
+    {
+      "name": "fft_rtc_fwd_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase6_3step_dirReg",
+      "job": "957127",
+      "source": "experiments/EXP-128/runs/EXP-128-cc-regression-955252-diagnostic-20261022/pmc/0008_69938_d2z_1d_baseline_general/format-0/counter.txt",
+      "source_sha256": "d2b035b5f4d54f0916ffa6b19c692c656b3d603eb70c6723d808d8ff5cbbacf2",
+      "gpu": {
+        "count": 1,
+        "uuid": "30303135373331373838346532313031",
+        "arch": "gfx936:sramecc+:xnack-",
+        "runtime_version": 60326113,
+        "driver_version": 60326113
+      },
+      "dispatch_records": 41,
+      "fields": {
+        "vgpr count": [
+          204.0
+        ],
+        "sgpr count": [
+          80.0
+        ],
+        "scratch size": [
+          0.0
+        ],
+        "shared memory size": [
+          35440.0
+        ],
+        "work group size": [
+          119.0
+        ]
+      }
+    },
+    {
+      "name": "fft_rtc_back_len_289_factors_17_17_wgs_119_tpt_17_dim_2_dp_op_CI_CI_sbcc_twdbase8_3step_dirReg",
+      "job": "985072",
+      "source": "experiments/EXP-128/runs/EXP-128-cc-v5-regression-diagnostic-20261027/pmc/0106_769318_z2d_1d_unfused_cc_general_original/counter.txt",
+      "source_sha256": "058e3531ce648b4044bb7e0e43bae9517e72a491b78e5f79884f766265c0ee62",
+      "gpu": {
+        "count": 1,
+        "uuid": "30303135386332623736396531313031",
+        "arch": "gfx936:sramecc+:xnack-",
+        "runtime_version": 60326113,
+        "driver_version": 60326113
+      },
+      "dispatch_records": 41,
+      "fields": {
+        "vgpr count": [
+          248.0
+        ],
+        "sgpr count": [
+          80.0
+        ],
+        "scratch size": [
+          0.0
+        ],
+        "shared memory size": [
+          32368.0
+        ],
+        "work group size": [
+          119.0
+        ]
+      }
+    }
+  ]
+}
