@@ -8031,4 +8031,5 @@ z2d 在合并末段的半容量共享存储路径中，复用末轮前已有的�
 - 修改入口为 rocFFT 的 `library/src/{CMakeLists.txt,tree_node_real.cpp,node_factory.cpp}`。两个构建开关分别为 `ROCFFT_RECURSIVE_ODD_REAL`、`ROCFFT_RECURSIVE_BLOCK_ROW`。实现提交由 `configs/experiments/EXP-145-recursive-layout-v1-build-20261206.json` 的 `build.source_commit` 定位。
 - 上一有效库为 EXP-144 v4b，SHA-256 `16485ae95ca1f2805118a5f52604328091fcd731097526c5efc6fb49c0586a50`。固定基线取 gfx936 官方 7.2.2 静态归档，A800 取 `test_fft_261201`，按相同变换、N 和 batch 比较 10/20 FFT 事件中位数。
 - CPU 索引与数值检查见 `experiments/EXP-145/records/cpu-layout.json`。GPU 验收矩阵见同目录 `validation-matrix.json`，先跑两个 smoke，再覆盖两个方向、CC/RC、CRT 和直接路径对照。要求误差小于 `1e-9` 且实际 GPU 派发符合矩阵，随后按 v4 协议报告 `T_prev/T_exp`、`T_official/T_exp`、相对 A800 性能及过线数。
-- 构建作业编号及日志由 `experiments/EXP-145/runs/EXP-145-recursive-layout-v1-build-20261206/` 的提交记录保存。当前阶段为实验实现，GPU 正确性、逐例中位数、加速比和晋升决定待后续作业。
+- 构建 `1357738`、数值及路径验证 `1357761`、同卡全量 v4 对照 `1357787` 均完成。7/7 路径用例通过，两个版本 40,743/40,743 数值通过。相对 v4b 的几何平均加速为 1.0383×，相对官方为 1.5276×（40,742 例）。按 A800 原始中位数，75% 达标从 10,796 增至 12,538，新增 2,005 例、跌回 263 例。
+- 大尺寸奇数实变换 1,976 例中净增 1,708 例达标。大尺寸复数有 47 例耗时增加超过 10%，规划重放均指向列长 289 与行长 8、9、16。详见 `experiments/EXP-145/records/full-v4-20261208/analysis.md` 和 `geometry-summary.json`。8 例双库寄存器、scratch、L2 读写与执行路径诊断作业为 `1371897`。当前保留在 EXP-145 实验分支。
