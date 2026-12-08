@@ -46,23 +46,35 @@ def inputs(cfg, *, preview):
     a800 = summarize_v4.load_a800_medians()
     mgr.require(len(cases) == spec["case_count"] and all(math.isfinite(a800.get(k, 0))
                 and a800.get(k, 0) > 0 for k in cases), "A800 timings or case coverage differ")
-    return gate, stable, cases
+    prior = None
+    if "prior_validation" in spec:
+        ref = spec["prior_validation"]
+        earlier = revalidate.prerequisite(cfg, {"validation_config": str(checked_file(ref["validation"])),
+                                                "validation_job_id": ref["validation_job_id"]})
+        accepted = revalidate.verify_acceptance(earlier["paths"], earlier["built"], earlier["command"],
+                                                earlier["filename"], earlier["job_id"])
+        prior = dict(arm=earlier["built"]["arm"], acceptance=accepted)
+    return gate, stable, cases, prior
 
 
 def plan(task, cfg):
     mgr.require(task == "measure", "Paired v4 is a performance task")
-    gate, stable, cases = inputs(cfg, preview=True)
+    gate, stable, cases, prior = inputs(cfg, preview=True)
     official = cfg["arms"]["official"]
     archive = runner.load_official_archive(mgr.inside(cfg["official_archive_dir"]),
                                            expected_lib_sha=official["library_sha256"])
     missing = runner.missing_official_cases(cases, archive)
     per_arm = len(v4.build_chunks(cases))
+    arms = dict(official=official, previous=stable, candidate=gate["built"]["arm"])
+    if prior:
+        arms["prior_candidate"] = prior["arm"]
+    timed_arms = len(arms) - 1
     return dict(task=task, policy=v4.POLICY, cases=len(cases), chunks_per_arm=per_arm,
-                scheduled_chunk_processes=2 * per_arm + len(v4.build_chunks(missing)),
+                scheduled_chunk_processes=timed_arms * per_arm + len(v4.build_chunks(missing)),
                 additional_processes_on_crash="v4 isolation", official_missing=len(missing),
                 timing_warmups=v4.WARMUPS, event_iterations=v4.ITERS,
-                event_samples_excluding_anchors_and_official=2 * len(cases) * v4.ITERS,
-                arms=dict(official=official, previous=stable, candidate=gate["built"]["arm"]),
+                event_samples_excluding_anchors_and_official=timed_arms * len(cases) * v4.ITERS,
+                arms=arms,
                 validation_job=gate["job_id"], node_exclusive=True,
                 submission_command=mgr.submission_command(task, cfg))
 
@@ -82,12 +94,13 @@ def comparison_index(report, arm):
     return table
 
 
-def write_pairs(run, cases, a800, archive):
-    arms = [comparison_index(run / "previous", "previous"), comparison_index(run, "candidate")]
+def write_pairs(run, cases, a800, archive, reference_arm="previous"):
+    reference_dir = run / reference_arm
+    arms = [comparison_index(reference_dir, reference_arm), comparison_index(run, "candidate")]
     counts = dict(previous_pass=0, candidate_pass=0, previous_ge75=0, candidate_ge75=0,
                   gained_ge75=0, lost_ge75=0, both_ge75=0, both_below75=0, unpaired=0)
     speedups = []
-    target = run / "paired_comparison.csv"
+    target = (run if reference_arm == "previous" else reference_dir) / "paired_comparison.csv"
     temp = target.with_suffix(".csv.tmp")
     with temp.open("w", newline="") as stream:
         writer = csv.writer(stream)
@@ -137,7 +150,7 @@ def write_pairs(run, cases, a800, archive):
 
 def execute(task, cfg):
     mgr.require(task == "measure", "Paired v4 is a performance task")
-    gate, stable, cases = inputs(cfg, preview=False)
+    gate, stable, cases, prior = inputs(cfg, preview=False)
     acceptance = revalidate.verify_acceptance(gate["paths"], gate["built"], gate["command"],
                                                gate["filename"], gate["job_id"])
     candidate = gate["built"]["arm"]
@@ -157,26 +170,39 @@ def execute(task, cfg):
     gpu = gpu_identity()
     allocation = mgr.common.single_gpu_allocation(os.environ)
     mgr.dumps(run / "allocation.json", dict(allocation, gpu=gpu, node=socket.gethostname(), job_id=job))
-    mgr.dumps(run / "preregistration.json", dict(resolved, acceptance=acceptance,
-                                                arm_order=["candidate", "previous"]))
+    references = [("previous", stable)]
+    preregistration = dict(resolved, acceptance=acceptance)
+    if prior:
+        references.insert(0, ("prior_candidate", prior["arm"]))
+        preregistration["prior_validation"] = prior
+    preregistration["arm_order"] = ["candidate"] + [name for name, _ in references]
+    mgr.dumps(run / "preregistration.json", preregistration)
     # The standard entry handles the official archive first, then times the candidate.
     runner.mode_full(resolved, run, env, job)
-    mgr.require(gpu_identity() == gpu, "Measurement device changed between the two arms")
-    previous = runner.run_arm_chunks(arm="previous", cases=cases,
-                                     binary_path=run / "bin/fft_test_1d_chunked_v4",
-                                     install_dir=stable["install"], lib_sha=stable["library_sha256"],
-                                     job_id=job, run_dir=run, check_mode="full", base_env=env)
     archive = runner.load_official_archive(mgr.inside(cfg["official_archive_dir"]),
                                            expected_lib_sha=cfg["arms"]["official"]["library_sha256"])
-    prev_report = run / "previous"
-    prev_report.mkdir()
-    summarize_v4.build_summary(prev_report, config=resolved, candidate_rows=previous["rows"],
-                               official_map=archive, errors=previous["errors"], anchor_drifts=previous["drifts"],
-                               extra_meta=dict(measured_arm="previous", library_sha256=stable["library_sha256"],
-                                               job_id=job, elapsed_s=previous["elapsed_s"]))
-    paired = write_pairs(run, cases, summarize_v4.load_a800_medians(), archive)
+    for name, arm in references:
+        mgr.require(gpu_identity() == gpu, "Measurement device changed before " + name)
+        result = runner.run_arm_chunks(arm=name, cases=cases,
+                                       binary_path=run / "bin/fft_test_1d_chunked_v4",
+                                       install_dir=arm["install"], lib_sha=arm["library_sha256"],
+                                       job_id=job, run_dir=run, check_mode="full", base_env=env)
+        report = run / name
+        report.mkdir()
+        summarize_v4.build_summary(report, config=resolved, candidate_rows=result["rows"],
+                                   official_map=archive, errors=result["errors"], anchor_drifts=result["drifts"],
+                                   extra_meta=dict(measured_arm=name, library_sha256=arm["library_sha256"],
+                                                   job_id=job, elapsed_s=result["elapsed_s"]))
+    a800 = summarize_v4.load_a800_medians()
+    paired = write_pairs(run, cases, a800, archive)
+    if prior:
+        prior_pairs = write_pairs(run, cases, a800, archive, "prior_candidate")
+        paired["prior_candidate"] = dict(prior_pairs, validation=prior["acceptance"],
+                                         previous_library_sha256=prior["arm"]["library_sha256"],
+                                         candidate_library_sha256=candidate["library_sha256"])
     paired.update(job_id=job, gpu=gpu, previous_library_sha256=stable["library_sha256"],
                   candidate_library_sha256=candidate["library_sha256"], validation=acceptance)
     v4.write_json_atomic(run / "paired_summary.json", paired)
-    mgr.require(gpu_identity() == gpu and not paired["unpaired"],
+    mgr.require(gpu_identity() == gpu and not paired["unpaired"]
+                and not paired.get("prior_candidate", {}).get("unpaired"),
                 "GPU changed or some cases failed; see paired_summary.json and the per-arm errors.csv")

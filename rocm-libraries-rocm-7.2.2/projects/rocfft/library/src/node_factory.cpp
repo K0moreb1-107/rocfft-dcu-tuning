@@ -666,7 +666,8 @@ std::unique_ptr<TreeNode> NodeFactory::CreateNodeFromScheme(ComputeScheme s, Tre
 // transpose (up to three).  Break ties with the more balanced factorization.
 static ComputeScheme recursive_block_row(const function_pool& pool,
                                          NodeMetaData&        row,
-                                         const TreeNode*      parent)
+                                         const TreeNode*      parent,
+                                         ComputeScheme        requested = CS_NONE)
 {
     if(!parent || !parent->isRootNode() || parent->scheme != CS_L1D_TRTRT
        || parent->length.size() != 1 || parent->batch != 1
@@ -697,11 +698,24 @@ static ComputeScheme recursive_block_row(const function_pool& pool,
         const auto cost = std::make_tuple(rc ? 2u : 3u, std::max(col, next), col);
         if(cost < best)
         {
-            best              = cost;
-            scheme            = rc ? CS_L1D_CC : CS_L1D_CRT;
-            row.length.back() = col;
+            best   = cost;
+            scheme = rc ? CS_L1D_CC : CS_L1D_CRT;
         }
     }
+    const size_t col = std::get<2>(best);
+    if(requested == CS_NONE && scheme == CS_L1D_CRT && col == 289)
+    {
+        const size_t columns = n / col;
+        const size_t width
+            = pool.get_kernel(FMKey(col, row.precision, CS_KERNEL_STOCKHAM_BLOCK_CC))
+                  .transforms_per_block;
+        const size_t tail = columns % width;
+        // For two or three workgroups, a small last group loses to the original row split.
+        if(columns > width && columns <= 3 * width && tail && 2 * tail < width)
+            return CS_L1D_TRTRT;
+    }
+    if(scheme != CS_L1D_TRTRT)
+        row.length.back() = col;
     return scheme;
 }
 
@@ -730,7 +744,7 @@ std::unique_ptr<TreeNode> NodeFactory::CreateExplicitNode(NodeMetaData& nodeData
     {
         auto s = DecideNodeScheme(pool, nodeData, parent);
         if(ROCFFT_RECURSIVE_BLOCK_ROW && s == CS_L1D_TRTRT && determined_scheme != s)
-            s = recursive_block_row(pool, nodeData, parent);
+            s = recursive_block_row(pool, nodeData, parent, determined_scheme);
         if(determined_scheme != s)
             throw std::runtime_error("solution map error for L1D sub-problem");
     }
