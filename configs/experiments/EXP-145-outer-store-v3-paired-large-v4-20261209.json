@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "policy": "FFT-event-cufft261201-chunked-v4",
+  "experiment": "EXP-145",
+  "run_id": "EXP-145-outer-store-v3-paired-large-v4-20261209",
+  "gpu_arch": "gfx936",
+  "timing_warmups": 10,
+  "event_iterations": 20,
+  "case_scope": "All 5,647 original batch-one double-complex A800 cases in [2^22,2^24) and six real/out-of-window controls. Compare v3, accepted v2, promoted v4b, archived official ROCm and original A800 results.",
+  "official_archive_dir": "/public/home/zhangkewei/zr/results/reference/official_rocm722/gfx936",
+  "arms": {
+    "official": {
+      "install": "/public/home/zhangkewei/zr/experiments/EXP-096/artifacts/install/install-exp096-official",
+      "source_commit": "dabb6df2b988f8eabed1e2fecefaaf4e818bc7ef",
+      "library_sha256": "3a8f9b03c069b3ff6c3a2ff93d4a90028ad1c248c01c6db34f99a4d84038cea5"
+    }
+  },
+  "cases_source": "experiments/EXP-145/records/outer-store-v3-20261209/performance-cases.csv",
+  "cases_source_sha256": "16bf963b9d91ad899b9a11c559b708da70d5af73e6e1932772f646a797fb321b",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "04:00:00",
+    "dependency": "afterok:1381452"
+  },
+  "paired_v4": {
+    "validation": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-validate-20261209/submit-manifest.json",
+      "sha256": "934a63fad4078209704ead34a5d2bd9e74b7309f47cec8fcadd696d0a71089d9"
+    },
+    "validation_job_id": "1381452",
+    "stable_promotion": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-144/records/stable-promotion-20261204/promotion.json",
+      "sha256": "a7c8522230e3a22f29e2af22899179fb7d93e56ecc52f7a026c7b25a5bdf8ac3"
+    },
+    "a800_summary": {
+      "path": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261201/a800_summary.csv",
+      "sha256": "b113e289b4a0e4de1298881b0ed377e3831f5707dfe2d9fb0382f2fe072c8010"
+    },
+    "case_count": 5653,
+    "prior_validation": {
+      "validation": {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-recursive-layout-v2-validate-20261208/submit-manifest.json",
+        "sha256": "362760b015698b5ef4dd9d2b58cdb4c536819db95537cb8ab1b74469f850790f"
+      },
+      "validation_job_id": "1374319"
+    }
+  }
+}

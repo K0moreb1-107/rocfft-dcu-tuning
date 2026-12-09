@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-145",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp144-real-fusion-20261204",
+  "starting_stable_commit": "a0b22ddb41d9df7f36a43c7cfe5c8e1834d54571",
+  "starting_experiment_commit": "a0b22ddb41d9df7f36a43c7cfe5c8e1834d54571",
+  "candidate_branch": "exp-145-recursive-fft-layout",
+  "reference_policy": "Validated EXP-145 v2 and promoted EXP-144 v4b on one exclusive gfx936 GPU, plus official ROCm 7.2.2 and matching A800 10/20 medians.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-145-outer-store-v3-build-20261209",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "37a5e3d1e829eb006d426d2a4b9c801a8f750416",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_ODD_REAL_FUSION": "ON",
+      "ROCFFT_RECURSIVE_ODD_REAL": "ON",
+      "ROCFFT_RECURSIVE_BLOCK_ROW": "ON",
+      "ROCFFT_TRTRT_PACKED_STORE": "ON"
+    }
+  },
+  "run_id": "EXP-145-outer-store-v3-validate-20261209",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "01:00:00",
+    "dependency": "afterok:1381451"
+  },
+  "acceptance": "Two smoke cases first. Require numerical error <1e-9 for each applicable direction and the registered terminal dispatch and tile width for nine cases, including two spill fallbacks, real and out-of-range controls.",
+  "existing_build_validation": {
+    "build_record": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-build-20261209/build-provenance.json",
+    "evidence_record": "outer-store-validation.json"
+  },
+  "sbrr_validation": {
+    "arm": "candidate",
+    "source": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-144/scripts/validate_device.cpp",
+      "sha256": "14c5e1b29d4574a4c36709124daf3ec390f70725de70da27214f769e11e48a06"
+    },
+    "support": {
+      "path": "/public/home/zhangkewei/zr/tools/fft_measurement/rocfft_measurement_support_v3.h",
+      "sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6"
+    },
+    "dispatch_parser": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-129/scripts/cc_dispatch.py",
+      "sha256": "45760678dd782e4cd8325936b811945211cd1830d3120608bb00a7e6c131fbd3"
+    },
+    "identity": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-139/artifacts/build/measurement/EXP-139-cc-precision-performance-built-20261119/device_identity",
+      "sha256": "c210e3db10d95706ffd328bdbfbbfc5e74d7beb8dad92716d86df6c6991e9a08"
+    },
+    "matrix": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-145/records/outer-store-v3-20261209/validation-matrix.json",
+      "sha256": "443217c5121e0cd6525c340f1e75dc4dd8e233d6310296a59b66b64b9fcbcac0"
+    },
+    "driver": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-144/scripts/validate_device.py",
+      "sha256": "39a8e5cf600e41fc54d61665a88c8f302e9d54e7562c4b5444bef1eaa6d47193"
+    },
+    "recursive_validator": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-145/scripts/validate_recursive.py",
+      "sha256": "9a80892a33db087d476b0e8930ff950ec94392845903ebaa2dd42d65b3336d7e"
+    }
+  },
+  "post_build_validation": {
+    "script": "/public/home/zhangkewei/zr/experiments/EXP-145/scripts/validate_outer_store.py",
+    "sha256": "66d44f927ab58f0a96342d548ea2d2f2298d3babf1d7ee0738f1dd47939a35a6",
+    "inputs": [
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/records/outer-store-v3-20261209/validation-matrix.json",
+        "sha256": "443217c5121e0cd6525c340f1e75dc4dd8e233d6310296a59b66b64b9fcbcac0"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/scripts/validate_recursive.py",
+        "sha256": "9a80892a33db087d476b0e8930ff950ec94392845903ebaa2dd42d65b3336d7e"
+      }
+    ]
+  },
+  "pending_build_validation": {
+    "build_config": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-build-20261209/submit-manifest.json",
+    "build_config_sha256": "89cab5e62852601b50a85d5b0f89233e874e0c3457da6e25734de7dbce1b3b25",
+    "build_job_id": "1381451"
+  }
+}

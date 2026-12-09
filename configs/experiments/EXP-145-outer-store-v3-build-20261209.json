@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-145",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp144-real-fusion-20261204",
+  "starting_stable_commit": "a0b22ddb41d9df7f36a43c7cfe5c8e1834d54571",
+  "starting_experiment_commit": "a0b22ddb41d9df7f36a43c7cfe5c8e1834d54571",
+  "candidate_branch": "exp-145-recursive-fft-layout",
+  "reference_policy": "Validated EXP-145 v2 and promoted EXP-144 v4b on one exclusive gfx936 GPU, plus official ROCm 7.2.2 and matching A800 10/20 medians.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-145-outer-store-v3-build-20261209",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "37a5e3d1e829eb006d426d2a4b9c801a8f750416",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_ODD_REAL_FUSION": "ON",
+      "ROCFFT_RECURSIVE_ODD_REAL": "ON",
+      "ROCFFT_RECURSIVE_BLOCK_ROW": "ON",
+      "ROCFFT_TRTRT_PACKED_STORE": "ON"
+    }
+  },
+  "run_id": "EXP-145-outer-store-v3-build-20261209",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 16,
+    "time_limit": "02:00:00",
+    "exclude": "a01r4n05"
+  },
+  "acceptance": "Build the packed terminal output variant from the registered source and verify library identity. Device validation is submitted separately."
+}
