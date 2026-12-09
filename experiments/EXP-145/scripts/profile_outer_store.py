@@ -14,7 +14,7 @@ mgr = profile.mgr
 
 def bind_pair(cfg, run):
     spec = cfg["layout_profile"]
-    timing_path = profile.checked(spec["timing_manifest"])
+    timing_path = profile.checked(cfg["diagnostic_timing"])
     timing = mgr.load(timing_path)
     pair = timing["paired_v4"]
     prior = pair["prior_validation"]
@@ -30,7 +30,7 @@ def bind_pair(cfg, run):
         mgr.require(all(cfg["arms"][arm][key] == arms[arm][key] for key in ("install", "library_sha256")),
                     "Diagnostic library differs from the accepted timing library: " + arm)
     path = run / "validated-pair.json"
-    profile.write(path, dict(arms=arms, acceptance=acceptance, timing_manifest=spec["timing_manifest"]))
+    profile.write(path, dict(arms=arms, acceptance=acceptance, timing_manifest=cfg["diagnostic_timing"]))
     spec["paired_preregistration"] = dict(path=str(path), sha256=mgr.common.sha(path))
 
 
@@ -43,7 +43,10 @@ def counter(kernel, name, unit=""):
 
 def terminal_stages(cfg, run):
     entries = []
-    for case in cfg["cases"]:
+    cases = cfg["layout_profile"]["cases"]
+    mgr.require([(c["N"], c["func"]) for c in cases] == [(c["N"], c["func"]) for c in cfg["cases"]],
+                "Registered counter geometries differ from the case list")
+    for case in cases:
         for arm in ("previous", "candidate"):
             folder = run / f"{case['N']}-{case['func']}" / arm
             kernels = {mode: json.loads((folder / mode / "kernels.json").read_text())["kernels"]

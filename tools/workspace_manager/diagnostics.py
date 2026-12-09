@@ -37,19 +37,55 @@ def command(cfg):
                  'tools/workspace_manager/manager.py', 'tools/workspace_manager/diagnostics.py')}
     mgr.require(required <= names, 'freeze diagnostic entry tools')
     paths = mgr.locations(cfg, 'diagnose')
-    return [mgr.PYTHON, str(script), '--config', str(paths['run']/'submit-manifest.json'),
+    config_file = 'preregistration.json' if 'diagnostic_timing' in cfg else 'submit-manifest.json'
+    return [mgr.PYTHON, str(script), '--config', str(paths['run']/config_file),
             '--run', str(paths['run']), '--build', str(paths['build']), '--cache', str(paths['cache'])]
 
 
-def plan(cfg):
+def paired_validation(cfg, preview):
+    """Bind diagnostic libraries to the two accepted builds of a submitted v4 comparison."""
+    from tools.workspace_manager import paired_v4, revalidate
+
+    timing_path = paired_v4.checked_file(cfg['diagnostic_timing'])
+    timing = mgr.load(timing_path)
+    timing_run = mgr.locations(timing, 'measure')['run']
+    mgr.require(timing_path == timing_run/'submit-manifest.json' and
+                (timing_run/'submission.json').is_file() and timing['experiment'] == cfg['experiment'],
+                'diagnostic timing must be a submitted comparison in the same experiment')
+    gate, _, cases, prior = paired_v4.inputs(timing, preview=preview)
+    mgr.require(prior is not None and cfg['resources'].get('dependency') == 'afterok:' + gate['job_id'],
+                'diagnostic requires the paired candidate validation')
+    selected = cfg['arms']
+    candidate = {'build_record': gate['validation']['existing_build_validation']['build_record']}
+    mgr.require(set(selected) == {'official', 'previous', 'candidate'} and selected['candidate'] == candidate
+                and selected['previous'] == prior['arm'] and selected['official'] == timing['arms']['official'],
+                'diagnostic and timing libraries differ')
+    mgr.require({(f, n, 1) for n, f in mgr.common.cases(cfg)} <= set(cases),
+                'diagnostic cases must be registered in the paired timing')
+    if not preview:
+        revalidate.verify_acceptance(gate['paths'], gate['built'], gate['command'], gate['filename'], gate['job_id'])
+    return gate
+
+
+def plan(cfg, *, preview=True):
     mgr.require('deferred_measurement' not in cfg, 'diagnostics require resolved libraries')
-    m = mgr.measurement(cfg)
-    mgr.require(m.get('resources', {}).get('node_exclusive') is True,
+    mgr.require(cfg.get('resources', {}).get('node_exclusive') is True,
                 'diagnostics require exclusive node allocation')
-    for name, arm in m['arms'].items():
-        lib = mgr.inside(arm['install'])/'lib/librocfft.so.0.1'
-        mgr.require(mgr.common.sha(lib) == arm['library_sha256'], name+': library changed')
-    return dict(task='diagnose', formal=False, resolved_preregistration=m,
+    gate = paired_validation(cfg, preview) if 'diagnostic_timing' in cfg else None
+    pending = gate is not None and gate['built'].get('pending') is True
+    if pending:
+        from tools.workspace_manager import pending_build_validation
+        pending_build_validation.measurement_preview(cfg, gate['built'], gate['validation'])
+        m = cfg
+    else:
+        m = mgr.measurement(cfg)
+        for name, arm in m['arms'].items():
+            lib = mgr.inside(arm['install'])/'lib/librocfft.so.0.1'
+            mgr.require(mgr.common.sha(lib) == arm['library_sha256'], name+': library changed')
+    # A queued paired diagnostic reserves the submitted build reference. The worker
+    # writes the resolved, accepted libraries before the profiling program starts.
+    registered = cfg if gate is not None and preview else m
+    return dict(task='diagnose', formal=False, resolved_preregistration=registered,
                 paths={k:str(v) for k,v in mgr.locations(m, 'diagnose').items()},
                 command=command(m), submission_command=mgr.submission_command('diagnose', m),
                 cases=len(mgr.common.cases(m)), node_exclusive=True,
@@ -57,9 +93,9 @@ def plan(cfg):
 
 
 def execute(cfg):
-    planned = plan(cfg)
+    planned = plan(cfg, preview=False)
     m = planned['resolved_preregistration']
-    paths = mgr.claim(m, 'diagnose')
+    paths = mgr.claim(cfg if 'diagnostic_timing' in cfg else m, 'diagnose')
     env = mgr.environment(paths['cache'])
     mgr.dumps(paths['run']/'preregistration.json', m)
     mgr.dumps(paths['run']/'plan.json', planned)
