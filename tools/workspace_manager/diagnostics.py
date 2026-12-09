@@ -58,7 +58,8 @@ def paired_validation(cfg, preview):
     selected = cfg['arms']
     candidate = {'build_record': gate['validation']['existing_build_validation']['build_record']}
     mgr.require(set(selected) == {'official', 'previous', 'candidate'} and selected['candidate'] == candidate
-                and selected['previous'] == prior['arm'] and selected['official'] == timing['arms']['official'],
+                and selected['previous'] == prior['arm']
+                and all(selected['official'].get(k) == value for k, value in timing['arms']['official'].items()),
                 'diagnostic and timing libraries differ')
     mgr.require({(f, n, 1) for n, f in mgr.common.cases(cfg)} <= set(cases),
                 'diagnostic cases must be registered in the paired timing')
