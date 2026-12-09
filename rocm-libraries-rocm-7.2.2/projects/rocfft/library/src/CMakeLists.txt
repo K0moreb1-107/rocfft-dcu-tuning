@@ -30,9 +30,11 @@ add_compile_definitions(ROCFFT_TRTRT_REAL_FUSION=$<BOOL:${ROCFFT_TRTRT_REAL_FUSI
 option(ROCFFT_TRTRT_ODD_REAL_FUSION "Enable compact odd-length TRTRT half-spectrum real fusion" ON)
 add_compile_definitions(ROCFFT_TRTRT_ODD_REAL_FUSION=$<BOOL:${ROCFFT_TRTRT_ODD_REAL_FUSION}>)
 option(ROCFFT_RECURSIVE_ODD_REAL "Allow recursive rows in compact odd-length real transforms" ON)
+option(ROCFFT_TRTRT_ODD_PRE_TRANSPOSE "Use coalesced pre-transpose T0 before uncoalesced odd TRTRT K1" OFF)
 option(ROCFFT_TRTRT_PACKED_STORE "Tile the final row FFT into the transposed complex output" OFF)
 option(ROCFFT_RECURSIVE_BLOCK_ROW "Use block FFTs for recursive rows in large 1D complex transforms" ON)
 add_compile_definitions(ROCFFT_RECURSIVE_ODD_REAL=$<BOOL:${ROCFFT_RECURSIVE_ODD_REAL}>
+                        ROCFFT_TRTRT_ODD_PRE_TRANSPOSE=$<BOOL:${ROCFFT_TRTRT_ODD_PRE_TRANSPOSE}>
                         ROCFFT_RECURSIVE_BLOCK_ROW=$<BOOL:${ROCFFT_RECURSIVE_BLOCK_ROW}>
                         ROCFFT_TRTRT_PACKED_STORE=$<BOOL:${ROCFFT_TRTRT_PACKED_STORE}>)
 

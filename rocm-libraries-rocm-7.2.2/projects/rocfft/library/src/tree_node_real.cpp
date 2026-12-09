@@ -181,16 +181,59 @@ bool RealTransCmplxNode::TryBuildTRTRTOddRealTree(const TreeNode& fftPlan, size_
     if(gMid.first * gMid.second > maxGrid || gOut.first * gOut.second > maxGrid)
         return false;
 
-    auto k1        = NodeFactory::CreateNodeFromScheme(CS_KERNEL_STOCKHAM, this);
-    k1->dimension  = 1;
-    k1->length     = inv ? std::vector<size_t>{r, hl} : std::vector<size_t>{l, p};
-    k1->outputLength = k1->length;
-    io.role          = RealBlockRole::OddTransposeInput;
-    k1->real_io      = io;
-    k1->allowInplace = false;
-    k1->allowedOutBuf = OB_TEMP;
-    k1->allowedOutArrayTypes = {rocfft_array_type_complex_interleaved};
-    k1->comments.push_back("EXP144 compact odd TRTRT half-spectrum K1");
+    constexpr size_t min_rows = 4;
+    const size_t     k1_len   = inv ? r : l;
+    const auto       k1_tpb   = pool.get_kernel(FMKey(k1_len, precision)).transforms_per_block;
+    bool             use_pre_transpose
+        = ROCFFT_TRTRT_ODD_PRE_TRANSPOSE && is_device_gcn_arch(deviceProp, "gfx936")
+          && n >= (1u << 22) && k1_tpb < min_rows;
+    if(use_pre_transpose)
+    {
+        io.role         = RealBlockRole::OddTransposePre;
+        const auto gPre = io.OddTransposeGridDims(direction);
+        if(gPre.first * gPre.second > maxGrid)
+            use_pre_transpose = false;
+    }
+
+    std::unique_ptr<TreeNode> t0;
+    std::unique_ptr<TreeNode> k1;
+    const auto                k1_shape = inv ? std::vector<size_t>{r, hl} : std::vector<size_t>{l, p};
+    if(use_pre_transpose)
+    {
+        t0             = NodeFactory::CreateNodeFromScheme(CS_KERNEL_TRANSPOSE, this);
+        t0->dimension  = 2;
+        t0->length     = inv ? std::vector<size_t>{hl, r} : std::vector<size_t>{p, l};
+        t0->outputLength = k1_shape;
+        io.role          = RealBlockRole::OddTransposePre;
+        t0->real_io      = io;
+        t0->allowInplace = false;
+        t0->allowedOutBuf = OB_TEMP;
+        t0->allowedOutArrayTypes = {rocfft_array_type_complex_interleaved};
+        t0->comments.push_back("EXP147 compact odd TRTRT coalesced pre-transpose T0");
+
+        k1               = NodeFactory::CreateNodeFromScheme(CS_KERNEL_STOCKHAM, this);
+        k1->dimension    = 1;
+        k1->length       = k1_shape;
+        k1->outputLength = k1_shape;
+        k1->real_io      = RealBlockIO{};
+        k1->allowInplace = true;
+        k1->allowedOutBuf = OB_TEMP;
+        k1->allowedOutArrayTypes = {rocfft_array_type_complex_interleaved};
+        k1->comments.push_back("EXP147 compact odd TRTRT unit-stride K1");
+    }
+    else
+    {
+        k1               = NodeFactory::CreateNodeFromScheme(CS_KERNEL_STOCKHAM, this);
+        k1->dimension    = 1;
+        k1->length       = k1_shape;
+        k1->outputLength = k1_shape;
+        io.role          = RealBlockRole::OddTransposeInput;
+        k1->real_io      = io;
+        k1->allowInplace = false;
+        k1->allowedOutBuf = OB_TEMP;
+        k1->allowedOutArrayTypes = {rocfft_array_type_complex_interleaved};
+        k1->comments.push_back("EXP144 compact odd TRTRT half-spectrum K1");
+    }
 
     auto k2        = NodeFactory::CreateNodeFromScheme(CS_KERNEL_TRANSPOSE, this);
     k2->dimension  = 2;
@@ -238,6 +281,8 @@ bool RealTransCmplxNode::TryBuildTRTRTOddRealTree(const TreeNode& fftPlan, size_
     k4->allowedOutArrayTypes = {rocfft_array_type_complex_interleaved};
     k4->comments.push_back("EXP144 compact odd TRTRT half-spectrum K4");
 
+    if(t0)
+        childNodes.emplace_back(std::move(t0));
     childNodes.emplace_back(std::move(k1));
     childNodes.emplace_back(std::move(k2));
     childNodes.emplace_back(std::move(k3));
@@ -248,23 +293,43 @@ bool RealTransCmplxNode::TryBuildTRTRTOddRealTree(const TreeNode& fftPlan, size_
 
 void RealTransCmplxNode::AssignTRTRTOddRealParams()
 {
-    assert(childNodes.size() == 4);
-    auto&      k1  = childNodes[0];
-    auto&      k2  = childNodes[1];
-    auto&      k3  = childNodes[2];
-    auto&      k4  = childNodes[3];
-    const auto& io = k1->real_io;
-    const size_t l = io.columns;
-    const size_t r = io.rows;
-    const size_t hl = io.OddHalfL();
-    const size_t p  = io.OddPairsR();
-    const bool inv  = direction == 1;
+    const bool has_pre = childNodes.size() == 5;
+    assert(childNodes.size() == 4 || has_pre);
+    const size_t base = has_pre ? 1 : 0;
+    auto&        k1   = childNodes[base];
+    auto&        k2   = childNodes[base + 1];
+    auto&        k3   = childNodes[base + 2];
+    auto&        k4   = childNodes[base + 3];
+    const auto&  io   = childNodes[0]->real_io;
+    const size_t l    = io.columns;
+    const size_t r    = io.rows;
+    const size_t hl   = io.OddHalfL();
+    const size_t p    = io.OddPairsR();
+    const bool   inv  = direction == 1;
 
-    k1->inStride  = {1, inv ? l : r};
-    k1->iDist     = iDist;
-    k1->outStride = {1, inv ? r : l};
-    k1->oDist     = inv ? hl * r : p * l;
-    k1->AssignParams();
+    if(has_pre)
+    {
+        auto& t0      = childNodes[0];
+        t0->inStride  = {1, 1};
+        t0->iDist     = iDist;
+        t0->outStride = {1, inv ? r : l};
+        t0->oDist     = inv ? hl * r : p * l;
+        t0->AssignParams();
+
+        k1->inStride  = t0->outStride;
+        k1->iDist     = t0->oDist;
+        k1->outStride = t0->outStride;
+        k1->oDist     = t0->oDist;
+        k1->AssignParams();
+    }
+    else
+    {
+        k1->inStride  = {1, inv ? l : r};
+        k1->iDist     = iDist;
+        k1->outStride = {1, inv ? r : l};
+        k1->oDist     = inv ? hl * r : p * l;
+        k1->AssignParams();
+    }
 
     k2->inStride  = k1->outStride;
     k2->iDist     = k1->oDist;

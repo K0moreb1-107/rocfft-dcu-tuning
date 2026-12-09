@@ -244,6 +244,7 @@ inline Function real_odd_transform_transpose(const std::string& name, const Tran
     const unsigned int p_count = io.OddPairsR();
     const unsigned int hr      = r / 2;
     const bool         inverse = specs.largeTwdDirection == 1;
+    const bool         pre     = io.role == RealBlockRole::OddTransposePre;
     const bool         middle  = io.role == RealBlockRole::OddTransposeMiddle;
     const auto         gdims   = io.OddTransposeGridDims(specs.largeTwdDirection);
     const unsigned int grid_x  = static_cast<unsigned int>(gdims.first);
@@ -257,10 +258,12 @@ inline Function real_odd_transform_transpose(const std::string& name, const Tran
     Variable tx{"threadIdx.x", "unsigned int"}, ty{"threadIdx.y", "unsigned int"};
     Variable bx{"tr_bx", "const size_t"}, by{"tr_by", "const size_t"};
 
-    const bool         use_16x33 = !middle && inverse;
+    const bool         use_16x33 = !pre && !middle && inverse;
     const unsigned int lds_rows  = use_16x33 ? 16 : 32;
     Variable       first{"tr_first", "__shared__ scalar_type", false, false, lds_rows};
     first.size2D = Literal{33};
+    Variable       real_tile{"tr_real", "__shared__ real_type_t<scalar_type>", false, false, 32};
+    real_tile.size2D = Literal{33};
 
     Function f(name);
     f.qualifier     = "extern \"C\" __global__";
@@ -268,7 +271,10 @@ inline Function real_odd_transform_transpose(const std::string& name, const Tran
     f.arguments     = {in, out, large, phases, is0, is1, os0, os1};
     for(const auto& arg : get_callback_args().arguments)
         f.arguments.append(arg);
-    f.body += Declaration{first};
+    if(pre && !inverse)
+        f.body += Declaration{real_tile};
+    else
+        f.body += Declaration{first};
     f.body += CallbackLoadDeclaration{"scalar_type", "cbtype"};
     f.body += CallbackStoreDeclaration{"scalar_type", "cbtype"};
     f.body += Declaration{bx, Literal{"blockIdx.x"} % grid_x};
@@ -278,6 +284,70 @@ inline Function real_odd_transform_transpose(const std::string& name, const Tran
         return {Call{inverse ? "TWIDDLE_STEP_MUL_INV" : "TWIDDLE_STEP_MUL_FWD",
                      {Literal{"TWLstep" + std::to_string(specs.largeTwdSteps)}, large, index, value}}};
     };
+
+    if(pre && !inverse)
+    {
+        // D2Z T0: real in[j * R + c] (L x R) -> Z_in[p, j] (P x L)
+        Variable c{"tr_c", "const size_t"};
+        f.body += Declaration{c, bx * Literal{32} + tx};
+        for(unsigned int s = 0; s < 2; ++s)
+        {
+            Expression ty_in = ty + Literal{16 * s};
+            Expression j     = by * Literal{32} + ty_in;
+            f.body += If{And{c < Literal{r}, j < Literal{l}},
+                         {Assign{real_tile.at(ty_in, tx),
+                                 LoadGlobal{real_pointer(in), j * Literal{r} + c}}}};
+        }
+
+        f.body += SyncThreads{};
+
+        Variable j_out{"tr_jout", "const size_t"}, p{"tr_p", "const size_t"};
+        Variable re{"tr_re", "real_type_t<scalar_type>"}, im{"tr_im", "real_type_t<scalar_type>"};
+        f.body += Declaration{j_out, by * Literal{32} + tx};
+        f.body += Declaration{p, bx * Literal{16} + ty};
+        StatementList wr{
+            Declaration{re, real_tile.at(tx, Literal{2} * ty)},
+            Declaration{im,
+                        Ternary{Literal{2} * p + Literal{1} < Literal{r},
+                                real_tile.at(tx, Literal{2} * ty + Literal{1}),
+                                Literal{"0.0"}}},
+            StoreGlobal{out, p * os1 + j_out * os0, ComplexLiteral{re, im}}};
+        f.body += If{And{j_out < Literal{l}, p < Literal{p_count}}, wr};
+        return f;
+    }
+
+    if(pre && inverse)
+    {
+        // Z2D T0: Hermitian X[0..N/2] -> H_in[row, j] (H_L x R)
+        Variable row{"tr_row", "const size_t"};
+        f.body += Declaration{row, bx * Literal{32} + tx};
+        for(unsigned int s = 0; s < 2; ++s)
+        {
+            Expression ty_in = ty + Literal{16 * s};
+            Expression j     = by * Literal{32} + ty_in;
+            Variable   k{"tr_k_" + std::to_string(s), "const size_t"};
+            Variable   val{"tr_h_" + std::to_string(s), "scalar_type"};
+            StatementList rd{Declaration{k, j * Literal{l} + row},
+                             Declaration{val,
+                                         LoadGlobal{in, Ternary{j <= Literal{hr}, k, Literal{n} - k}}},
+                             If{j > Literal{hr}, {Assign{val.y(), -val.y()}}},
+                             Assign{first.at(ty_in, tx), val}};
+            f.body += If{And{row < Literal{hl}, j < Literal{r}}, rd};
+        }
+
+        f.body += SyncThreads{};
+
+        Variable j_out{"tr_jout", "const size_t"};
+        f.body += Declaration{j_out, by * Literal{32} + tx};
+        for(unsigned int s = 0; s < 2; ++s)
+        {
+            Expression ty_out  = ty + Literal{16 * s};
+            Expression row_out = bx * Literal{32} + ty_out;
+            f.body += If{And{j_out < Literal{r}, row_out < Literal{hl}},
+                         {StoreGlobal{out, row_out * os1 + j_out * os0, first.at(tx, ty_out)}}};
+        }
+        return f;
+    }
 
     if(middle && !inverse)
     {

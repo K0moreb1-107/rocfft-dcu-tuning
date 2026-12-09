@@ -575,7 +575,8 @@ RealBufferView GetInputBufferView() const
     // input/output boundaries (N doubles occupy M complex slots).
     if(real_io.role == RealBlockRole::TransposeInput)
         return {{real_io.n / 2 + (direction == 1 ? 1 : 0)}, {1}, iDist};
-    if(real_io.role == RealBlockRole::OddTransposeInput)
+    if(real_io.role == RealBlockRole::OddTransposeInput
+       || real_io.role == RealBlockRole::OddTransposePre)
         return {{direction == -1 ? real_io.n : (real_io.n + 1) / 2}, {1}, iDist};
     if(real_io.role == RealBlockRole::FoldedPackedColumns)
         return { { real_io.n / 2 + 1 }, { 1 }, iDist };

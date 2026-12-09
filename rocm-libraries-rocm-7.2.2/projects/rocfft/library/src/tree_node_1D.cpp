@@ -911,11 +911,68 @@ FFTKernel Stockham1DNode::GetKernel() const
 
 void Stockham1DNode::ApplyTunedKernel()
 {
+    const bool is_trtrt_stockham
+        = real_io.role == RealBlockRole::OddTransposeInput
+          || real_io.role == RealBlockRole::TransposeInput
+          || real_io.role == RealBlockRole::TransposeOutput;
     // Fused layouts can depend on block geometry while building the tree.
     if(packedStoreRows || specified_key || ebtype != EmbeddedType::NONE
-       || real_io.role != RealBlockRole::None
+       || (real_io.role != RealBlockRole::None && !is_trtrt_stockham)
        || fuseBlue != BFT_NONE || large1D)
         return;
+
+    struct TRTRTScopeGuard
+    {
+        Stockham1DNode&     node;
+        bool                active;
+        RealBlockIO         saved_real_io;
+        rocfft_array_type   saved_in_type;
+        rocfft_array_type   saved_out_type;
+        std::vector<size_t> saved_length;
+        std::vector<size_t> saved_in_stride;
+        std::vector<size_t> saved_out_stride;
+        size_t              saved_iDist;
+        size_t              saved_oDist;
+
+        TRTRTScopeGuard(Stockham1DNode& n, bool en)
+            : node(n)
+            , active(en)
+            , saved_real_io(n.real_io)
+            , saved_in_type(n.inArrayType)
+            , saved_out_type(n.outArrayType)
+            , saved_length(n.length)
+            , saved_in_stride(n.inStride)
+            , saved_out_stride(n.outStride)
+            , saved_iDist(n.iDist)
+            , saved_oDist(n.oDist)
+        {
+            if(active)
+            {
+                node.real_io      = RealBlockIO{};
+                node.inArrayType  = rocfft_array_type_complex_interleaved;
+                node.outArrayType = rocfft_array_type_complex_interleaved;
+                node.length       = {saved_length.front()};
+                node.inStride     = {1};
+                node.outStride    = {1};
+                node.iDist        = saved_length.front();
+                node.oDist        = saved_length.front();
+            }
+        }
+        ~TRTRTScopeGuard()
+        {
+            if(active)
+            {
+                node.real_io      = saved_real_io;
+                node.inArrayType  = saved_in_type;
+                node.outArrayType = saved_out_type;
+                node.length       = std::move(saved_length);
+                node.inStride     = std::move(saved_in_stride);
+                node.outStride    = std::move(saved_out_stride);
+                node.iDist        = saved_iDist;
+                node.oDist        = saved_oDist;
+            }
+        }
+    } trtrt_guard(*this, is_trtrt_stockham);
 
     auto generator = RTCKernelStockham::generate_from_node(*this, deviceProp.gcnArchName, false);
     if(!generator.valid())

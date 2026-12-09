@@ -19,6 +19,7 @@ enum class RealBlockRole
     OddTransposeInput    = 12,
     OddTransposeMiddle   = 13,
     OddTransposeOutput   = 14,
+    OddTransposePre      = 15,
 };
 
 enum class RealBlockLoad
@@ -58,7 +59,8 @@ struct RealBlockIO
     {
         return role == RealBlockRole::OddTransposeInput
                || role == RealBlockRole::OddTransposeMiddle
-               || role == RealBlockRole::OddTransposeOutput;
+               || role == RealBlockRole::OddTransposeOutput
+               || role == RealBlockRole::OddTransposePre;
     }
     bool IsAnyTRTRT() const
     {
@@ -75,6 +77,12 @@ struct RealBlockIO
     std::pair<size_t, size_t> OddTransposeGridDims(int direction) const
     {
         auto div_up = [](size_t a, size_t b) { return (a + b - 1) / b; };
+        if(role == RealBlockRole::OddTransposePre)
+        {
+            if(direction == -1)
+                return {div_up(OddPairsR(), 16), div_up(columns, 32)};
+            return {div_up(OddHalfL(), 32), div_up(rows, 32)};
+        }
         if(role == RealBlockRole::OddTransposeMiddle)
         {
             if(direction == -1)
@@ -94,7 +102,8 @@ struct RealBlockIO
         return role == RealBlockRole::FoldedPackedColumns
                || role == RealBlockRole::LocalPostColumns
                || role == RealBlockRole::TransposeInput
-               || role == RealBlockRole::OddTransposeInput;
+               || role == RealBlockRole::OddTransposeInput
+               || role == RealBlockRole::OddTransposePre;
     }
     bool IsOutputBoundary() const
     {
