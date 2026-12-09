@@ -126,6 +126,8 @@ void TRTRT1DNode::BuildTree_internal(SchemeTreeVec& child_scheme_trees)
 
     auto RT
         = NodeFactory::CreateFuseShim(FT_STOCKHAM_WITH_TRANS, {row2Plan.get(), trans3Plan.get()});
+    if(ROCFFT_TRTRT_PACKED_STORE && noSolution && isRootNode())
+        static_cast<RTFuseShim&>(*RT).TryPackedStore();
     if(RT->IsSchemeFusable())
         fuseShims.emplace_back(std::move(RT));
 
@@ -897,13 +899,21 @@ void CRT1DNode::AssignParams_internal()
  *****************************************************/
 FFTKernel Stockham1DNode::GetKernel() const
 {
-    return tuned_kernel ? *tuned_kernel : LeafNode::GetKernel();
+    auto kernel = tuned_kernel ? *tuned_kernel : LeafNode::GetKernel();
+    if(packedStoreRows)
+    {
+        kernel.transforms_per_block = packedStoreRows;
+        kernel.workgroup_size       = packedStoreRows * kernel.threads_per_transform[0];
+        kernel.aot_rtc              = false;
+    }
+    return kernel;
 }
 
 void Stockham1DNode::ApplyTunedKernel()
 {
     // Fused layouts can depend on block geometry while building the tree.
-    if(specified_key || ebtype != EmbeddedType::NONE || real_io.role != RealBlockRole::None
+    if(packedStoreRows || specified_key || ebtype != EmbeddedType::NONE
+       || real_io.role != RealBlockRole::None
        || fuseBlue != BFT_NONE || large1D)
         return;
 

@@ -92,6 +92,7 @@ protected:
     void SetupGridParam_internal(GridParam& gp) override;
 
 public:
+    unsigned int        packedStoreRows = 0;
     void                ApplyTunedKernel();
     FFTKernel           GetKernel() const override;
     bool                CreateDeviceResources() override;

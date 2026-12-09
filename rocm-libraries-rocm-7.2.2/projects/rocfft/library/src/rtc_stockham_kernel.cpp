@@ -29,6 +29,7 @@
 #include "rtc_stockham_gen.h"
 #include "rtc_stockham_kernel.h"
 #include "tree_node.h"
+#include "tree_node_1D.h"
 
 #include "device/kernel-generator-embed.h"
 
@@ -139,6 +140,10 @@ RTCKernel::RTCGenerator RTCKernelStockham::generate_from_node(const LeafNode&   
 
         specs->real_io         = node.real_io;
         specs->packed_tr_input = packed_tr_input_available(node, *specs, callback_type);
+        specs->packed_rt_output
+            = node.scheme == CS_KERNEL_STOCKHAM
+              && static_cast<const Stockham1DNode&>(node).packedStoreRows != 0
+              && node.dir2regMode == DirectRegType::TRY_ENABLE_IF_SUPPORT;
         switch(node.real_io.role)
         {
         case RealBlockRole::FoldedPackedColumns:

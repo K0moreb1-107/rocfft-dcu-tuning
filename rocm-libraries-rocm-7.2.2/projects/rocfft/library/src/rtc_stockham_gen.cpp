@@ -288,6 +288,8 @@ std::string stockham_rtc_kernel_name(const StockhamGeneratorSpecs&    specs,
     kernel_name += rtc_cbtype_name(cbtype);
     if(specs.packed_tr_input)
         kernel_name += "_packed_tr";
+    if(specs.packed_rt_output)
+        kernel_name += "_packed_rt";
     if(specs.real_io.IsAnyTRTRT())
     {
         if(trtrt_interleave_first_pass(specs, scheme, direction, dir2regMode))

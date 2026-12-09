@@ -27,6 +27,7 @@ struct StockhamKernelRR : public StockhamKernel
     explicit StockhamKernelRR(const StockhamGeneratorSpecs& specs)
         : StockhamKernel(specs)
     {
+        interleave_last_pass = packed_rt_output;
     }
 
     // TODO- check if using uint in device is also better
@@ -161,6 +162,13 @@ struct StockhamKernelRR : public StockhamKernel
                               ThreadGuardMode::GUARD_BY_IF);
         }
 
+        if(packed_rt_output && load_registers)
+        {
+            StatementList zero;
+            for(unsigned int r = 0; r < nregisters; ++r)
+                zero += Assign{R[r], ComplexLiteral{0, 0}};
+            return {If{inbound, stmts}, Else{zero}};
+        }
         return {If{inbound, stmts}};
     }
 
@@ -212,6 +220,16 @@ struct StockhamKernelRR : public StockhamKernel
                               ThreadGuardMode::GUARD_BY_IF);
         }
 
+        if(packed_rt_output && store_registers)
+        {
+            // The last exchange placed adjacent rows in adjacent lanes.
+            // Recompute the output row, including the bound of the final tile.
+            const Variable row{"output_row", "const size_t"};
+            return {Declaration{row, block_id * transforms_per_block + thread_id % transforms_per_block},
+                    Assign{thread, thread_id / transforms_per_block},
+                    Assign{offset, row},
+                    If{row < lengths[1], stmts}};
+        }
         return {If{inbound, stmts}};
     }
 

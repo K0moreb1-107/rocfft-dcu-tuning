@@ -59,9 +59,11 @@ protected:
         schemeFusable = CheckSchemeFusable();
     }
 
-    bool CheckSchemeFusable() override;
+    bool         CheckSchemeFusable() override;
+    unsigned int packedStoreRows = 0;
 
 public:
+    void                      TryPackedStore();
     std::unique_ptr<TreeNode> FuseKernels() override;
 };
 
