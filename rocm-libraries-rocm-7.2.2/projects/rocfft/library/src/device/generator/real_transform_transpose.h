@@ -319,6 +319,7 @@ inline Function real_odd_transform_transpose(const std::string& name, const Tran
     if(pre && inverse)
     {
         // Z2D T0: Hermitian X[0..N/2] -> H_in[row, j] (H_L x R)
+        // Row 0 is self-conjugate; load each unique Hermitian bin 0..hr once and mirror directly.
         Variable row{"tr_row", "const size_t"};
         f.body += Declaration{row, bx * Literal{32} + tx};
         for(unsigned int s = 0; s < 2; ++s)
@@ -327,12 +328,21 @@ inline Function real_odd_transform_transpose(const std::string& name, const Tran
             Expression j     = by * Literal{32} + ty_in;
             Variable   k{"tr_k_" + std::to_string(s), "const size_t"};
             Variable   val{"tr_h_" + std::to_string(s), "scalar_type"};
+            StatementList row0{
+                If{j <= Literal{hr},
+                   {Declaration{val, LoadGlobal{in, j * Literal{l}}},
+                    StoreGlobal{out, j * os0, val},
+                    If{j > Literal{0},
+                       {StoreGlobal{out,
+                                    (Literal{r} - j) * os0,
+                                    ComplexLiteral{val.x(), -val.y()}}}}}}};
             StatementList rd{Declaration{k, j * Literal{l} + row},
                              Declaration{val,
                                          LoadGlobal{in, Ternary{j <= Literal{hr}, k, Literal{n} - k}}},
                              If{j > Literal{hr}, {Assign{val.y(), -val.y()}}},
                              Assign{first.at(ty_in, tx), val}};
-            f.body += If{And{row < Literal{hl}, j < Literal{r}}, rd};
+            f.body += If{And{row < Literal{hl}, j < Literal{r}},
+                         {If{row == Literal{0}, row0}, Else{rd}}};
         }
 
         f.body += SyncThreads{};
@@ -343,7 +353,7 @@ inline Function real_odd_transform_transpose(const std::string& name, const Tran
         {
             Expression ty_out  = ty + Literal{16 * s};
             Expression row_out = bx * Literal{32} + ty_out;
-            f.body += If{And{j_out < Literal{r}, row_out < Literal{hl}},
+            f.body += If{And{And{j_out < Literal{r}, row_out < Literal{hl}}, row_out > Literal{0}},
                          {StoreGlobal{out, row_out * os1 + j_out * os0, first.at(tx, ty_out)}}};
         }
         return f;
