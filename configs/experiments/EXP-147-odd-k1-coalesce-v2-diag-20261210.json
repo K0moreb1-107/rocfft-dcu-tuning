@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "policy": "FFT-event-cufft261012-single-v3",
+  "gpu_arch": "gfx936",
+  "timing_source_sha256": "b28fe276cf55c917c621820da9d0686289936434edbbb8bb25c40f89d28af771",
+  "timing_support_sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6",
+  "timing_warmups": 10,
+  "event_iterations": 30,
+  "a100_reference": {
+    "dataset": "test_fft_261012",
+    "manifest": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/manifest.json",
+    "manifest_sha256": "9ff261260c8b8a3f96baff9746c962e7a10a07bbed3b417e8176a8564d208c5c",
+    "median_table": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/medians.csv",
+    "median_table_sha256": "4153c23ffd6c59328a813360180ea77c3594f62d7489ecc60d193ad117e645b6",
+    "source": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261012/test_fft/src/fft_test_1d.cu",
+    "source_sha256": "f48f52127a94e682da854cb4036ffbbaf150bd2de18753c3f0c8f426916e6f35",
+    "warmups": 10,
+    "event_iterations": 30,
+    "input_pattern": "linear_index_real_imaginary_zero",
+    "comparison": "cross_device_reference",
+    "source_binary_correspondence_verified": false
+  },
+  "experiment": "EXP-147",
+  "run_id": "EXP-147-odd-k1-coalesce-v2-diag-20261210",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "time_limit": "00:20:00",
+    "node_exclusive": true,
+    "exclude": "a01r4n05"
+  },
+  "cases": [
+    {
+      "N": 14348907,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 14348907,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 8751645,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 8751645,
+      "func": "z2d_1d"
+    },
+    {
+      "N": 10106041,
+      "func": "d2z_1d"
+    },
+    {
+      "N": 10106041,
+      "func": "z2d_1d"
+    }
+  ],
+  "case_scope": "Matched dispatch and cache/scratch counters on previously measured full-v4 cases.",
+  "arms": {
+    "official": {
+      "registry_id": "install-exp096-official"
+    },
+    "previous": {
+      "registry_id": "EXP-144-trtrt-real-odd-v4b-build-20261204"
+    },
+    "candidate": {
+      "build_record": "/public/home/zhangkewei/zr/experiments/EXP-147/runs/EXP-147-odd-k1-coalesce-v2-build-20261210/build-provenance.json"
+    }
+  },
+  "arm_labels": {
+    "official": "ROCm 7.2.2 archive identity",
+    "previous": "EXP-144 v4b",
+    "candidate": "EXP-147 v2"
+  },
+  "comparison_kind": "layout_counter_diagnostic",
+  "acceptance": "Verify both measured libraries and numerical outputs. Record matched default kernels, registers, scratch, LDS and L2 reads/writes. Formal timings are in job 1395941.",
+  "layout_profile": {
+    "formal": false,
+    "timing_job": "1395941",
+    "mode_count": 4,
+    "cases": [
+      {
+        "N": 14348907,
+        "func": "d2z_1d",
+        "reason": "3^15 recursive odd d2z (Fix B role15 T0 + unit-stride tuned K1 target)"
+      },
+      {
+        "N": 14348907,
+        "func": "z2d_1d",
+        "reason": "3^15 recursive odd z2d reference (role15 T0 + callback fixed)"
+      },
+      {
+        "N": 8751645,
+        "func": "d2z_1d",
+        "reason": "2401x3645 direct odd d2z (Fix A scratch=0 + Fix B role15 T0 target)"
+      },
+      {
+        "N": 8751645,
+        "func": "z2d_1d",
+        "reason": "2401x3645 direct odd z2d reference (Fix A scratch=0 + role15 T0)"
+      },
+      {
+        "N": 10106041,
+        "func": "d2z_1d",
+        "reason": "11^2*17^4 10M odd d2z tpb=7 control (stays on role12)"
+      },
+      {
+        "N": 10106041,
+        "func": "z2d_1d",
+        "reason": "11^2*17^4 10M odd z2d tpb=7 control (stays on role12)"
+      }
+    ],
+    "profile_arms": [
+      "candidate",
+      "previous"
+    ],
+    "capture_processes": 48,
+    "binary": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-147/artifacts/cache/EXP-147-odd-k1-coalesce-v2-validate-20261210/validate_device",
+      "sha256": "864420d4915f4483f26327c0ead0d1920973aa1e25218d89c207b4dfbb8f95a9"
+    },
+    "identity": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-139/artifacts/build/measurement/EXP-139-cc-precision-performance-built-20261119/device_identity",
+      "sha256": "c210e3db10d95706ffd328bdbfbbfc5e74d7beb8dad92716d86df6c6991e9a08"
+    },
+    "paired_preregistration": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-147/runs/EXP-147-odd-k1-coalesce-v2-paired-odd-v4-20261210/preregistration.json",
+      "sha256": "6836208836a27f6a0372d3377baf9646016d865689e81abf363387dc65c1e8ea"
+    }
+  },
+  "diagnostic": {
+    "script": "/public/home/zhangkewei/zr/experiments/EXP-147/scripts/profile_layout.py",
+    "sha256": "0406ea7c64cfdf2f981b1668446649e53f7642084f7aa697497cec321586d17d",
+    "inputs": [
+      {
+        "path": "/public/home/zhangkewei/zr/manage.py",
+        "sha256": "e45dea313a931a10575d57684568a5ee0629c95da1272442274674b04457a223"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/jobs/workspace_task.slurm",
+        "sha256": "a96f676dc98502aafe3d78f0f4533833d195e6e7aafe0bd797491489d9c2009d"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/tools/workspace_manager/__init__.py",
+        "sha256": "2159044b06526336a64fcc63c6f2e2a45336f1915fef1468d2949d7a3e243430"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/tools/workspace_manager/manager.py",
+        "sha256": "b5f6acde7e9fe27ea2960e5c92dfd893689a1fb5e7ac52c0f1b635364d209619"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/tools/workspace_manager/diagnostics.py",
+        "sha256": "63097f41d73f579a16671c9900e97191927d35ccc6ba9e8a5400d8da13bfbd63"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/tools/fft_measurement/common.py",
+        "sha256": "9364629fa1672d923f0f542e0f4a3b54d0845b2a4923ab00fc3b4ecd8e2c9978"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/tools/fft_measurement/sample_contract.py",
+        "sha256": "ca53fcfb20758b3253433fbeefe55db050a9c94f884ceee68700f1d750babc6e"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/tools/fft_measurement/cufft261012_contract.py",
+        "sha256": "cb517840710ae90516fb2a0e8f874a7792296fafee84a28b08471818389b9e2d"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-128/scripts/cc_regression_evidence.py",
+        "sha256": "2d4a832d66e6a10645e5e803033ae78593d5c52d24312e47f23c8461edcef9da"
+      },
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-129/scripts/cc_dispatch.py",
+        "sha256": "45760678dd782e4cd8325936b811945211cd1830d3120608bb00a7e6c131fbd3"
+      }
+    ],
+    "tool_source_commit": "63f9656ba6c739eb8e75729b04e294f718cdfb01",
+    "reason": "验证 EXP-147 v2 在 8M-16M 奇数实数 d2z/z2d 上 Fix A (solution_map 去 scratch) 与 Fix B (role15 T0 合并预转置降 L2 流量) 的逐核耗时与硬件计数器收益，并与 EXP-145 (1385698) 及 EXP-144 v4b 对照。"
+  }
+}

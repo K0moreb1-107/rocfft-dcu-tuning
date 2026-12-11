@@ -9,13 +9,31 @@
   "row_count": 40742,
   "csv_file": "official_1d_v4_10_20.csv",
   "csv_sha256": "1fe080b745f4ffa553c39199096efc382fb14d2b7d3a81cd70234fca299ef9f3",
-  "updated_utc": "2026-12-03T17:55:20.048016+00:00",
+  "updated_utc": "2026-12-10T15:08:32.237643+00:00",
   "append_history": [
     {
       "timestamp_utc": "2026-12-03T17:55:20.047974+00:00",
       "source_run_id": "EXP-144-full-16-24-v4-20261203",
       "source_job_id": "1316248",
       "added": 40742,
+      "skipped_existing": 0,
+      "rejected": 0,
+      "total_after": 40742
+    },
+    {
+      "timestamp_utc": "2026-12-07T02:40:40.274332+00:00",
+      "source_run_id": "EXP-145-recursive-layout-v1-paired-full-v4-20261206",
+      "source_job_id": "1357787",
+      "added": 0,
+      "skipped_existing": 0,
+      "rejected": 0,
+      "total_after": 40742
+    },
+    {
+      "timestamp_utc": "2026-12-10T15:08:32.237617+00:00",
+      "source_run_id": "EXP-147-odd-k1-coalesce-v2b-paired-all-odd-v4-20261210",
+      "source_job_id": "1396200",
+      "added": 0,
       "skipped_existing": 0,
       "rejected": 0,
       "total_after": 40742
