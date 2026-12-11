@@ -97,14 +97,14 @@ AGENTS.md 保持简洁；未经我同意不得写入。
 
 ## 当前有效版本
 
-稳定分支：main；已合并 exp-144-trtrt-real-odd-fusion（含 EXP-131~144 累积优化、v4 测量工具与官方静态存档规则）。
+稳定分支：main；已合并 exp-147-odd-k1-coalesce（含 EXP-145 v2 递归半谱与复数块列优化、EXP-147 TRTRT 叶子解映射与大奇数 K1 合并预转置）。
 稳定工作区：/public/home/zhangkewei/zr
-有效标签：stable-main-exp144-real-fusion-20261204
-已验证构建源码：EXP-144 v4b `977df28d6814011a3710cb77c8637c42df44185d`（rocFFT 源码 `a1fbe062bcedd7c9205b7e661b1607327d0a36fc`，子树 `767f89c269b2d5af66633b750cc43eaffef40199`）
-范围：双精度一维偶数（CC + TRTRT + role8 `d2z` 交错加载）、奇数（Level-2 半谱 TRTRT 4 核融合含 `d2z`/`z2d`）、Stockham 寄存器交换与 SBRR 内联/解映射、Bluestein SBRC 静态加载保护及奇数 `z2d` `row=0` 单次加载修复。
-已批准的稳定安装：experiments/EXP-144/artifacts/install/EXP-144-trtrt-real-odd-v4b-build-20261204（`ROCFFT_CC_REAL_FUSION=ON`、`ROCFFT_TRTRT_REAL_FUSION=ON`、`ROCFFT_TRTRT_ODD_REAL_FUSION=ON`，SHA256 `16485ae95ca1f2805118a5f52604328091fcd731097526c5efc6fb49c0586a50`）
-完整验证：1322496（Smoke 2/2、公开接口 244/244、GPU 实际核调度 13/13、回调全 1× 42/42，0 错误）；`v4` `2^16~2^24` 全量 40,743 例性能基准：1316248（60 点门控校准 1316247；346 例 `v3` 对照 1295369）。
-晋升记录：experiments/EXP-144/records/stable-promotion-20261204/promotion.json
+有效标签：stable-main-exp147-odd-k1-coalesce-20261211
+已验证构建源码：EXP-147 v2 `739bcb993e1ccea28f357ba371967e698ae76390`（rocFFT 子树 `829100b33df3874221e4a9f48a3375a16f21aa93`）
+范围：在 EXP-144 v4b 基础上累计纳入 `2^22..2^24` 奇数实数递归半谱与大尺寸复数内层 SBCC（含 289 列回退修复）、TRTRT Stockham 叶子 `gfx936` 解映射、`N >= 2^22 && k1_tpb < 4` 大奇数合并预转置 `OddTransposePre`（`role15`）及 `z2d row=0` 单次加载回调修复（关闭 `PACKED_STORE`）。
+已批准的稳定安装：experiments/EXP-147/artifacts/install/EXP-147-odd-k1-coalesce-v2-build-20261210（`ROCFFT_CC_REAL_FUSION=ON`、`ROCFFT_TRTRT_REAL_FUSION=ON`、`ROCFFT_TRTRT_ODD_REAL_FUSION=ON`、`ROCFFT_RECURSIVE_ODD_REAL=ON`、`ROCFFT_RECURSIVE_BLOCK_ROW=ON`、`ROCFFT_TRTRT_ODD_PRE_TRANSPOSE=ON`、`ROCFFT_TRTRT_PACKED_STORE=OFF`，SHA256 `2f72c57f9e18b4a16bbb99ec75411e05ff011186123b783fd6c0f40700734d98`）
+完整验证：1401200（Smoke 3/3、公开接口 317/317、回调全 1× 63/63、GPU 实际核调度 21/21 逐项核实，库侧 0 错误；DP 最大误差 `5.108e-15`、SP `1.640e-07`）；`v4` `2^16~2^24` 全量 5,074 例奇数实变换配对基准：1396200（对 v4b 几何平均 `1.3441×`、对官方 `2.8001×`，A800 ≥75% `3,160 → 4,921`，`2^22..2^24` `1,976/1,976` 全达标；定向 138 例 1395941，诊断 1396189）。
+晋升记录：experiments/EXP-147/records/stable-promotion-20261211/promotion.json
 
 ## 历史材料
 

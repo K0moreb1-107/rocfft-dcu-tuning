@@ -1,0 +1,91 @@
+{
+  "smoke": [
+    {
+      "N": 4298008,
+      "func": "z2z_1d",
+      "route": "complex_direct",
+      "inner": [
+        34,
+        68,
+        1859
+      ],
+      "outer": 1859,
+      "tile_rows": 2
+    },
+    {
+      "N": 8656128,
+      "func": "z2z_1d",
+      "route": "block_crt",
+      "col": 289,
+      "row": 13,
+      "outer": 2304,
+      "tile_rows": 2
+    }
+  ],
+  "cases": [
+    {
+      "N": 4322241,
+      "func": "z2z_1d",
+      "route": "outer_store",
+      "outer": 1701,
+      "tile_rows": 4
+    },
+    {
+      "N": 5173389,
+      "func": "z2z_1d",
+      "route": "complex_direct",
+      "inner": [
+        51,
+        1989
+      ],
+      "outer": 1989,
+      "tile_rows": 0
+    },
+    {
+      "N": 8646880,
+      "func": "z2z_1d",
+      "route": "complex_direct",
+      "inner": [
+        68,
+        1870
+      ],
+      "outer": 1870,
+      "tile_rows": 0
+    },
+    {
+      "N": 9828000,
+      "func": "z2z_1d",
+      "route": "block_crt",
+      "col": 52,
+      "row": 63,
+      "outer": 3000,
+      "tile_rows": 2
+    },
+    {
+      "N": 8388608,
+      "func": "z2z_1d",
+      "route": "complex_direct",
+      "inner": [
+        2048,
+        4096
+      ],
+      "outer": 4096,
+      "tile_rows": 2
+    },
+    {
+      "N": 2097152,
+      "func": "z2z_1d",
+      "route": "unmodified"
+    },
+    {
+      "N": 4204629,
+      "func": "d2z_1d",
+      "route": "odd_recursive",
+      "first": 1573,
+      "inner": [
+        33,
+        81
+      ]
+    }
+  ]
+}

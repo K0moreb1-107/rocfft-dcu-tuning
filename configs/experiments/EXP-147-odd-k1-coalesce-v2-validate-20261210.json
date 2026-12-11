@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-147",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp144-real-fusion-20261204",
+  "starting_stable_commit": "a0b22ddb41d9df7f36a43c7cfe5c8e1834d54571",
+  "starting_experiment_commit": "6fbdbfd90988064e2b2b77f769d1ff5598efecc0",
+  "candidate_branch": "exp-147-odd-k1-coalesce",
+  "reference_policy": "Compare EXP-147 (branched from EXP-145 v2) against validated EXP-145 v2, promoted EXP-144 v4b, official ROCm 7.2.2 archive, and matching A800 medians on one exclusive gfx936 GPU.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-147-odd-k1-coalesce-v2-build-20261210",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "739bcb993e1ccea28f357ba371967e698ae76390",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_ODD_REAL_FUSION": "ON",
+      "ROCFFT_RECURSIVE_ODD_REAL": "ON",
+      "ROCFFT_RECURSIVE_BLOCK_ROW": "ON",
+      "ROCFFT_TRTRT_PACKED_STORE": "OFF",
+      "ROCFFT_TRTRT_ODD_PRE_TRANSPOSE": "ON"
+    }
+  },
+  "run_id": "EXP-147-odd-k1-coalesce-v2-validate-20261210",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": false,
+    "exclude": "a01r4n05",
+    "time_limit": "00:15:00",
+    "dependency": "afterok:1395939"
+  },
+  "acceptance": "Verify <1e-9 accuracy, role15 T0+K1 dispatch for N>=4M with tpb<4, solution_map hits for role12 below 4M, tpb>=4 positive control, even/complex controls, and load/store callbacks against official ROCm 7.2.2.",
+  "existing_build_validation": {
+    "build_record": "/public/home/zhangkewei/zr/experiments/EXP-147/runs/EXP-147-odd-k1-coalesce-v2-build-20261210/build-provenance.json",
+    "evidence_record": "odd-k1-coalesce-validation.json"
+  },
+  "sbrr_validation": {
+    "arm": "candidate",
+    "source": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-144/scripts/validate_device.cpp",
+      "sha256": "14c5e1b29d4574a4c36709124daf3ec390f70725de70da27214f769e11e48a06"
+    },
+    "support": {
+      "path": "/public/home/zhangkewei/zr/tools/fft_measurement/rocfft_measurement_support_v3.h",
+      "sha256": "1c6bad63705e794472606ae9a106c60878d4fcf69112af9fbe5dd51be28499d6"
+    },
+    "dispatch_parser": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-129/scripts/cc_dispatch.py",
+      "sha256": "45760678dd782e4cd8325936b811945211cd1830d3120608bb00a7e6c131fbd3"
+    },
+    "identity": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-139/artifacts/build/measurement/EXP-139-cc-precision-performance-built-20261119/device_identity",
+      "sha256": "c210e3db10d95706ffd328bdbfbbfc5e74d7beb8dad92716d86df6c6991e9a08"
+    },
+    "matrix": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-147/records/odd-k1-coalesce-v2-20261210/validation-matrix.json",
+      "sha256": "d1cba19dd7840a9d60ca88b0f55f3c34315f69d5914f0e2358842fa4b4933d2d"
+    },
+    "driver": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-147/scripts/validate_odd_k1.py",
+      "sha256": "8c2f1fae91b777d37ebf2a1df14cfee212f984612e7afff91ffd79bd91211559"
+    }
+  },
+  "post_build_validation": {
+    "script": "/public/home/zhangkewei/zr/experiments/EXP-147/scripts/validate_odd_k1.py",
+    "sha256": "8c2f1fae91b777d37ebf2a1df14cfee212f984612e7afff91ffd79bd91211559",
+    "inputs": [
+      {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-147/records/odd-k1-coalesce-v2-20261210/validation-matrix.json",
+        "sha256": "d1cba19dd7840a9d60ca88b0f55f3c34315f69d5914f0e2358842fa4b4933d2d"
+      }
+    ]
+  },
+  "pending_build_validation": {
+    "build_config": "/public/home/zhangkewei/zr/experiments/EXP-147/runs/EXP-147-odd-k1-coalesce-v2-build-20261210/submit-manifest.json",
+    "build_config_sha256": "93869aaf535cc2ee38ea180ca059e93160a989c29db9fe47ed3c40157d8a8e3d",
+    "build_job_id": "1395939"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "smoke": [
+    {"N": 4204629, "func": "d2z_1d", "route": "odd_recursive", "first": 1573, "inner": [33, 81]},
+    {"N": 9828000, "func": "z2z_1d", "route": "block_crt", "col": 52, "row": 63, "outer": 3000}
+  ],
+  "cases": [
+    {"N": 4204629, "func": "z2d_1d", "route": "odd_recursive", "first": 1573, "inner": [33, 81]},
+    {"N": 8396640, "func": "z2z_1d", "route": "block_cc", "col": 84, "row": 49, "outer": 2040},
+    {"N": 15054336, "func": "z2z_1d", "route": "block_crt", "col": 121, "row": 32, "outer": 3888},
+    {"N": 4198467, "func": "d2z_1d", "route": "odd_direct"},
+    {"N": 8388608, "func": "z2z_1d", "route": "complex_direct", "inner": [2048, 4096]}
+  ]
+}

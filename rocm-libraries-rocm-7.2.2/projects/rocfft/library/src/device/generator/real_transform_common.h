@@ -19,7 +19,8 @@ struct RealTransformTypedIOVisitor : BaseVisitor
         y.user_boundary = io.IsInputBoundary();
         y.real_boundary = io.role == RealBlockRole::LocalPostColumns
                           || ((io.role == RealBlockRole::TransposeInput
-                               || io.role == RealBlockRole::OddTransposeInput)
+                               || io.role == RealBlockRole::OddTransposeInput
+                               || io.role == RealBlockRole::OddTransposePre)
                               && direction == -1);
         return { y };
     }

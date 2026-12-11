@@ -197,6 +197,9 @@ def build_plan(cfg):
             'compiler':compiler,'profile':flags,'runtime_validation':'not yet performed'}
 
 def task_plan(task,cfg):
+    if 'paired_v4' in cfg:
+        from tools.workspace_manager import paired_v4
+        return paired_v4.plan(task,cfg)
     if 'existing_build_validation' in cfg or 'revalidated_measurement' in cfg:
         from tools.workspace_manager import revalidate
         return revalidate.plan(task,cfg)
@@ -396,7 +399,10 @@ def main():
         if args.worker:
             require(not args.execute and args.task!='report','invalid worker mode')
             common.single_gpu_allocation(os.environ)
-            if 'existing_build_validation' in cfg or 'revalidated_measurement' in cfg:
+            if 'paired_v4' in cfg:
+                from tools.workspace_manager import paired_v4
+                paired_v4.execute(args.task,cfg)
+            elif 'existing_build_validation' in cfg or 'revalidated_measurement' in cfg:
                 from tools.workspace_manager import revalidate
                 revalidate.execute(args.task,cfg)
             elif 'validation_resume' in cfg or 'validated_measurement' in cfg:

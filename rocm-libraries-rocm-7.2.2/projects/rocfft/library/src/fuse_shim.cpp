@@ -22,6 +22,8 @@
 #include "../../shared/arithmetic.h"
 #include "function_pool.h"
 #include "node_factory.h"
+#include "tree_node_1D.h"
+#include "trtrt_store_config.h"
 
 bool canOptimizeWithStride(TreeNode* stockham)
 {
@@ -194,6 +196,43 @@ std::unique_ptr<TreeNode> TRFuseShim::FuseKernels()
  * replace the transpose.  Multiple rows will ensure that the
  * transposed column writes are coalesced.
  *****************************************************/
+void RTFuseShim::TryPackedStore()
+{
+    const auto& row  = *nodes[0];
+    const auto& root = *row.parent;
+    if(schemeFusable || root.length.size() != 1 || root.batch != 1
+       || root.length[0] < (1u << 22) || root.length[0] >= (1u << 24)
+       || root.precision != rocfft_precision_double || !is_device_gcn_arch(root.deviceProp, "gfx936")
+       || root.placement != rocfft_placement_notinplace
+       || root.inArrayType != rocfft_array_type_complex_interleaved
+       || root.outArrayType != rocfft_array_type_complex_interleaved
+       || root.inStride.size() != 1 || root.outStride.size() != 1 || root.inStride[0] != 1
+       || root.outStride[0] != 1 || root.iOffset || root.oOffset)
+        return;
+
+    const auto kernel = row.GetKernel();
+    const auto tpt    = kernel.threads_per_transform[0];
+    if(kernel.transforms_per_block != 1 || !kernel.half_lds || !kernel.direct_to_from_reg
+       || tpt <= 1 || kernel.factors.size() < 2)
+        return;
+
+    // A register-only penultimate exchange cannot reassign rows across lanes.
+    const size_t length = row.length[0];
+    const size_t prefix = length / kernel.factors.back() / kernel.factors[kernel.factors.size() - 2];
+    if(prefix % tpt == 0)
+        return;
+
+    // The admitted widths have spill-free forward and inverse gfx936 code objects.
+    const auto rows = gfx936_packed_store_rows(length, kernel);
+    if(rows == 0
+       || static_cast<size_t>(tpt) * rows > static_cast<size_t>(root.deviceProp.maxThreadsPerBlock)
+       || length * sizeof(double) * rows > root.deviceProp.sharedMemPerBlock)
+        return;
+
+    packedStoreRows = rows;
+    schemeFusable   = CheckSchemeFusable();
+}
+
 bool RTFuseShim::CheckSchemeFusable()
 {
     auto stockham  = nodes[0];
@@ -211,7 +250,7 @@ bool RTFuseShim::CheckSchemeFusable()
     if(transpose->large1D)
         return false;
 
-    if(!canOptimizeWithStride(stockham))
+    if(!packedStoreRows && !canOptimizeWithStride(stockham))
         return false;
 
     firstFusedNode = 0;
@@ -242,6 +281,7 @@ std::unique_ptr<TreeNode> RTFuseShim::FuseKernels()
     fused->outArrayType = transpose->outArrayType;
     fused->obOut        = transpose->obOut;
     fused->oDist        = transpose->oDist;
+    static_cast<Stockham1DNode&>(*fused).packedStoreRows = packedStoreRows;
     fused->comments.push_back("RTFuseShim: fused " + PrintScheme(stockham->scheme)
                               + " and following " + PrintScheme(transpose->scheme));
 

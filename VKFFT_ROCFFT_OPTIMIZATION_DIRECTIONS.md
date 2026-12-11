@@ -8021,3 +8021,53 @@ z2d 在合并末段的半容量共享存储路径中，复用末轮前已有的�
   - 40,743 例 `v4` 汇总：`experiments/EXP-144/runs/EXP-144-full-16-24-v4-20261203/summary.json`
   - 官方静态存档：`results/reference/official_rocm722/gfx936/manifest.json`（`40,742` 行）
 - **最终决定**：**晋升 `EXP-144 v4b` 为最新稳定版本**，以 `--no-ff` 合并 `exp-144-trtrt-real-odd-fusion` 至 `main`，打不可变标签 `stable-main-exp144-real-fusion-20261204` 并推送 `origin`。
+
+## EXP-145　递归半谱与大尺寸复数 FFT 的块列分解（2026-12-06）
+
+从稳定标签 `stable-main-exp144-real-fusion-20261204`、提交 `a0b22ddb41d9df7f36a43c7cfe5c8e1834d54571` 建立 `exp-145-recursive-fft-layout`。首轮在 gfx936、FP64、1D、batch 1、非原位、单位步长、`2^22 ≤ N < 2^24` 的默认计划中试验两条独立路径。
+
+- 奇数 `d2z/z2d` 保留直接 Stockham 首核，按变换方向排列两条轴，在半谱临时缓冲上递归执行后续复数行变换。`N=4204629` 使用直接轴 1573、递归轴 2673。已有直接因子对的长度保留四核路径。
+- 大尺寸 `z2z` 在原本需要递归 TRTRT 的内层子问题中选择 SBCC，吸收列变换和中间 twiddle。第二阶段有对应 SBRC 时采用 CC/RC，否则采用 CC/行 FFT/转置。`9828000` 的内层为 `52×63`，`8396640` 的内层为 `84×49`。
+- 修改入口为 rocFFT 的 `library/src/{CMakeLists.txt,tree_node_real.cpp,node_factory.cpp}`。两个构建开关分别为 `ROCFFT_RECURSIVE_ODD_REAL`、`ROCFFT_RECURSIVE_BLOCK_ROW`。实现提交由 `configs/experiments/EXP-145-recursive-layout-v1-build-20261206.json` 的 `build.source_commit` 定位。
+- 上一有效库为 EXP-144 v4b，SHA-256 `16485ae95ca1f2805118a5f52604328091fcd731097526c5efc6fb49c0586a50`。固定基线取 gfx936 官方 7.2.2 静态归档，A800 取 `test_fft_261201`，按相同变换、N 和 batch 比较 10/20 FFT 事件中位数。
+- CPU 索引与数值检查见 `experiments/EXP-145/records/cpu-layout.json`。GPU 验收矩阵见同目录 `validation-matrix.json`，先跑两个 smoke，再覆盖两个方向、CC/RC、CRT 和直接路径对照。要求误差小于 `1e-9` 且实际 GPU 派发符合矩阵，随后按 v4 协议报告 `T_prev/T_exp`、`T_official/T_exp`、相对 A800 性能及过线数。
+- 构建 `1357738`、数值及路径验证 `1357761`、同卡全量 v4 对照 `1357787` 均完成。7/7 路径用例通过，两个版本 40,743/40,743 数值通过。相对 v4b 的几何平均加速为 1.0383×，相对官方为 1.5276×（40,742 例）。按 A800 原始中位数，75% 达标从 10,796 增至 12,538，新增 2,005 例、跌回 263 例。
+- 大尺寸奇数实变换 1,976 例中净增 1,708 例达标。大尺寸复数有 47 例耗时增加超过 10%，规划重放均指向列长 289 与行长 8、9、16。详见 `experiments/EXP-145/records/full-v4-20261208/analysis.md` 和 `geometry-summary.json`。8 例双库寄存器、scratch、L2 读写与执行路径诊断作业为 `1371897`。当前保留在 EXP-145 实验分支。
+
+### 289 点列 FFT 的 v2 定向复测（2026-12-09）
+
+- 构建 `1374318`、GPU 验证 `1374319`、三版本同卡性能 `1374320` 和补交诊断 `1374267` 均已完成。实现 `1b38cb4d`，构建检出 `90cabf93`，rocFFT 子树一致。10/10 数值与路径通过，最大误差 3.183e-15。
+- 98 个回退例的 v1/v2 几何平均为 1.09627×，逐例中位数合计 195.326 → 179.796 ms，全部加速。268 个保留例的 v1/v2 为 0.99992×。373 例 v4b/v2 为 1.03267×，官方/v2 为 1.40302×。A800 的 75% 达标例数为 v4b 1、v1 3、v2 3，366 个 289 点用例均未过线。
+- 64/64 份采集确认四个代表前向列核均为 196 VGPR、0 scratch，L2 每个复数约读写各 16 B。行宽 8、9、16 的时差集中在内层。保留 v2 规划规则作为后续实验基础，下一项优先验证外层转置与末级行 FFT 写回融合。分组数据、计时锚点和对照用例见[实测记录](experiments/EXP-145/records/column289-v2-results-20261209/analysis.md)。
+
+### 大尺寸复数 FFT 末级转置写回（EXP-145 v3，2026-12-09）
+
+- 以已验证的 v2 为基线，在末级行 FFT 最后一次已有 LDS 交换中交错多行，将结果直接写入最终转置地址。触发范围为 gfx936 上连续、非原位、batch=1 的 1D 双精度交错复数，2²² ≤ N < 2²⁴。
+- 58 种行核双向代码对象筛出 39 种双行、5 种四行的零私有段、零溢出配置。规划回放预计覆盖 2,855 个复数用例。已登记 9 例数值与调度验证、窗口内全部 5,647 例和 6 个对照的同卡计时，以及末级核的 L2、scratch、VGPR 和耗时诊断。[设计与实验记录](experiments/EXP-145/records/outer-store-v3-20261209/design.md)
+
+- 实现 37a5e3d1，构建 1381451，GPU 验证 1381452，正式计时 1381453，硬件计数器 1381507。计时与诊断均依赖验证成功，预计触发的 2,855 例中，历史稳定版有 2,819 例低于 A800 的 75%。[作业回执与测量范围](experiments/EXP-145/records/outer-store-v3-20261209/submissions.json)
+
+### EXP-145 v3 末级复数写回实测（2026-12-09）
+
+- 构建 1381451、数值与调度验证 1381452、同卡正式计时 1381453、硬件诊断 1381507 均完成。9/9 个用例通过，5,653 例三版本共 339,180 个有效正式样本，48/48 份采集完整。登记 37a5e3d1，构建 5c248b67，rocFFT 子树一致。
+- 保留 v2 为后续实验基线。v2/v3 为 0.9761×，v4b/v3 为 1.0358×，官方/v3 为 1.5600×。达到 A800 75% 的用例为 v4b 57、v2 65、v3 38，v2 到 v3 新增 1 例、跌出 28 例。预计双行的 2,835 例为 0.9532×，预计四行的 20 例为 1.0070×，2,792 个窗口内未匹配例为 0.9997×。
+- 融合的五个硬件实测例末级 L2 读写量接近减半，末级行核 scratch 均为零。2,304 点与 3,000 点行核的前向融合阶段分别由 524.00 增至 643.36 µs、由 628.08 增至 829.28 µs。双行提高每块 LDS，3,000 点同时由每行 300 线程变为 100 线程。v2/v3 双方批次锚点均无告警的 400 例仍为 0.9741×。[正式计时、计数器和完整记录](experiments/EXP-145/records/outer-store-v3-results-20261209/analysis.md)
+
+
+## EXP-147 TRTRT 叶子解映射与大奇数实变换 K1 合并预转置（2026-12-09 ~ 2026-12-11）
+
+- **分支与提交**：实验分支 `exp-147-odd-k1-coalesce`，基于 `EXP-145` 收尾提交 `6fbdbfd9` 开出（累计包含 `EXP-145 v2` 递归半谱与复数块列优化，关闭 `EXP-145 v3` 末级打包写回）。源码实现提交 `956707da`（v1）+ `739bcb99`（v2，`rocfft` 子树 `829100b33df3874221e4a9f48a3375a16f21aa93`），硬件诊断脚本登记 `63f9656b`。
+- **上一有效结果与固定基线**：
+  - 上一有效版本（`previous`）：稳定版 `EXP-144 v4b`（`EXP-144-trtrt-real-odd-v4b-build-20261204`，`librocfft.so.0.1` SHA256 `16485ae95ca1f2805118a5f52604328091fcd731097526c5efc6fb49c0586a50`）；
+  - 固定基线（`official`）：ROCm 7.2.2 `gfx936` 静态存档（40,742 行，`official_1d_v4_10_20.csv`）；A800 参考：`test_fft_261201`。
+- **目标条件与修改文件**：面向 `gfx936` 双精度 1D 非原位 batch=1 实数/复数 FFT。EXP-147 增量修改 7 个 rocFFT 文件（`CMakeLists.txt`、`real_transform_common.h`、`real_transform_transpose.h`、`real_block_io.h`、`tree_node.h`、`tree_node_1D.cpp`、`tree_node_real.cpp`；相对 `EXP-144 v4b` 累计 16 个文件 `+515/-53`）：对 TRTRT Stockham 叶子应用 `gfx936` `solution_map`；在 `N >= 2^22 && k1_tpb < 4` 的大奇数实变换路径新增 `OddTransposePre`（`role15`，构建开关 `ROCFFT_TRTRT_ODD_PRE_TRANSPOSE=ON`），使首级 `K1` 转为合并单位步长执行；v2 修正 `z2d OddTransposePre row=0` 仅加载一次以满足 load callback 严格 `1×`。
+- **任务号与构建身份**：
+  - v2 构建 `1395939`（`COMPLETED 0:0`，`librocfft.so.0.1` SHA256 `2f72c57f9e18b4a16bbb99ec75411e05ff011186123b783fd6c0f40700734d98`，开启 `ROCFFT_RECURSIVE_ODD_REAL` / `ROCFFT_RECURSIVE_BLOCK_ROW` / `ROCFFT_TRTRT_ODD_PRE_TRANSPOSE`，关闭 `ROCFFT_TRTRT_PACKED_STORE`）；
+  - GPU 数值与调度验证 `1395940`（v2）与 `1396199`（v2b）：Smoke `2/2` + Cases `21/21` + Callbacks `8/8` 零错误，`max_err_a = 3.8488e-15`，6 类路径全部按预期命中；
+  - 定向 138 例奇数实变换配对 `v4` 测速 `1395941`（节点 `f12r2n06`）：138/138 通过，0 锚点告警；对 `EXP-144 v4b` 中位加速 **`2.2104×`**（几何平均 **`1.5666×`**），对官方几何平均 **`2.8915×`**，A800 ≥75% **`66 → 136`（+70/-0）**；
+  - 全量 5,074 例奇数实变换（`2^16..2^24`）配对 `v4` 测速 `1396200`（节点 `f13r3n06`）：双臂 5,074/5,074 数值通过（仅 1 条官方已知上游 `d2z 11796113` 崩溃）；对 `EXP-144 v4b` 几何平均 **`1.3441×`**（中位 **`1.0230×`**），对官方几何平均 **`2.8001×`**（中位 `2.3568×`，胜 5,050/5,073）；A800 ≥75% 从 **`3,160 → 4,921`（+1,764/-3，达标率 96.98%）**，≥100% 达 **4,281 例（84.37%）**，A800 相对性能中位 **`117.41%`**；其中 `2^22..2^24` 共 1,976 例全部达到 A800 ≥75%（**`220 → 1,976`，100% 达标**，`2^22..2^23` 对 v4b 几何平均 `1.9384×`，`2^23..2^24` `2.2807×`）；
+  - 硬件计数器诊断 `1396189`（6 例）：证实 `8751645 d2z` `len_2401` 单核 `667.36 → 145.60 µs`、`8751645 z2d` `len_3645` `435.84 → 215.36 µs`，`10106041`/`14348907` 整次核耗时缩减约 `2.3×`。
+- **回归排查结论**：`N < 2^22` 未改动对照组（2,124 例）`med_sp` 与 `min_sp` 中位均为 `1.0000×`；`z2d 668525`/`680625` 属双臂一致的 `+45.5 µs` 离散双峰翻档，`d2z 214375`/`z2d 79625` 属时钟档位与分块漂移，均非代码回归。全量唯一真实路径孤例回归为 `d2z 4501875`（`0.9104×`，`0.3615 → 0.3971 ms`，仍达 A800 `138.0%` / 官方 `9.47×`，其反方向 `z2d 4501875` 为 `1.3967×`）。详见 [实测分析与回归排查](experiments/EXP-147/records/odd-k1-coalesce-v2-results-20261210/analysis.md)。
+- **原始证据路径**：`experiments/EXP-147/runs/EXP-147-odd-k1-coalesce-v2-build-20261210/build-provenance.json`、`.../EXP-147-odd-k1-coalesce-v2-validate-20261210/odd-k1-coalesce-validation.json`、`.../EXP-147-odd-k1-coalesce-v2b-validate-20261210/odd-k1-coalesce-validation.json`、`.../EXP-147-odd-k1-coalesce-v2-paired-odd-v4-20261210/{paired_summary.json,paired_comparison.csv}`、`.../EXP-147-odd-k1-coalesce-v2b-paired-all-odd-v4-20261210/{paired_summary.json,paired_comparison.csv,summary.json}`、`.../EXP-147-odd-k1-coalesce-v2-diag-20261210/layout-profile.json`。
+- **发布前公开接口完整验证（作业 `1401200`，节点 `a02r1n09`，耗时 `00:05:48`）**：Smoke **`3/3`**、公开接口矩阵 **`317/317`**（DP 最大相对误差 `5.108e-15`、SP `1.640e-07`；2048B 金丝雀与两轮执行零错，非原位输入保护与 `EXP-144` 一致）、load/store/both 回调全 `1×` **`63/63`** 全过；`hipprof` GPU 实际核派发 **`21/21`** 核清单逐项核实全部符合预期（脚本两处过严/反写断言已于合并前修正）。证据归档：`experiments/EXP-147/records/stable-promotion-20261211/full-release-validation.json`（SHA256 `4f240653c4f2c7e68635a4c7e557a57a1ce6fbd7f3eb878698283c9ce77f0171`）及 `promotion.json`。
+- **最终决定**：**晋升 `EXP-147 v2`（`739bcb99` / 构建 `1395939`）为最新稳定版本**，以 `--no-ff` 合并 `exp-147-odd-k1-coalesce` 至 `main`，打不可变标签 `stable-main-exp147-odd-k1-coalesce-20261211` 并推送 `origin`。

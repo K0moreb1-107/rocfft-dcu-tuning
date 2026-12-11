@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-145",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp144-real-fusion-20261204",
+  "starting_stable_commit": "a0b22ddb41d9df7f36a43c7cfe5c8e1834d54571",
+  "starting_experiment_commit": "a0b22ddb41d9df7f36a43c7cfe5c8e1834d54571",
+  "candidate_branch": "exp-145-recursive-fft-layout",
+  "reference_policy": "Use promoted EXP-144 v4b, validated EXP-145 v1 and candidate v2 on one exclusive gfx936 GPU, plus the official ROCm 7.2.2 archive and matching A800 10/20 medians.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-145-recursive-layout-v2-build-20261208",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "1b38cb4d0b437a619f9f86a6164326b34bc4cd5e",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_ODD_REAL_FUSION": "ON",
+      "ROCFFT_RECURSIVE_ODD_REAL": "ON",
+      "ROCFFT_RECURSIVE_BLOCK_ROW": "ON"
+    }
+  },
+  "run_id": "EXP-145-recursive-layout-v2-build-20261208",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 16,
+    "time_limit": "02:00:00",
+    "exclude": "a01r4n05"
+  },
+  "acceptance": "Build both recursive paths and the limited 289-column CRT default-plan fallback; verify dispatch and numerical accuracy in a separate validation job."
+}

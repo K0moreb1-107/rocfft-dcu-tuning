@@ -1,0 +1,127 @@
+{
+  "source_commit": "37a5e3d1e829eb006d426d2a4b9c801a8f750416",
+  "base_validation": {
+    "job": "1374319",
+    "library_sha256": "94dfdca772c1508a2d8fb4ca94d7df55c4bc8189ce5b8eaae1e2a92b8c745043"
+  },
+  "tool_commit": "0e104d5b904bf71728b2a38ebc8c23593a3f1203",
+  "jobs": {
+    "build": {
+      "job_id": "1381451",
+      "dependency": null,
+      "manifest": {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-build-20261209/submit-manifest.json",
+        "sha256": "89cab5e62852601b50a85d5b0f89233e874e0c3457da6e25734de7dbce1b3b25"
+      },
+      "receipt": {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-build-20261209/submission.json",
+        "sha256": "35c4988f0f18494562a10fd82fda4e02ce025a3b6bdc843bcfe2cb8109fa5063"
+      },
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-build-20261209"
+    },
+    "validation": {
+      "job_id": "1381452",
+      "dependency": "afterok:1381451",
+      "manifest": {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-validate-20261209/submit-manifest.json",
+        "sha256": "934a63fad4078209704ead34a5d2bd9e74b7309f47cec8fcadd696d0a71089d9"
+      },
+      "receipt": {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-validate-20261209/submission.json",
+        "sha256": "86d1abc9bfc501689a409fa80a1e1e0d95f3470aa36933ca22c333c3e28f956f"
+      },
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-validate-20261209"
+    },
+    "timing": {
+      "job_id": "1381453",
+      "dependency": "afterok:1381452",
+      "manifest": {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-paired-large-v4-20261209/submit-manifest.json",
+        "sha256": "a3bd046a503f940b9a6519f37f18aaa86d244c45b2cd75fd12aa9f8a3c57f162"
+      },
+      "receipt": {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-paired-large-v4-20261209/submission.json",
+        "sha256": "0ce70ed5a9b088f8317d546ed0778be250f2d8675eaddbdfc77fd12569ebf64e"
+      },
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-paired-large-v4-20261209"
+    },
+    "counters": {
+      "job_id": "1381507",
+      "dependency": "afterok:1381452",
+      "manifest": {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-counters-20261209/submit-manifest.json",
+        "sha256": "6e7a0a18d5073159e90593516617930355f91b01f62d340469e91509e8ae1311"
+      },
+      "receipt": {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-counters-20261209/submission.json",
+        "sha256": "d854ef1d31e71fb98ed840d69ae2c4d5aa81d3faaf0e2f149c251074cf9d7212"
+      },
+      "run": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-outer-store-v3-counters-20261209"
+    }
+  },
+  "declared_timing": {
+    "cases": 5653,
+    "chunks_per_arm": 58,
+    "official_missing": 0,
+    "timing_warmups": 10,
+    "event_iterations": 20,
+    "event_samples_excluding_anchors_and_official": 339180,
+    "validation_job": "1381452"
+  },
+  "profile_captures": 48,
+  "validation_cases": 9,
+  "offline": {
+    "shapes": 58,
+    "shape_counts": {
+      "4": 5,
+      "2": 39,
+      "0": 14
+    },
+    "case_matches": {
+      "0": 1196,
+      "2": 2835,
+      "4": 20
+    },
+    "verified_layouts": 44,
+    "tail_counts": 98,
+    "outputs_checked": 330262,
+    "survey": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-145/records/outer-store-v3-20261209/row-resource-survey.json",
+      "sha256": "dc8a4da512b897cade6ec2ca0a3c667f054ed512f4abe336cb415b98c85772a2"
+    }
+  },
+  "historical_stable_a800": {
+    "source": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-recursive-layout-v1-paired-full-v4-20261206/paired_comparison.csv",
+      "sha256": "fe0ae637ba4dd4c5055c9b9f1b49f77861126558a5e8aa5bf8681b2e18e8e7a9"
+    },
+    "stable": "EXP-144 v4b",
+    "all_window": {
+      "n": 5647,
+      "ge75": 52,
+      "between70and75": 90,
+      "under75": 5595,
+      "median": 49.37
+    },
+    "projected_matches": {
+      "n": 2855,
+      "ge75": 36,
+      "between70and75": 66,
+      "under75": 2819,
+      "median": 50.53
+    }
+  },
+  "snapshot_utc": "2026-12-09T01:27:41.453727+00:00",
+  "slurm_accounting": [
+    "1381451|PENDING|0:0|00:00:00|Unknown|Unknown|None assigned",
+    "1381452|PENDING|0:0|00:00:00|Unknown|Unknown|None assigned",
+    "1381453|PENDING|0:0|00:00:00|Unknown|Unknown|None assigned",
+    "1381507|PENDING|0:0|00:00:00|Unknown|Unknown|None assigned"
+  ],
+  "slurm_queue": [
+    "1381451|PENDING|(AssocGrpGRES)",
+    "1381507|PENDING|(Dependency)",
+    "1381453|PENDING|(Dependency)",
+    "1381452|PENDING|(Dependency)"
+  ]
+}

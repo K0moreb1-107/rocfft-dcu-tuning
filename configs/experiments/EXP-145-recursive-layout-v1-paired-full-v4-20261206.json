@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "policy": "FFT-event-cufft261201-chunked-v4",
+  "experiment": "EXP-145",
+  "run_id": "EXP-145-recursive-layout-v1-paired-full-v4-20261206",
+  "gpu_arch": "gfx936",
+  "timing_warmups": 10,
+  "event_iterations": 20,
+  "case_scope": "All 40,743 exact A800 (func, N, batch=1) matches. Candidate and promoted EXP-144 v4b run consecutively on one exclusive gfx936 GPU. Report both threshold crossings and regressions at 75% of A800.",
+  "official_archive_dir": "/public/home/zhangkewei/zr/results/reference/official_rocm722/gfx936",
+  "arms": {
+    "official": {
+      "install": "/public/home/zhangkewei/zr/experiments/EXP-096/artifacts/install/install-exp096-official",
+      "source_commit": "dabb6df2b988f8eabed1e2fecefaaf4e818bc7ef",
+      "library_sha256": "3a8f9b03c069b3ff6c3a2ff93d4a90028ad1c248c01c6db34f99a4d84038cea5"
+    }
+  },
+  "cases_source": "results/reference/a100/test_fft_261201/test_fft/data/results_16_to_24/fft_16_24.csv",
+  "cases_source_sha256": "46320b726c71be1f7213625b8883c0b22a1231b0ddddb9560f201ca02fea22b7",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 8,
+    "node_exclusive": true,
+    "exclude": "a01r4n05",
+    "time_limit": "12:00:00",
+    "dependency": "afterok:1357761"
+  },
+  "paired_v4": {
+    "validation": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-recursive-layout-v1-validate-20261206/submit-manifest.json",
+      "sha256": "12eccfa64f1d1a134fde2737bcb9c1216b621fb9c4c1332fed04746570678f12"
+    },
+    "validation_job_id": "1357761",
+    "stable_promotion": {
+      "path": "/public/home/zhangkewei/zr/experiments/EXP-144/records/stable-promotion-20261204/promotion.json",
+      "sha256": "a7c8522230e3a22f29e2af22899179fb7d93e56ecc52f7a026c7b25a5bdf8ac3"
+    },
+    "a800_summary": {
+      "path": "/public/home/zhangkewei/zr/results/reference/a100/test_fft_261201/a800_summary.csv",
+      "sha256": "b113e289b4a0e4de1298881b0ed377e3831f5707dfe2d9fb0382f2fe072c8010"
+    },
+    "case_count": 40743
+  }
+}

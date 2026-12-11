@@ -1,0 +1,47 @@
+{
+  "fft_source_commit": "1b38cb4d0b437a619f9f86a6164326b34bc4cd5e",
+  "diagnostic_replaces": "1371897",
+  "cases": {
+    "restored": 98,
+    "retained_289": 268,
+    "other_controls": 7
+  },
+  "jobs": {
+    "diagnose": {
+      "run": "EXP-145-layout-counters-v1-r2-20261208",
+      "job": "1374267",
+      "dependency": null,
+      "manifest": {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-layout-counters-v1-r2-20261208/submit-manifest.json",
+        "sha256": "005210407779aed86497b3c78347233fd4f5fc0c233a43e53b9403d5a260b135"
+      }
+    },
+    "build": {
+      "run": "EXP-145-recursive-layout-v2-build-20261208",
+      "job": "1374318",
+      "dependency": null,
+      "manifest": {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-recursive-layout-v2-build-20261208/submit-manifest.json",
+        "sha256": "6721692e25a8bd3efcd2e5e942944679ea0f487be4605ff5ca228a66d5e21de1"
+      }
+    },
+    "validate": {
+      "run": "EXP-145-recursive-layout-v2-validate-20261208",
+      "job": "1374319",
+      "dependency": "afterok:1374318",
+      "manifest": {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-recursive-layout-v2-validate-20261208/submit-manifest.json",
+        "sha256": "362760b015698b5ef4dd9d2b58cdb4c536819db95537cb8ab1b74469f850790f"
+      }
+    },
+    "measure": {
+      "run": "EXP-145-recursive-layout-v2-paired-tail-v4-20261208",
+      "job": "1374320",
+      "dependency": "afterok:1374319",
+      "manifest": {
+        "path": "/public/home/zhangkewei/zr/experiments/EXP-145/runs/EXP-145-recursive-layout-v2-paired-tail-v4-20261208/submit-manifest.json",
+        "sha256": "a13e0845c29a00baf4dc86134e47cc55e3de23c7023be9e07bf0b18d74f370f9"
+      }
+    }
+  }
+}

@@ -33,6 +33,7 @@
 
 #include <functional>
 #include <set>
+#include <tuple>
 #include <vector>
 
 // TODO:
@@ -660,6 +661,64 @@ std::unique_ptr<TreeNode> NodeFactory::CreateNodeFromScheme(ComputeScheme s, Tre
     }
 }
 
+// A recursive row of a large packed C2C transform can keep the twiddle
+// multiply inside a column FFT.  Prefer CC/RC (two passes), then CC/row/
+// transpose (up to three).  Break ties with the more balanced factorization.
+static ComputeScheme recursive_block_row(const function_pool& pool,
+                                         NodeMetaData&        row,
+                                         const TreeNode*      parent,
+                                         ComputeScheme        requested = CS_NONE)
+{
+    if(!parent || !parent->isRootNode() || parent->scheme != CS_L1D_TRTRT
+       || parent->length.size() != 1 || parent->batch != 1
+       || parent->precision != rocfft_precision_double
+       || parent->placement != rocfft_placement_notinplace
+       || parent->inArrayType != rocfft_array_type_complex_interleaved
+       || parent->outArrayType != rocfft_array_type_complex_interleaved
+       || parent->inStride.size() != 1 || parent->outStride.size() != 1
+       || parent->inStride[0] != 1 || parent->outStride[0] != 1 || parent->iOffset || parent->oOffset
+       || parent->length[0] < (1u << 22) || parent->length[0] >= (1u << 24)
+       || !is_device_gcn_arch(parent->deviceProp, "gfx936"))
+        return CS_L1D_TRTRT;
+
+    const size_t n = row.length.front();
+    // Decide1DScheme appended the inner factor for TRTRT. The block schemes
+    // take their column length in the same slot.
+    auto best   = std::make_tuple(4u, size_t{0}, size_t{0});
+    auto scheme = CS_L1D_TRTRT;
+    for(auto col : pool.get_lengths(row.precision, CS_KERNEL_STOCKHAM_BLOCK_CC))
+    {
+        if(col <= 1 || col >= n || n % col)
+            continue;
+        const size_t next = n / col;
+        const bool   rc   = pool.has_SBRC_kernel(next, row.precision)
+                        && pool.has_SBRC_kernel(next, row.precision, TILE_UNALIGNED);
+        if(!rc && !pool.has_function(FMKey(next, row.precision)))
+            continue;
+        const auto cost = std::make_tuple(rc ? 2u : 3u, std::max(col, next), col);
+        if(cost < best)
+        {
+            best   = cost;
+            scheme = rc ? CS_L1D_CC : CS_L1D_CRT;
+        }
+    }
+    const size_t col = std::get<2>(best);
+    if(requested == CS_NONE && scheme == CS_L1D_CRT && col == 289)
+    {
+        const size_t columns = n / col;
+        const size_t width
+            = pool.get_kernel(FMKey(col, row.precision, CS_KERNEL_STOCKHAM_BLOCK_CC))
+                  .transforms_per_block;
+        const size_t tail = columns % width;
+        // For two or three workgroups, a small last group loses to the original row split.
+        if(columns > width && columns <= 3 * width && tail && 2 * tail < width)
+            return CS_L1D_TRTRT;
+    }
+    if(scheme != CS_L1D_TRTRT)
+        row.length.back() = col;
+    return scheme;
+}
+
 std::unique_ptr<TreeNode> NodeFactory::CreateExplicitNode(NodeMetaData& nodeData,
                                                           TreeNode*     parent,
                                                           ComputeScheme determined_scheme)
@@ -684,13 +743,19 @@ std::unique_ptr<TreeNode> NodeFactory::CreateExplicitNode(NodeMetaData& nodeData
        && (parent != nullptr))
     {
         auto s = DecideNodeScheme(pool, nodeData, parent);
+        if(ROCFFT_RECURSIVE_BLOCK_ROW && s == CS_L1D_TRTRT && determined_scheme != s)
+            s = recursive_block_row(pool, nodeData, parent, determined_scheme);
         if(determined_scheme != s)
             throw std::runtime_error("solution map error for L1D sub-problem");
     }
 
     // createing tree without solution map, must call DecideNodeScheme
     if(determined_scheme == CS_NONE)
+    {
         determined_scheme = DecideNodeScheme(pool, nodeData, parent);
+        if(ROCFFT_RECURSIVE_BLOCK_ROW && determined_scheme == CS_L1D_TRTRT)
+            determined_scheme = recursive_block_row(pool, nodeData, parent);
+    }
 
     // check if successfully created
     if(determined_scheme == CS_NONE)

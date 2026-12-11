@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-04",
+  "updated": "2026-12-11",
   "aliases": {
     "official": "install-exp096-official",
-    "previous": "EXP-144-trtrt-real-odd-v4b-build-20261204"
+    "previous": "EXP-147-odd-k1-coalesce-v2-build-20261210"
   },
   "installations": {
     "exp080-install": {
@@ -336,7 +336,7 @@
     },
     "EXP-144-trtrt-real-odd-v4b-build-20261204": {
       "path": "experiments/EXP-144/artifacts/install/EXP-144-trtrt-real-odd-v4b-build-20261204",
-      "role": "previous",
+      "role": "historical",
       "eligible_formal_arm": true,
       "compatibility": false,
       "arm": {
@@ -360,20 +360,51 @@
         "ROCFFT_TRTRT_ODD_REAL_FUSION": "ON"
       },
       "known_limitations": "40,743例2^16~2^24 v4全量测速在EXP-144 v3上完成（1316248）；v4b仅在其上补入BFT_NONE Bluestein SBRC门控与奇数z2d row=0单次加载去重两项不劣化17-smooth路径性能的正确性修复，并通过1322496全量公开接口发布前验证。"
+    },
+    "EXP-147-odd-k1-coalesce-v2-build-20261210": {
+      "path": "experiments/EXP-147/artifacts/install/EXP-147-odd-k1-coalesce-v2-build-20261210",
+      "role": "previous",
+      "eligible_formal_arm": true,
+      "compatibility": false,
+      "arm": {
+        "install": "/public/home/zhangkewei/zr/experiments/EXP-147/artifacts/install/EXP-147-odd-k1-coalesce-v2-build-20261210",
+        "source_repo": "/public/home/zhangkewei/zr",
+        "source_commit": "739bcb993e1ccea28f357ba371967e698ae76390",
+        "source_state": "{\"commit\": \"739bcb993e1ccea28f357ba371967e698ae76390\", \"repo\": \"/public/home/zhangkewei/zr\", \"requested_commit\": \"739bcb993e1ccea28f357ba371967e698ae76390\", \"source\": \"/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft\", \"source_status\": \"not checked by user policy\", \"task_input_sha256\": {\"/public/home/zhangkewei/zr/jobs/workspace_task.slurm\": \"a96f676dc98502aafe3d78f0f4533833d195e6e7aafe0bd797491489d9c2009d\", \"/public/home/zhangkewei/zr/manage.py\": \"e45dea313a931a10575d57684568a5ee0629c95da1272442274674b04457a223\", \"/public/home/zhangkewei/zr/tools/fft_measurement/common.py\": \"9364629fa1672d923f0f542e0f4a3b54d0845b2a4923ab00fc3b4ecd8e2c9978\", \"/public/home/zhangkewei/zr/tools/workspace_manager/__init__.py\": \"2159044b06526336a64fcc63c6f2e2a45336f1915fef1468d2949d7a3e243430\", \"/public/home/zhangkewei/zr/tools/workspace_manager/deferred.py\": \"ed8f26b32f78a49144468eb9f62759f4fe4e18ae8df5ebf0723a41924f8dd19f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/diagnostics.py\": \"63097f41d73f579a16671c9900e97191927d35ccc6ba9e8a5400d8da13bfbd63\", \"/public/home/zhangkewei/zr/tools/workspace_manager/manager.py\": \"b5f6acde7e9fe27ea2960e5c92dfd893689a1fb5e7ac52c0f1b635364d209619\", \"/public/home/zhangkewei/zr/tools/workspace_manager/paired_v4.py\": \"4d2917cf1a295c5f0821d412b88d0960caceaa1574820eb7a679102c84ac8926\", \"/public/home/zhangkewei/zr/tools/workspace_manager/pending_build_validation.py\": \"116d6ef1fce5ac06490e299dc8391015150ba79ad7c2083445d37012aa296a0a\", \"/public/home/zhangkewei/zr/tools/workspace_manager/revalidate.py\": \"8eb32c869950833637bce01bac1567e041e1df3af9f5a195e4147c5f697508f2\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_cc_diagnostic_runner.py\": \"5d3585c63d5b6e3b240c1f6be473cc80edd21d21f341c38b73395981bdfbb9a3\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_diagnostics.py\": \"dd95d3dcf71e0cc7518d6ccc16068e68af4e946d6ac3c59c4bcb66b330385fed\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_dual_revalidate.py\": \"1c9b60a2bec2ac7b6571a33fc1b0b1969dcb8274ec2a49036bc01a164b89229c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_job_gpu_step.py\": \"db176605f6bfa59f4b2d6bbda8df870ac89c29338ca4b006352b32827b884781\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_manager.py\": \"1686cd8b530bdf6d953d33ec8f0cc4e699483ba4f8d69784346f14d8c7252c1c\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_build_validation.py\": \"922169d078998501318319560221c2821dfb8016f0a83e85578838d1b46cb812\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_pending_reference.py\": \"e3eaa683910c69db878755633aeae5670da3c1f6bcd23bf21a87dede83125274\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_reference_only_revalidate.py\": \"32a7c928f95abacd506ba21bca926bb8da83a9076fecf92745e3ea750ddd1359\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_revalidate.py\": \"a70264119ccd7b0c96d8167913954b37175ddce887030f9d092ccb79f6475e77\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_source_identity.py\": \"b2785a1750c03e2fd9ef72797e7de89cd32df5f1f9322696d03e3d0adff1863f\", \"/public/home/zhangkewei/zr/tools/workspace_manager/test_validation_resume.py\": \"94a5097a6178fc9f50e1910b1f1097658ced1ce0d538fe3c713004ed3e2b1460\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_finish.py\": \"2f16de0901d8f5a132516de07d46d50311b3424e4817d03edd7f2cc92b3c71f0\", \"/public/home/zhangkewei/zr/tools/workspace_manager/validation_resume.py\": \"764768d342bbd1b342f789e4585273ef69a3df55879652e3cdd32e50c4bcc6f5\"}, \"tracked_state\": \"not checked by user policy\"}",
+        "library_sha256": "2f72c57f9e18b4a16bbb99ec75411e05ff011186123b783fd6c0f40700734d98",
+        "build_provenance": "/public/home/zhangkewei/zr/experiments/EXP-147/runs/EXP-147-odd-k1-coalesce-v2-build-20261210/build-provenance.json"
+      },
+      "source_identity": "已通过完整公开接口验收的EXP147 v2（含EXP145 v2递归半谱/复数块列与289列修复、TRTRT叶子solution_map及大奇数实变换OddTransposePre与z2d row=0单次加载修复）源码",
+      "stable_tag": "stable-main-exp147-odd-k1-coalesce-20261211",
+      "approved": "2026-12-11",
+      "approval_record": "experiments/EXP-147/records/stable-promotion-20261211/promotion.json",
+      "validation_job": "1401200",
+      "formal_performance_job": "1396200",
+      "formal_performance_targeted_job": "1395941",
+      "cmake": {
+        "ROCFFT_CC_REAL_FUSION": "ON",
+        "ROCFFT_TRTRT_REAL_FUSION": "ON",
+        "ROCFFT_TRTRT_ODD_REAL_FUSION": "ON",
+        "ROCFFT_RECURSIVE_ODD_REAL": "ON",
+        "ROCFFT_RECURSIVE_BLOCK_ROW": "ON",
+        "ROCFFT_TRTRT_PACKED_STORE": "OFF",
+        "ROCFFT_TRTRT_ODD_PRE_TRANSPOSE": "ON"
+      },
+      "known_limitations": "5,074例2^16~2^24全量奇数实变换配对测速在1396200完成（A800>=75% 3,160->4,921，2^22..2^24 1,976/1,976全达标）；全量40,743例中复数与偶数部分沿用EXP-145 v1(1357787)与v2(1374320)实测基线，1401200已通过317/317公开接口与63/63回调全1x验证。"
     }
   },
   "stable_source": {
     "branch": "main",
     "worktree": "/public/home/zhangkewei/zr",
-    "source_anchor": "977df28d6814011a3710cb77c8637c42df44185d",
-    "tag": "stable-main-exp144-real-fusion-20261204",
-    "retained_kernel_source": "977df28d6814011a3710cb77c8637c42df44185d",
-    "rocfft_source_tree": "767f89c269b2d5af66633b750cc43eaffef40199",
-    "previous_binary_registry_id": "EXP-144-trtrt-real-odd-v4b-build-20261204",
-    "management_tools_commit": "977df28d6814011a3710cb77c8637c42df44185d",
-    "binary_equivalence": "稳定标签的rocFFT源码子树与构建1322449的实际源码子树一致；安装库保留原始构建身份。",
-    "approved": "2026-12-04",
-    "approval_record": "experiments/EXP-144/records/stable-promotion-20261204/promotion.json"
+    "source_anchor": "739bcb993e1ccea28f357ba371967e698ae76390",
+    "tag": "stable-main-exp147-odd-k1-coalesce-20261211",
+    "retained_kernel_source": "739bcb993e1ccea28f357ba371967e698ae76390",
+    "rocfft_source_tree": "829100b33df3874221e4a9f48a3375a16f21aa93",
+    "previous_binary_registry_id": "EXP-147-odd-k1-coalesce-v2-build-20261210",
+    "management_tools_commit": "739bcb993e1ccea28f357ba371967e698ae76390",
+    "binary_equivalence": "稳定标签的rocFFT源码子树与构建1395939的实际源码子树一致；安装库保留原始构建身份。",
+    "approved": "2026-12-11",
+    "approval_record": "experiments/EXP-147/records/stable-promotion-20261211/promotion.json"
   },
   "stable_source_history": [
     {
@@ -423,6 +454,19 @@
       "binary_equivalence": "稳定标签的rocFFT源码子树与构建1004430的实际源码子树一致；安装库保留原始构建身份。",
       "approved": "2026-10-31",
       "approval_record": "experiments/EXP-129/records/stable-promotion-20261031/promotion.json"
+    },
+    {
+      "branch": "main",
+      "worktree": "/public/home/zhangkewei/zr",
+      "source_anchor": "977df28d6814011a3710cb77c8637c42df44185d",
+      "tag": "stable-main-exp144-real-fusion-20261204",
+      "retained_kernel_source": "977df28d6814011a3710cb77c8637c42df44185d",
+      "rocfft_source_tree": "767f89c269b2d5af66633b750cc43eaffef40199",
+      "previous_binary_registry_id": "EXP-144-trtrt-real-odd-v4b-build-20261204",
+      "management_tools_commit": "977df28d6814011a3710cb77c8637c42df44185d",
+      "binary_equivalence": "稳定标签的rocFFT源码子树与构建1322449的实际源码子树一致；安装库保留原始构建身份。",
+      "approved": "2026-12-04",
+      "approval_record": "experiments/EXP-144/records/stable-promotion-20261204/promotion.json"
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "experiment": "EXP-147",
+  "gpu_arch": "gfx936",
+  "starting_stable_tag": "stable-main-exp144-real-fusion-20261204",
+  "starting_stable_commit": "a0b22ddb41d9df7f36a43c7cfe5c8e1834d54571",
+  "starting_experiment_commit": "6fbdbfd90988064e2b2b77f769d1ff5598efecc0",
+  "candidate_branch": "exp-147-odd-k1-coalesce",
+  "reference_policy": "Compare EXP-147 (branched from EXP-145 v2) against validated EXP-145 v2, promoted EXP-144 v4b, official ROCm 7.2.2 archive, and matching A800 medians on one exclusive gfx936 GPU.",
+  "build": {
+    "component": "rocfft",
+    "build_id": "EXP-147-odd-k1-coalesce-v2-build-20261210",
+    "source_repo": "/public/home/zhangkewei/zr",
+    "source_dir": "/public/home/zhangkewei/zr/rocm-libraries-rocm-7.2.2/projects/rocfft",
+    "source_commit": "739bcb993e1ccea28f357ba371967e698ae76390",
+    "compiler": "/public/software/compiler/dtk-26.04/bin/hipcc",
+    "cmake": {
+      "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+      "ROCFFT_CC_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_REAL_FUSION": "ON",
+      "ROCFFT_TRTRT_ODD_REAL_FUSION": "ON",
+      "ROCFFT_RECURSIVE_ODD_REAL": "ON",
+      "ROCFFT_RECURSIVE_BLOCK_ROW": "ON",
+      "ROCFFT_TRTRT_PACKED_STORE": "OFF",
+      "ROCFFT_TRTRT_ODD_PRE_TRANSPOSE": "ON"
+    }
+  },
+  "run_id": "EXP-147-odd-k1-coalesce-v2-build-20261210",
+  "resources": {
+    "partition": "hx1hdnormal01",
+    "cpus": 16,
+    "time_limit": "00:30:00",
+    "exclude": "a01r4n05"
+  },
+  "acceptance": "Build EXP-147 on gfx936 with ApplyTunedKernel TRTRT solution_map support and ROCFFT_TRTRT_ODD_PRE_TRANSPOSE=ON."
+}
