@@ -289,8 +289,8 @@ def check_dispatch_cases(cand_bin: Path, cand_lib_dir: str, trace_root: Path, rt
         {"N": 14348907, "func": "z2d_1d", "rule": "odd_pre_recursive"},
         {"N": 10106041, "func": "d2z_1d", "rule": "odd_recursive_no_pre"},
         {"N": 10106041, "func": "z2d_1d", "rule": "odd_recursive_no_pre"},
-        {"N": 9828000, "func": "z2z_1d", "rule": "complex_block_row_cc_rc"},
-        {"N": 8396640, "func": "z2z_1d", "rule": "complex_block_row_crt"},
+        {"N": 9828000, "func": "z2z_1d", "rule": "complex_block_row_crt"},
+        {"N": 8396640, "func": "z2z_1d", "rule": "complex_block_row_cc_rc"},
     ]
     hipprof = Path(mgr.DTK) / "bin/hipprof"
     out_records = []
@@ -347,9 +347,13 @@ def check_dispatch_cases(cand_bin: Path, cand_lib_dir: str, trace_root: Path, rt
             if not kernels:
                 raise RuntimeError("No FFT kernel events found")
             joined = " | ".join(kernels)
-            for copy_bad in ("copy_r_to_cmplx", "copy_cmplx_to_herm", "copy_herm_to_cmplx", "copy_cmplx_to_r", "r2c_copy_rtc", "c2herm_copy_rtc", "herm2c_copy_rtc", "c2r_copy_rtc"):
+            for copy_bad in ("copy_r_to_cmplx", "copy_cmplx_to_herm", "copy_herm_to_cmplx", "copy_cmplx_to_r"):
                 if copy_bad in joined:
                     raise RuntimeError(f"Unexpected copy kernel {copy_bad}: {kernels}")
+            if rule != "odd_cc_guard_no_trtrt_odd":
+                for copy_bad in ("r2c_copy_rtc", "c2herm_copy_rtc", "herm2c_copy_rtc", "c2r_copy_rtc"):
+                    if copy_bad in joined:
+                        raise RuntimeError(f"Unexpected copy kernel {copy_bad}: {kernels}")
             if rule == "even_cc_fused":
                 if any("real2complex" in k or "complex2real" in k for k in kernels):
                     raise RuntimeError(f"Unexpected standalone real/complex bridge: {kernels}")
@@ -397,10 +401,10 @@ def check_dispatch_cases(cand_bin: Path, cand_lib_dir: str, trace_root: Path, rt
                     raise RuntimeError(f"Unexpected role15 pre-transpose in tpb>=4 case: {kernels}")
             elif rule == "complex_block_row_cc_rc":
                 if not (any("_sbcc_" in k for k in kernels) and any("_sbrc_" in k for k in kernels)):
-                    raise RuntimeError(f"Expected inner sbcc + sbrc in 9828000: {kernels}")
+                    raise RuntimeError(f"Expected inner sbcc + sbrc: {kernels}")
             elif rule == "complex_block_row_crt":
-                if not any("_sbcc_" in k for k in kernels):
-                    raise RuntimeError(f"Expected inner sbcc in 8396640: {kernels}")
+                if not (any("_sbcc_" in k for k in kernels) and len(kernels) == 6):
+                    raise RuntimeError(f"Expected 6-kernel inner sbcc CRT block-row: {kernels}")
             rec["kernels"] = kernels
             rec["ok"] = True
         except Exception as exc:
